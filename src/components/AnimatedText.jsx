@@ -18,19 +18,19 @@ const TextContainer = styled(motion.div)`
 
 const Text = styled(motion.h1)`
   display: inline-block;
-  font-size: ${props => props.size || '3rem'};
+  font-size: ${props => props.$size || '3rem'};
   font-weight: 700;
-  color: ${props => props.color || props.theme.colors.light};
+  color: ${props => props.$color || props.theme.colors.light};
   margin: 0;
   position: relative;
-  background: ${props => props.gradient ? props.theme.gradients.primary : 'none'};
-  -webkit-background-clip: ${props => props.gradient ? 'text' : 'none'};
-  -webkit-text-fill-color: ${props => props.gradient ? 'transparent' : 'inherit'};
-  text-shadow: ${props => props.glow ? `0 0 10px ${props.theme.colors.primary}40` : 'none'};
+  background: ${props => props.$gradient ? props.theme.gradients.primary : 'none'};
+  -webkit-background-clip: ${props => props.$gradient ? 'text' : 'none'};
+  -webkit-text-fill-color: ${props => props.$gradient ? 'transparent' : 'inherit'};
+  text-shadow: ${props => props.$glow ? `0 0 10px ${props.theme.colors.primary}40` : 'none'};
   line-height: 1.2;
   
   @media (max-width: 768px) {
-    font-size: ${props => props.mobileSize || '2.5rem'};
+    font-size: ${props => props.$mobileSize || '2.5rem'};
   }
 `;
 
@@ -126,11 +126,11 @@ const AnimatedText = ({
       {words.map((word, index) => (
         <React.Fragment key={index}>
           <Text
-            size={size}
-            mobileSize={mobileSize}
-            color={color}
-            gradient={gradient}
-            glow={glow}
+            $size={size}
+            $mobileSize={mobileSize}
+            $color={color}
+            $gradient={gradient}
+            $glow={glow}
             variants={child}
             style={{ 
               display: 'inline-block',

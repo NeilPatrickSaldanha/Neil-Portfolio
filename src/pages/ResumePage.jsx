@@ -8,16 +8,14 @@ const PageContainer = styled.div`
 `;
 
 const PageHeader = styled.div`
-  background: ${props => props.theme.name === 'light'
-    ? 'linear-gradient(135deg, #1E6FEA 0%, #0D87D3 100%)'
-    : 'linear-gradient(135deg, #3A86FF 0%, #1B263B 100%)'
-  };
+  background: ${props => `linear-gradient(to bottom, ${props.theme.colors.primary} 0%, ${props.theme.colors.background} 100%)`};
+  transition: background 2s ease;
   color: white;
   padding: 60px 0;
   text-align: center;
   position: relative;
   overflow: hidden;
-  
+
   &::before {
     content: '';
     position: absolute;

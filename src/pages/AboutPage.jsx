@@ -3,7 +3,8 @@ import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import About from '../components/About';
-import Testimonials from '../components/Testimonials';
+// Testimonials disabled for now (were placeholder/fake content), component kept for future use
+// import Testimonials from '../components/Testimonials';
 
 const PageContainer = styled.div`
   padding-top: 80px;
@@ -11,16 +12,14 @@ const PageContainer = styled.div`
 `;
 
 const PageHeader = styled.div`
-  background: ${props => props.theme.name === 'light'
-    ? 'linear-gradient(to bottom, #2196F3, #1976D2)'
-    : 'linear-gradient(135deg, #3A86FF 0%, #1B263B 100%)'
-  };
+  background: ${props => `linear-gradient(to bottom, ${props.theme.colors.primary} 0%, ${props.theme.colors.background} 100%)`};
+  transition: background 2s ease;
   color: white;
   padding: 60px 0;
   text-align: center;
   position: relative;
   overflow: hidden;
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -61,10 +60,7 @@ const Breadcrumb = styled.div`
 const ContentWrapper = styled.div`
   position: relative;
   z-index: 1;
-  background: ${props => props.theme.name === 'light'
-    ? 'linear-gradient(135deg, #D1E8FA 0%, #B2E1E8 100%)' // Light blue to light teal gradient
-    : props.theme.colors.background
-  };
+  background: ${props => props.theme.colors.background};
 `;
 
 const AboutPage = () => {
@@ -90,7 +86,7 @@ const AboutPage = () => {
       
       <ContentWrapper>
         <About />
-        <Testimonials />
+        {/* <Testimonials /> */}
       </ContentWrapper>
     </PageContainer>
   );

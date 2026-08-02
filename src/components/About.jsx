@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FaDesktop, FaServer, FaLaptopCode, FaMobileAlt, FaRobot, FaArrowRight, FaCode, FaDatabase, FaGraduationCap, FaUsers, FaCog, FaRocket } from 'react-icons/fa';
+import { FaDesktop, FaServer, FaLaptopCode, FaRobot, FaArrowRight, FaDatabase, FaGraduationCap, FaUsers, FaCog, FaRocket } from 'react-icons/fa';
 
 const AboutSection = styled.section`
   padding: 100px 0;
@@ -70,7 +70,7 @@ const AboutParagraph = styled(motion.p)`
 `;
 
 const Highlight = styled.span`
-  color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.secondary};
+  color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.secondary};
   font-weight: 600;
   position: relative;
 `;
@@ -102,7 +102,7 @@ const CodeBlock = styled.div`
   }
   
   .method {
-    color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.secondary};
+    color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.secondary};
   }
   
   .variable {
@@ -155,7 +155,7 @@ const SkillCard = styled(motion.div)`
   padding: 2rem;
   border-radius: ${props => props.theme.borderRadius};
   box-shadow: ${props => props.theme.boxShadow};
-  border-left: 3px solid ${props => props.getColor || props.theme.colors.primary};
+  border-left: 3px solid ${props => props.$getColor || props.theme.colors.primary};
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   
   &:hover {
@@ -170,7 +170,7 @@ const IconContainer = styled.div`
   justify-content: center;
   width: 60px;
   height: 60px;
-  background: ${props => props.bgColor || props.theme.gradients.primary};
+  background: ${props => props.$bgColor || props.theme.gradients.primary};
   border-radius: 50%;
   margin-bottom: 1.5rem;
   
@@ -203,8 +203,8 @@ const TechStack = styled.div`
 
 const TechBadge = styled.span`
   padding: 0.3rem 0.8rem;
-  background-color: ${props => props.bgColor || (props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.1)' : 'rgba(76, 201, 240, 0.1)')};
-  color: ${props => props.textColor || (props.theme.name === 'light' ? '#0077B6' : props.theme.colors.secondary)};
+  background-color: ${props => props.$bgColor || (props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.1)' : 'rgba(76, 201, 240, 0.1)')};
+  color: ${props => props.$textColor || (props.theme.name === 'light' ? '#006DA7' : props.theme.colors.secondary)};
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 500;
@@ -228,8 +228,8 @@ const SkillLevel = styled.div`
     content: '';
     display: block;
     height: 100%;
-    width: ${props => props.level};
-    background: ${props => props.skillColor || props.theme.gradients.primary};
+    width: ${props => props.$level};
+    background: ${props => props.$skillColor || props.theme.gradients.primary};
     border-radius: 3px;
     transition: width 1s ease-in-out;
   }
@@ -252,7 +252,7 @@ const TraitCard = styled(motion.div)`
   border-radius: ${props => props.theme.borderRadius};
   box-shadow: ${props => props.theme.boxShadow};
   text-align: center;
-  border-top: 3px solid ${props => props.borderColor};
+  border-top: 3px solid ${props => props.$borderColor};
   
   &:hover {
     transform: translateY(-3px);
@@ -262,7 +262,7 @@ const TraitCard = styled(motion.div)`
 
 const TraitIcon = styled.div`
   font-size: 2rem;
-  color: ${props => props.iconColor};
+  color: ${props => props.$iconColor};
   margin-bottom: 1rem;
 `;
 
@@ -300,7 +300,7 @@ const About = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              I'm a 2nd year student studying <Highlight>Software Development & Network Engineering</Highlight> at Sheridan College in Oakville, Ontario. I'm passionate about creating innovative solutions through technology and enjoy tackling complex problems with elegant code.
+              I'm a <Highlight>Software Development & Network Engineering</Highlight> co-op student at Sheridan College in Oakville, Ontario. I like using tech to solve real problems, and these days that mostly means building <Highlight>AI automation systems</Highlight> that handle work people used to do by hand.
             </AboutParagraph>
             
             <AboutParagraph
@@ -309,7 +309,7 @@ const About = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              My journey in tech combines both education and hands-on experience. I've worked as a <Highlight>Full Stack Developer</Highlight> at Samskrita Bharati for my first internship for 4 months, where I developed interactive language learning games and educational tools. I'm also the founder of <Highlight>DaNiPatStore</Highlight>, where I manage all aspects of my e-commerce business.
+              I've picked up just as much from hands-on work as I have in class. Most recently I was an <Highlight>AI Automation Developer</Highlight> at SISales, building n8n workflows that tie together lead generation, enrichment, and outreach, then a <Highlight>QA Automation Engineer</Highlight> co-op at Flynn Group of Companies, testing internal applications with Selenium and C#. Before that I was a Full Stack Developer at Samskrita Bharati, and I earlier handled an E-commerce business, <Highlight>DaNiPatStore</Highlight>, where I handle everything myself.
             </AboutParagraph>
             
             <AboutParagraph
@@ -318,7 +318,7 @@ const About = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              I've developed projects like <Highlight>EscapeSync SaaS Platform</Highlight>, <Highlight>Speed Typing Test</Highlight>, <Highlight>Weather Forecast App</Highlight> and 2 Projects during my internship at Samskrita Bharti: <Highlight>Sanskrit Word Match Game</Highlight> and <Highlight>Sanskrit Word Search Game</Highlight>. Beyond coding, I'm actively involved in my community through the <Highlight>Knights of Columbus</Highlight>, where I lead outreach initiatives and support local charitable programs!
+              Lately I've been building things like an <Highlight>AI Lead Triage & Routing Engine</Highlight>, a <Highlight>Human-in-the-Loop Invoice Processing System</Highlight>, a production <Highlight>RAG Pipeline</Highlight> for document Q&A built in Python, and a 5-workflow <Highlight>Order-to-Cash Automation Suite</Highlight>. I've also built the <Highlight>EscapeSync SaaS Platform</Highlight>, a <Highlight>Speed Typing Test</Highlight>, and two Sanskrit learning games during my internship at Samskrita Bharti. Outside of coding, I'm active in my community through the <Highlight>Knights of Columbus</Highlight>, where I help lead outreach and support local charity programs.
             </AboutParagraph>
             
             <CodeBlock>
@@ -343,7 +343,7 @@ const About = () => {
               <div className="code-line">
                 <span className="line-number">04</span>
                 <span>
-                  &nbsp;&nbsp;<span className="variable">skills</span>: [<span className="string">"JavaScript"</span>, <span className="string">"React"</span>, <span className="string">"Python"</span>, <span className="string">"SaaS Development"</span>, <span className="string">"AI Automation"</span>],
+                  &nbsp;&nbsp;<span className="variable">skills</span>: [<span className="string">"JavaScript"</span>, <span className="string">"React"</span>, <span className="string">"Python"</span>, <span className="string">"n8n"</span>, <span className="string">"AI Automation"</span>, <span className="string">"SaaS Development"</span>],
                 </span>
               </div>
               <div className="code-line">
@@ -355,7 +355,7 @@ const About = () => {
               <div className="code-line">
                 <span className="line-number">06</span>
                 <span>
-                  &nbsp;&nbsp;<span className="variable">workExperience</span>: {'{'} <span className="variable">current</span>: <span className="string">"Frontend Developer at Samskrita Bharati"</span> {'}'},
+                  &nbsp;&nbsp;<span className="variable">workExperience</span>: {'{'} <span className="variable">recent</span>: <span className="string">"QA Automation Engineer at Flynn Group of Companies"</span> {'}'},
                 </span>
               </div>
               <div className="code-line">
@@ -412,21 +412,21 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: 0.4 }}
-              getColor="#3B82F6"
+              $getColor="#3B82F6"
             >
-              <IconContainer bgColor="linear-gradient(135deg, #3B82F6, #1D4ED8)">
+              <IconContainer $bgColor="linear-gradient(135deg, #3B82F6, #1D4ED8)">
                 <FaDesktop />
               </IconContainer>
               <SkillTitle>Frontend Development</SkillTitle>
               <SkillDescription>
-                Creating responsive and interactive user interfaces with modern frameworks, HTML, CSS, and JavaScript.
+                Building responsive, interactive interfaces with modern frameworks, HTML, CSS, and JavaScript.
               </SkillDescription>
               <TechStack>
-                <TechBadge bgColor="rgba(59, 130, 246, 0.1)" textColor="#1D4ED8">JavaScript</TechBadge>
-                <TechBadge bgColor="rgba(59, 130, 246, 0.1)" textColor="#1D4ED8">React</TechBadge>
-                <TechBadge bgColor="rgba(59, 130, 246, 0.1)" textColor="#1D4ED8">HTML & CSS</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">JavaScript</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">React</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">HTML & CSS</TechBadge>
               </TechStack>
-              <SkillLevel level="85%" skillColor="linear-gradient(135deg, #3B82F6, #1D4ED8)" />
+              <SkillLevel $level="85%" $skillColor="linear-gradient(135deg, #3B82F6, #1D4ED8)" />
             </SkillCard>
 
             <SkillCard
@@ -435,47 +435,47 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: 0.5 }}
-              getColor="#10B981"
+              $getColor="#3B82F6"
             >
-              <IconContainer bgColor="linear-gradient(135deg, #10B981, #059669)">
+              <IconContainer $bgColor="linear-gradient(135deg, #3B82F6, #1D4ED8)">
                 <FaServer />
               </IconContainer>
               <SkillTitle>Backend Development</SkillTitle>
               <SkillDescription>
-                Building robust server-side applications using Node.js, Express, and databases like MongoDB.
+                Building server-side apps with Node.js, Express, and databases like MongoDB.
               </SkillDescription>
               <TechStack>
-                <TechBadge bgColor="rgba(16, 185, 129, 0.1)" textColor="#059669">Node.js</TechBadge>
-                <TechBadge bgColor="rgba(16, 185, 129, 0.1)" textColor="#059669">Express</TechBadge>
-                <TechBadge bgColor="rgba(16, 185, 129, 0.1)" textColor="#059669">MongoDB</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">Node.js</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">Express</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">MongoDB</TechBadge>
               </TechStack>
-              <SkillLevel level="75%" skillColor="linear-gradient(135deg, #10B981, #059669)" />
+              <SkillLevel $level="75%" $skillColor="linear-gradient(135deg, #3B82F6, #1D4ED8)" />
             </SkillCard>
-            
+
             <SkillCard
               whileHover={{ y: -5 }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: 0.6 }}
-              getColor="#8B5CF6"
+              $getColor="#3B82F6"
             >
-              <IconContainer bgColor="linear-gradient(135deg, #8B5CF6, #7C3AED)">
+              <IconContainer $bgColor="linear-gradient(135deg, #3B82F6, #1D4ED8)">
                 <FaLaptopCode />
               </IconContainer>
               <SkillTitle>Software Engineering</SkillTitle>
               <SkillDescription>
-                Applying best practices, design patterns, and clean code principles to create maintainable software.
+                Writing clean, maintainable code using solid design patterns and good habits I've picked up along the way.
               </SkillDescription>
               <TechStack>
-                <TechBadge bgColor="rgba(139, 92, 246, 0.1)" textColor="#7C3AED">Python</TechBadge>
-                <TechBadge bgColor="rgba(139, 92, 246, 0.1)" textColor="#7C3AED">Git</TechBadge>
-                <TechBadge bgColor="rgba(139, 92, 246, 0.1)" textColor="#7C3AED">CI/CD</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">Python</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">Git</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">CI/CD</TechBadge>
               </TechStack>
-              <SkillLevel level="80%" skillColor="linear-gradient(135deg, #8B5CF6, #7C3AED)" />
+              <SkillLevel $level="80%" $skillColor="linear-gradient(135deg, #3B82F6, #1D4ED8)" />
             </SkillCard>
-            
-            
+
+
 
             <SkillCard
               whileHover={{ y: -5 }}
@@ -483,21 +483,21 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: 0.8 }}
-              getColor="#EF4444"
+              $getColor="#3B82F6"
             >
-              <IconContainer bgColor="linear-gradient(135deg, #EF4444, #DC2626)">
+              <IconContainer $bgColor="linear-gradient(135deg, #3B82F6, #1D4ED8)">
                 <FaRobot />
               </IconContainer>
               <SkillTitle>AI Automation</SkillTitle>
               <SkillDescription>
-                Building intelligent workflows and automation systems using n8n, Make.com, and OpenAI APIs.
+                Building automation workflows and AI systems using n8n, Make.com, and OpenAI APIs.
               </SkillDescription>
               <TechStack>
-                <TechBadge bgColor="rgba(239, 68, 68, 0.1)" textColor="#DC2626">n8n</TechBadge>
-                <TechBadge bgColor="rgba(239, 68, 68, 0.1)" textColor="#DC2626">Make.com</TechBadge>
-                <TechBadge bgColor="rgba(239, 68, 68, 0.1)" textColor="#DC2626">OpenAI</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">n8n</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">Make.com</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">OpenAI</TechBadge>
               </TechStack>
-              <SkillLevel level="82%" skillColor="linear-gradient(135deg, #EF4444, #DC2626)" />
+              <SkillLevel $level="82%" $skillColor="linear-gradient(135deg, #3B82F6, #1D4ED8)" />
             </SkillCard>
 
             <SkillCard
@@ -506,21 +506,21 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: 0.9 }}
-              getColor="#06B6D4"
+              $getColor="#3B82F6"
             >
-              <IconContainer bgColor="linear-gradient(135deg, #06B6D4, #0891B2)">
+              <IconContainer $bgColor="linear-gradient(135deg, #3B82F6, #1D4ED8)">
                 <FaDatabase />
               </IconContainer>
               <SkillTitle>Database Management</SkillTitle>
               <SkillDescription>
-                Designing and implementing efficient database structures using SQL and NoSQL solutions.
+                Designing efficient database structures using SQL and NoSQL.
               </SkillDescription>
               <TechStack>
-                <TechBadge bgColor="rgba(6, 182, 212, 0.1)" textColor="#0891B2">MySQL</TechBadge>
-                <TechBadge bgColor="rgba(6, 182, 212, 0.1)" textColor="#0891B2">MongoDB</TechBadge>
-                <TechBadge bgColor="rgba(6, 182, 212, 0.1)" textColor="#0891B2">Firebase</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">MySQL</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">MongoDB</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">Firebase</TechBadge>
               </TechStack>
-              <SkillLevel level="75%" skillColor="linear-gradient(135deg, #06B6D4, #0891B2)" />
+              <SkillLevel $level="75%" $skillColor="linear-gradient(135deg, #3B82F6, #1D4ED8)" />
             </SkillCard>
 
             <SkillCard
@@ -529,21 +529,21 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: 1.0 }}
-              getColor="#fc06cfff"
+              $getColor="#3B82F6"
             >
-              <IconContainer bgColor="linear-gradient(135deg, #fc06cfff, #fc06cfff)">
+              <IconContainer $bgColor="linear-gradient(135deg, #3B82F6, #1D4ED8)">
                 <FaRocket />
               </IconContainer>
               <SkillTitle>SaaS Development</SkillTitle>
               <SkillDescription>
-                Building complete Software-as-a-Service platforms with authentication, database management, and cloud services.
+                Building full SaaS platforms, from authentication to database management to cloud services.
               </SkillDescription>
               <TechStack>
-                <TechBadge bgColor="rgba(16, 185, 129, 0.1)" textColor="#fc06cfff">Supabase</TechBadge>
-                <TechBadge bgColor="rgba(16, 185, 129, 0.1)" textColor="#fc06cfff">SaaS</TechBadge>
-                <TechBadge bgColor="rgba(16, 185, 129, 0.1)" textColor="#fc06cfff">Cloud Storage</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">Supabase</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">SaaS</TechBadge>
+                <TechBadge $bgColor="rgba(59, 130, 246, 0.1)" $textColor="#1D4ED8">Cloud Storage</TechBadge>
               </TechStack>
-              <SkillLevel level="85%" skillColor="linear-gradient(135deg, #fc06cfff, #ff00bbff)" />
+              <SkillLevel $level="85%" $skillColor="linear-gradient(135deg, #3B82F6, #1D4ED8)" />
             </SkillCard>
           </SkillsContainer>
         </AboutContent>
@@ -554,14 +554,14 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3, delay: 1.0 }}
-            borderColor="#8B5CF6"
+            $borderColor="#3B82F6"
           >
-            <TraitIcon iconColor="#8B5CF6">
+            <TraitIcon $iconColor="#3B82F6">
               <FaGraduationCap />
             </TraitIcon>
             <TraitTitle>Continuous Learning</TraitTitle>
             <TraitDescription>
-              I'm constantly expanding my knowledge through online courses, documentation, and project-based learning. I believe that staying curious and adaptable is essential in the ever-evolving tech landscape.
+              I'm always learning, whether that's through online courses, docs, or just building something new. Staying curious matters a lot in tech since things change so fast.
             </TraitDescription>
           </TraitCard>
 
@@ -570,14 +570,14 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3, delay: 1.1 }}
-            borderColor="#10B981"
+            $borderColor="#3B82F6"
           >
-            <TraitIcon iconColor="#10B981">
+            <TraitIcon $iconColor="#3B82F6">
               <FaCog />
             </TraitIcon>
             <TraitTitle>Problem Solving</TraitTitle>
             <TraitDescription>
-              I enjoy breaking down complex problems into manageable solutions. My analytical approach helps me create efficient and effective code that addresses real user needs.
+              I like breaking big problems down into smaller, manageable pieces. That's how I end up writing code that actually solves what the user needs.
             </TraitDescription>
           </TraitCard>
 
@@ -586,14 +586,14 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3, delay: 1.2 }}
-            borderColor="#F59E0B"
+            $borderColor="#3B82F6"
           >
-            <TraitIcon iconColor="#F59E0B">
+            <TraitIcon $iconColor="#3B82F6">
               <FaUsers />
             </TraitIcon>
             <TraitTitle>Adaptability</TraitTitle>
             <TraitDescription>
-              Technology evolves rapidly, and I pride myself on quickly adapting to new tools, frameworks, and methodologies. This flexibility allows me to choose the best approach for each unique project challenge.
+              Tech moves fast, and I'm quick to pick up new tools, frameworks, and ways of doing things. That means I can pick whatever approach actually fits the project instead of forcing one tool to do everything.
             </TraitDescription>
           </TraitCard>
         </TraitsContainer>

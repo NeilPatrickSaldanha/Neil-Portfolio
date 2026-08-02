@@ -1,20 +1,16 @@
 import React from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
-import { 
-  FaGraduationCap, 
-  FaBriefcase, 
-  FaCode, 
-  FaUsers, 
-  FaLaptopCode, 
-  FaTools, 
-  FaServer, 
-  FaDatabase,
+import {
+  FaGraduationCap,
+  FaBriefcase,
+  FaCode,
   FaDownload,
   FaRobot,
-  FaCog,
-  FaProjectDiagram,
-  FaUserGraduate
+  FaBrain,
+  FaPlug,
+  FaComments,
+  FaHandsHelping
 } from 'react-icons/fa';
 
 const TimelineSection = styled.section`
@@ -141,7 +137,7 @@ const ResumeColumn = styled.div`
 
 const SectionSubTitle = styled.h3`
   font-size: 1.8rem;
-  color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.primary};
+  color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.primary};
 margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -195,8 +191,14 @@ const ResumeItemTitle = styled.h4`
 
 const ResumeItemSubtitle = styled.h5`
   font-size: 1rem;
-  color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.secondary};
+  color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.secondary};
   font-weight: 500;
+  margin-bottom: 0.5rem;
+`;
+
+const ResumeItemOrgNote = styled.div`
+  font-size: 0.75rem;
+  color: ${props => props.theme.name === 'light' ? '#999999' : 'rgba(224, 225, 221, 0.5)'};
   margin-bottom: 0.5rem;
 `;
 
@@ -275,7 +277,7 @@ const SkillGroup = styled.div`
 const SkillTag = styled.span`
   padding: 0.5rem 1rem;
   background-color: ${props => props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.1)' : 'rgba(76, 201, 240, 0.1)'};
-  color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.secondary};
+  color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.secondary};
   border-radius: 50px;
   font-size: 0.9rem;
   font-weight: 500;
@@ -295,58 +297,65 @@ const Timeline = () => {
   const educationData = [
     {
       id: 1,
-      title: 'Software Development & Network Engineering (Co-op)',
-      subtitle: 'Sheridan College, Oakville, ON',
-      period: 'May 2023 - Aug. 2026',
-      description: [
-        'Core Skills: Data Structures & Algorithms, Mobile Development, IT Project Management',
-        '.NET, Database Design, Linux Operating System, AI and Machine Learning (Python)'
-      ]
-    }
-  ];
-
-  const independentEducationData = [
-    {
-      id: 1,
-      title: 'AI Automation & Workflow Development',
-      subtitle: 'Self-Taught Through Independent Study',
-      period: 'June 2025 - Present',
-      description: [
-        'AI automation platforms including n8n.io, Make.com, and Relevance.AI through focused independent study',
-        'Workflow optimization and business integration solutions',
-        'Demonstrated ability to build functional automation systems that integrate OpenAI APIs, voice processing, and multi-platform workflows',
-        'Provides practical business solutions through automation technology'
-      ]
+      title: 'Diploma, Software Development & Network Engineering (Co-op)',
+      subtitle: 'Sheridan College — Trafalgar Campus, Oakville, ON',
+      period: 'Expected Graduation: August 2026',
+      description: []
     }
   ];
 
   const experienceData = [
     {
       id: 1,
-      title: 'Frontend Developer',
-      subtitle: 'Samskrita Bharati Co-op Position #2',
-      period: 'May 2025 – Sept. 2025',
+      title: 'AI Automation Developer',
+      subtitle: 'SISales (Contract, Remote)',
+      period: 'Sept. 2025 – Dec. 2025',
       description: [
-        'Developing frontend components for multiplayer Sanskrit Pictionary application using React',
-        'Working with 12-person development team focused on user interface and user experience',
-        'Building responsive design elements, interactive game interfaces, and real-time drawing features',
-        'Collaborating with backend team to integrate Socket.IO functionality for smooth multiplayer experience'
+        'Gathered business requirements from stakeholders and translated them into automated workflows using n8n',
+        'Built and integrated multi-API workflows connecting lead generation, enrichment, and outreach systems',
+        'Designed an AI-driven outreach agent ("Pod Hunter") combining data scraping with OpenAI-generated messaging to qualify prospects'
       ]
     },
     {
       id: 2,
-      title: 'Full Stack Developer',
-      subtitle: 'Samskrita Bharati Co-op Position #1',
-      period: 'Sept. 2024 – Dec. 2024',
+      title: 'QA Automation Engineer',
+      subtitle: 'Flynn Group of Companies (Co-op, Ontario)',
+      period: 'Jan. 2026 – Apr. 2026',
       description: [
-        'Built interactive educational applications using HTML, CSS, JavaScript, and React',
-        'Worked in agile development process as part of 4-person technical team',
-        'Created user-friendly interfaces through testing and performance improvements',
-        'Delivered production-ready educational tools meeting project deadlines and quality standards'
+        'Validated tickets for internal applications to ensure requirements were met and issues were resolved correctly',
+        'Learned and implemented test automation using Selenium with C#',
+        'Performed smoke testing and participated in bug bashes for two software applications, identifying and reporting defects'
       ]
     },
     {
       id: 3,
+      title: 'Frontend Developer',
+      subtitle: 'Non-profit Organization (Sheridan Co-op)',
+      org: 'Samskrita Bharti',
+      period: 'May 2025 – Sept. 2025',
+      description: [
+        'Developed frontend components for a multiplayer Sanskrit Pictionary application using React',
+        'Collaborated on a 12-person development team focused on user interface and user experience',
+        'Built responsive design elements, interactive game interfaces, and real-time drawing features'
+      ]
+    },
+    {
+      id: 4,
+      title: 'Full Stack Developer',
+      subtitle: 'Non-profit Organization (Sheridan Co-op)',
+      org: 'Samskrita Bharti',
+      period: 'Sept. 2024 – Dec. 2024',
+      description: [
+        'Built interactive educational web applications using HTML, CSS, JavaScript, and React',
+        'Worked in an agile process as part of a 4-person technical team',
+        'Delivered production-ready educational tools meeting project deadlines and quality standards'
+      ]
+    },
+  ];
+
+  const volunteerData = [
+    {
+      id: 1,
       title: 'Community Volunteer',
       subtitle: 'Knights of Columbus & St. James Church, Oakville',
       period: 'Feb. 2024 – Present',
@@ -360,27 +369,32 @@ const Timeline = () => {
 
   const skillsData = [
     {
-      category: 'Development Technologies',
-      icon: <FaCode />,
-      skills: ['JavaScript/React', 'Node.js/Express', 'Python', 'Angular', 'MySQL', 'JSON Processing', 'Database Integration', 'Responsive Web Design', 'HTML/CSS']
+      category: 'Automation Platforms',
+      icon: <FaRobot />,
+      skills: ['n8n', 'Make.com', 'Relevance AI', 'VAPI']
     },
     {
-      category: 'AI Automation & Workflow Platforms',
-      icon: <FaRobot />,
-      skills: ['Make.com Workflow Development', 'n8n Workflow Development', 'Relevance.AI Integration', 'OpenAI API Integration', 'Voice Agent Development', 'Chatbot Systems', 'Airtable Database Management', 'Google Sheets Integration', 'Tally Form Automation']
+      category: 'AI / LLM Tooling',
+      icon: <FaBrain />,
+      skills: ['OpenAI API', 'Prompt Engineering', 'RAG', 'Structured Output Design']
+    },
+    {
+      category: 'Integration & Systems',
+      icon: <FaPlug />,
+      skills: ['REST APIs', 'Webhooks', 'JSON', 'SQL', 'Salesforce API / OAuth2', 'AWS S3']
     }
   ];
 
   const additionalSkillsData = [
     {
-      category: 'Tools & Frameworks',
-      icon: <FaTools />,
-      skills: ['VS Code', 'Git', 'Framer Motion', 'Socket.IO', 'Webhooks', 'API Integration', 'Agile Development']
+      category: 'Collaboration',
+      icon: <FaComments />,
+      skills: ['Slack', 'Google Sheets', 'Google Docs']
     },
     {
-      category: 'Database & Cloud',
-      icon: <FaDatabase />,
-      skills: ['MySQL', 'Airtable', 'Google Sheets', 'Database Design', 'Cloud Integration', 'Third-party APIs']
+      category: 'Coding (Secondary)',
+      icon: <FaCode />,
+      skills: ['React', 'JavaScript', 'Python', 'C#', 'Java', 'SQL']
     }
   ];
   
@@ -423,43 +437,18 @@ const Timeline = () => {
                   <ResumeItemSubtitle>{item.subtitle}</ResumeItemSubtitle>
                   <ResumeItemPeriod>{item.period}</ResumeItemPeriod>
                 </ResumeItemHeader>
-                <ResumeItemBody>
-                  <ResumeItemList>
-                    {item.description.map((point, i) => (
-                      <li key={i}>{point}</li>
-                    ))}
-                  </ResumeItemList>
-                </ResumeItemBody>
+                {item.description.length > 0 && (
+                  <ResumeItemBody>
+                    <ResumeItemList>
+                      {item.description.map((point, i) => (
+                        <li key={i}>{point}</li>
+                      ))}
+                    </ResumeItemList>
+                  </ResumeItemBody>
+                )}
               </ResumeItem>
             ))}
 
-            <SectionSubTitle style={{ marginTop: '0.5rem' }}>
-              <FaUserGraduate /> Independent Education
-            </SectionSubTitle>
-            
-            {independentEducationData.map((item, index) => (
-              <ResumeItem
-                key={item.id}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: (educationData.length + index) * 0.1 }}
-              >
-                <ResumeItemHeader>
-                  <ResumeItemTitle>{item.title}</ResumeItemTitle>
-                  <ResumeItemSubtitle>{item.subtitle}</ResumeItemSubtitle>
-                  <ResumeItemPeriod>{item.period}</ResumeItemPeriod>
-                </ResumeItemHeader>
-                <ResumeItemBody>
-                  <ResumeItemList>
-                    {item.description.map((point, i) => (
-                      <li key={i}>{point}</li>
-                    ))}
-                  </ResumeItemList>
-                </ResumeItemBody>
-              </ResumeItem>
-            ))}
-            
             <SectionSubTitle style={{ marginTop: '0.25rem' }}>
               <FaCode /> Core Technical Skills
             </SectionSubTitle>
@@ -478,21 +467,57 @@ const Timeline = () => {
                 </SkillCategory>
               ))}
             </SkillsContainer>
-              <DownloadButton
-              href="resume.pdf"
-              target="_blank"
-              download="resume.pdf"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <FaDownload /> Download PDF
-            </DownloadButton>
-            
+
+            <SectionSubTitle style={{ marginTop: '0.25rem' }}>
+              <FaComments /> Additional Skills
+            </SectionSubTitle>
+
+            <SkillsContainer>
+              {additionalSkillsData.map((category, index) => (
+                <SkillCategory key={index}>
+                  <SkillCategoryTitle>
+                    {category.icon} {category.category}
+                  </SkillCategoryTitle>
+                  <SkillGroup>
+                    {category.skills.map((skill, skillIndex) => (
+                      <SkillTag key={skillIndex}>{skill}</SkillTag>
+                    ))}
+                  </SkillGroup>
+                </SkillCategory>
+              ))}
+            </SkillsContainer>
+
+            <SectionSubTitle style={{ marginTop: '0.25rem' }}>
+              <FaHandsHelping /> Volunteer Experience
+            </SectionSubTitle>
+
+            {volunteerData.map((item, index) => (
+              <ResumeItem
+                key={item.id}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <ResumeItemHeader>
+                  <ResumeItemTitle>{item.title}</ResumeItemTitle>
+                  <ResumeItemSubtitle>{item.subtitle}</ResumeItemSubtitle>
+                  <ResumeItemPeriod>{item.period}</ResumeItemPeriod>
+                </ResumeItemHeader>
+                {item.description.length > 0 && (
+                  <ResumeItemBody>
+                    <ResumeItemList>
+                      {item.description.map((point, i) => (
+                        <li key={i}>{point}</li>
+                      ))}
+                    </ResumeItemList>
+                  </ResumeItemBody>
+                )}
+              </ResumeItem>
+            ))}
+
           </ResumeColumn>
-          
+
           <ResumeColumn>
             <SectionSubTitle>
               <FaBriefcase /> Professional Experience
@@ -509,39 +534,37 @@ const Timeline = () => {
                 <ResumeItemHeader>
                   <ResumeItemTitle>{item.title}</ResumeItemTitle>
                   <ResumeItemSubtitle>{item.subtitle}</ResumeItemSubtitle>
+                  {item.org && <ResumeItemOrgNote>{item.org}</ResumeItemOrgNote>}
                   <ResumeItemPeriod>{item.period}</ResumeItemPeriod>
                 </ResumeItemHeader>
-                
-                <ResumeItemBody>
-                  <ResumeItemList>
-                    {item.description.map((point, i) => (
-                      <li key={i}>{point}</li>
-                    ))}
-                  </ResumeItemList>
-                  
-                </ResumeItemBody>
+
+                {item.description.length > 0 && (
+                  <ResumeItemBody>
+                    <ResumeItemList>
+                      {item.description.map((point, i) => (
+                        <li key={i}>{point}</li>
+                      ))}
+                    </ResumeItemList>
+                  </ResumeItemBody>
+                )}
               </ResumeItem>
             ))}
 
-       
-            
-            <SkillsContainer>
-              {additionalSkillsData.map((category, index) => (
-                <SkillCategory key={index}>
-                  <SkillCategoryTitle>
-                    {category.icon} {category.category}
-                  </SkillCategoryTitle>
-                  <SkillGroup>
-                    {category.skills.map((skill, skillIndex) => (
-                      <SkillTag key={skillIndex}>{skill}</SkillTag>
-                    ))}
-                  </SkillGroup>
-                </SkillCategory>
-              ))}
-            </SkillsContainer>
-        
+            <DownloadButton
+              href="NeilSaldanhaResume.pdf"
+              target="_blank"
+              download="NeilSaldanhaResume.pdf"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              <FaDownload /> Download Resume
+            </DownloadButton>
+
           </ResumeColumn>
-          
+
         </ResumeContent>
         
       </Container>

@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
-import { FaQuoteLeft, FaChevronLeft, FaChevronRight, FaCode } from 'react-icons/fa';
-import { ThemeContext } from '../context/ThemeContext';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 const TestimonialsSection = styled.section`
   padding: 80px 0;
@@ -180,8 +179,8 @@ const PaginationItem = styled.button`
   
   .number {
     font-size: 14px;
-    font-weight: ${props => props.active ? '700' : '400'};
-    color: ${props => props.active 
+    font-weight: ${props => props.$active ? '700' : '400'};
+    color: ${props => props.$active 
       ? props.theme.colors.primary 
       : props.theme.name === 'light' ? '#666' : 'rgba(255, 255, 255, 0.6)'};
     margin-bottom: 5px;
@@ -189,10 +188,10 @@ const PaginationItem = styled.button`
   }
   
   .dot {
-    width: ${props => props.active ? '12px' : '8px'};
-    height: ${props => props.active ? '12px' : '8px'};
+    width: ${props => props.$active ? '12px' : '8px'};
+    height: ${props => props.$active ? '12px' : '8px'};
     border-radius: 50%;
-    background-color: ${props => props.active 
+    background-color: ${props => props.$active 
       ? props.theme.colors.primary 
       : props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.3)' : 'rgba(76, 201, 240, 0.3)'};
     transition: all 0.3s ease;
@@ -204,7 +203,7 @@ const PaginationItem = styled.button`
   
   &:hover .dot {
     transform: scale(1.2);
-    background-color: ${props => props.active 
+    background-color: ${props => props.$active 
       ? props.theme.colors.primary 
       : props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.5)' : 'rgba(76, 201, 240, 0.5)'};
   }
@@ -247,8 +246,7 @@ const testimonials = [
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(null);
-  const { isDarkMode } = useContext(ThemeContext);
-  
+
   const testimonialVariants = {
     enter: (direction) => ({
       x: direction > 0 ? 1000 : -1000,
@@ -331,7 +329,7 @@ const Testimonials = () => {
                   {testimonials[currentIndex].text}
                 </TestimonialText>
                 <TestimonialAuthor>
-                  <AuthorName isDarkMode={isDarkMode}>
+                  <AuthorName>
                     {testimonials[currentIndex].author}
                   </AuthorName>
                   <AuthorTitle>
@@ -343,9 +341,9 @@ const Testimonials = () => {
             
             <PaginationDots>
               {testimonials.map((_, index) => (
-                <PaginationItem 
-                  key={index} 
-                  active={index === currentIndex} 
+                <PaginationItem
+                  key={index}
+                  $active={index === currentIndex}
                   onClick={() => handleDotClick(index)}
                   aria-label={`Go to testimonial ${index + 1}`}
                 >

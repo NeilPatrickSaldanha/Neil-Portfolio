@@ -1,9 +1,8 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { FaGithub, FaExternalLinkAlt, FaLaptopCode, FaRobot } from 'react-icons/fa';
 import projects from '../data/projects';
-import { ThemeContext } from '../context/ThemeContext';
 import { useNavigate } from 'react-router-dom';
 
 const ProjectsSection = styled.section`
@@ -285,7 +284,6 @@ const ChatbotButton = styled.button`
 `;
 
 const Projects = () => {
-  const { isDarkMode } = useContext(ThemeContext);
   const navigate = useNavigate();
   const [showChatbotModal, setShowChatbotModal] = useState(false);
 

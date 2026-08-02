@@ -7,7 +7,7 @@ export const darkTheme = {
     light: '#F1F2F6',          // Light gray - clean, minimal
     background: '#000000',     // Pure black background
     text: '#E0E1DD',           // Off-white text - easier on eyes against dark background
-    accent: '#8338EC',         // Purple - creative, problem-solving
+    accent: '#7C3AED',         // Muted violet - used sparingly (code syntax, small flourishes only)
     darkAccent: '#000000',     // Pure black for cards/sections
     success: '#06D6A0',        // Teal - positive, growth
     warning: '#FF9F1C',        // Orange - attention, alert
@@ -15,7 +15,8 @@ export const darkTheme = {
     testimonialHeading: '#4CC9F0', // Light blue for testimonial headings
   },
   fonts: {
-    main: "'Poppins', sans-serif",
+    main: "'Archivo', sans-serif",
+    heading: "'Space Grotesk', sans-serif",
     code: "'Fira Code', monospace",
   },
   breakpoints: {
@@ -29,7 +30,7 @@ export const darkTheme = {
   borderRadius: '8px',
   gradients: {
     primary: 'linear-gradient(135deg, #3A86FF 0%, #4CC9F0 100%)',
-    accent: 'linear-gradient(135deg, #8338EC 0%, #3A86FF 100%)',
+    accent: 'linear-gradient(135deg, #3A86FF 0%, #7C3AED 100%)',
     dark: 'linear-gradient(135deg, #000000 0%, #121212 100%)',
   },
   name: 'dark'
@@ -37,21 +38,22 @@ export const darkTheme = {
 
 export const lightTheme = {
   colors: {
-    primary: '#3A86FF',
-    secondary: '#0077B6',      // Darker blue for better contrast on light background
+    primary: '#005CEF',        // Darkened from #3A86FF to meet WCAG AA (4.5:1) on the light background
+    secondary: '#006DA7',      // Darkened from #0077B6 to meet WCAG AA (4.5:1) on the light background
     dark: '#333333',           // Near black for strong contrast
     light: '#FFFFFF',          // White
-    background: '#CCEEFF',     // Light, clear blue background
+    background: '#FAFAFA',     // Neutral off-white background
     text: '#333333',           // Dark text for light mode
-    accent: '#6930C3',         // Darker purple for light mode
-    darkAccent: '#E6F3FF',     // Very light blue for cards/sections
-    success: '#06AA80',        // Slightly darker teal
-    warning: '#E67E00',        // Darker orange
+    accent: '#6D28D9',         // Muted violet - used sparingly (code syntax, small flourishes only)
+    darkAccent: '#F4F4F5',     // Neutral light gray for cards/sections
+    success: '#047659',        // Darkened from #06AA80 to meet WCAG AA (4.5:1) on the light background
+    warning: '#9C5500',        // Darkened from #E67E00 to meet WCAG AA (4.5:1) on the light background
     testimonialText: '#333333', // Dark text for testimonials
-    testimonialHeading: '#0077B6', // Darker blue for testimonial headings
+    testimonialHeading: '#006DA7', // Darkened from #0077B6 to meet WCAG AA (4.5:1) on the light background
   },
   fonts: {
-    main: "'Poppins', sans-serif",
+    main: "'Archivo', sans-serif",
+    heading: "'Space Grotesk', sans-serif",
     code: "'Fira Code', monospace",
   },
   breakpoints: {
@@ -65,8 +67,8 @@ export const lightTheme = {
   borderRadius: '8px',
   gradients: {
     primary: 'linear-gradient(135deg, #3A86FF 0%, #4CC9F0 100%)',
-    accent: 'linear-gradient(135deg, #6930C3 0%, #3A86FF 100%)',
-    dark: 'linear-gradient(135deg, #CCEEFF 0%, #E6F3FF 100%)',
+    accent: 'linear-gradient(135deg, #005CEF 0%, #6D28D9 100%)',
+    dark: 'linear-gradient(135deg, #FAFAFA 0%, #F4F4F5 100%)',
   },
   name: 'light'
 };

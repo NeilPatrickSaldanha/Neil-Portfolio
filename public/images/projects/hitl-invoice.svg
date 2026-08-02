@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A86FF"/>
+      <stop offset="100%" stop-color="#4CC9F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg2)"/>
+  <circle cx="1100" cy="100" r="140" fill="#ffffff" opacity="0.06"/>
+  <circle cx="80" cy="500" r="150" fill="#ffffff" opacity="0.06"/>
+
+  <!-- invoice document -->
+  <rect x="500" y="150" width="220" height="280" rx="12" fill="#ffffff"/>
+  <rect x="530" y="190" width="160" height="14" rx="4" fill="#4CC9F0"/>
+  <rect x="530" y="220" width="120" height="10" rx="3" fill="#CBD5E1"/>
+  <rect x="530" y="245" width="140" height="10" rx="3" fill="#CBD5E1"/>
+  <rect x="530" y="270" width="100" height="10" rx="3" fill="#CBD5E1"/>
+  <rect x="530" y="330" width="160" height="2" fill="#CBD5E1"/>
+  <rect x="530" y="350" width="90" height="14" rx="4" fill="#CBD5E1"/>
+  <rect x="590" y="350" width="70" height="14" rx="4" fill="#3A86FF"/>
+
+  <!-- checkmark badge for HITL approval -->
+  <circle cx="740" cy="380" r="42" fill="#3DDC97"/>
+  <path d="M720 380 L735 396 L762 364" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="80" y="500" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="700" opacity="0.95">HITL Invoice Processing</text>
+  <text x="80" y="532" fill="#ffffff" font-family="Arial, sans-serif" font-size="18" opacity="0.75">Human-in-the-loop validation system</text>
+</svg>

@@ -9,16 +9,14 @@ const PageContainer = styled.div`
 `;
 
 const PageHeader = styled.div`
-  background: ${props => props.theme.name === 'light'
-    ? 'linear-gradient(135deg, #1E6FEA 0%, #0D87D3 100%)'
-    : 'linear-gradient(135deg, #3A86FF 0%, #1B263B 100%)'
-  };
+  background: ${props => `linear-gradient(to bottom, ${props.theme.colors.primary} 0%, ${props.theme.colors.background} 100%)`};
+  transition: background 2s ease;
   color: white;
   padding: 60px 0;
   text-align: center;
   position: relative;
   overflow: hidden;
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -40,7 +38,7 @@ const PageTitle = styled(motion.h1)`
   color: white;
 `;
 
-const PageSubtitle = styled.p`
+const PageSubtitle = styled(motion.p)`
   font-size: 1.2rem;
   color: rgba(255, 255, 255, 0.9);
   position: relative;
@@ -73,8 +71,26 @@ const LinkedInAnalyzerPage = () => {
   
   return (
     <PageContainer>
-      
-      
+      <PageHeader>
+        <PageTitle
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          LinkedIn Content Analyzer
+        </PageTitle>
+        <PageSubtitle
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          AI-powered analysis of your LinkedIn posts for engagement potential, hashtags, and optimal timing
+        </PageSubtitle>
+        <Breadcrumb>
+          Home / Projects / LinkedIn Analyzer
+        </Breadcrumb>
+      </PageHeader>
+
       <LinkedInAnalyzer />
     </PageContainer>
   );

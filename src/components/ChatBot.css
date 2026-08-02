@@ -55,13 +55,13 @@
 }
 
 .chat-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #3A86FF 0%, #2563EB 100%);
   color: white;
   padding: 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 20px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 2px 20px rgba(58, 134, 255, 0.3);
 }
 
 .header-info {
@@ -138,12 +138,12 @@
 }
 
 .messages-container::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #3A86FF, #2563EB);
   border-radius: 10px;
 }
 
 .messages-container::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #764ba2, #667eea);
+  background: linear-gradient(135deg, #2563EB, #3A86FF);
 }
 
 .message {
@@ -182,7 +182,7 @@
 }
 
 .message.user .message-content {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  background: linear-gradient(135deg, #3A86FF 0%, #2563EB 100%) !important;
   color: white !important;
   border-bottom-right-radius: 8px;
   margin-left: 10px;
@@ -222,9 +222,9 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #3A86FF, #2563EB);
   animation: typingBounce 1.4s infinite ease-in-out;
-  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 2px 4px rgba(58, 134, 255, 0.3);
 }
 
 .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
@@ -264,8 +264,8 @@
 }
 
 .chat-input:focus {
-  border-color: #667eea !important;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: #3A86FF !important;
+  box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.1);
   background: white !important;
 }
 
@@ -281,7 +281,7 @@
 }
 
 .send-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #3A86FF 0%, #2563EB 100%);
   border: none;
   color: white;
   width: 50px;
@@ -293,12 +293,12 @@
   justify-content: center;
   font-size: 18px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(58, 134, 255, 0.3);
 }
 
 .send-btn:hover:not(:disabled) {
   transform: scale(1.1) translateY(-2px);
-  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 20px rgba(58, 134, 255, 0.4);
 }
 
 .send-btn:active {
@@ -316,12 +316,12 @@
   width: 65px;
   height: 65px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #3A86FF 0%, #2563EB 100%);
   border: none;
   color: white;
   font-size: 28px;
   cursor: pointer;
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 25px rgba(58, 134, 255, 0.4);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
@@ -347,7 +347,7 @@
 
 .chat-toggle:hover {
   transform: scale(1.15) rotate(10deg);
-  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+  box-shadow: 0 12px 35px rgba(58, 134, 255, 0.5);
 }
 
 .chat-toggle.open {

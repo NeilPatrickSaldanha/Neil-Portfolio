@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="bgp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A86FF"/>
+      <stop offset="100%" stop-color="#4CC9F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bgp)"/>
+  <circle cx="600" cy="300" r="90" fill="#ffffff" opacity="0.15"/>
+  <path d="M560 260 L640 260 L640 340 L560 340 Z" fill="none" stroke="#ffffff" stroke-width="8" opacity="0.8"/>
+  <circle cx="585" cy="285" r="10" fill="#ffffff" opacity="0.8"/>
+  <path d="M560 330 L595 300 L620 320 L640 300 L640 340 L560 340 Z" fill="#ffffff" opacity="0.8"/>
+  <text x="600" y="420" fill="#ffffff" font-family="Arial, sans-serif" font-size="22" font-weight="600" text-anchor="middle" opacity="0.85">Project Preview</text>
+</svg>

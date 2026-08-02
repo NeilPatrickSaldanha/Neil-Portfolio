@@ -20,7 +20,7 @@ const LightModeDecorations = styled.div`
   width: 100%;
   height: 100%;
   z-index: 0;
-  opacity: ${props => props.isDarkMode ? 0 : 1};
+  opacity: ${props => props.$isDarkMode ? 0 : 1};
   transition: opacity 0.5s ease;
   pointer-events: none;
 `;
@@ -28,14 +28,14 @@ const LightModeDecorations = styled.div`
 const Circle = styled.div`
   position: absolute;
   border-radius: 50%;
-  background: ${props => props.color || 'rgba(58, 134, 255, 0.05)'};
-  width: ${props => props.size || '300px'};
-  height: ${props => props.size || '300px'};
-  opacity: ${props => props.opacity || 0.5};
-  top: ${props => props.top || '10%'};
-  left: ${props => props.left || '10%'};
+  background: ${props => props.$color || 'rgba(58, 134, 255, 0.05)'};
+  width: ${props => props.$size || '300px'};
+  height: ${props => props.$size || '300px'};
+  opacity: ${props => props.$opacity || 0.5};
+  top: ${props => props.$top || '10%'};
+  left: ${props => props.$left || '10%'};
   z-index: 0;
-  filter: blur(${props => props.blur || '0px'});
+  filter: blur(${props => props.$blur || '0px'});
 `;
 
 const ParticleBackground = () => {
@@ -57,8 +57,8 @@ const ParticleBackground = () => {
         this.size = Math.random() * 2.5 + 0.5; // Slightly larger particles
         this.speedX = Math.random() * 1 - 0.5;
         this.speedY = Math.random() * 1 - 0.5;
-        this.color = isDarkMode 
-          ? Math.random() > 0.5 ? theme.colors.primary : theme.colors.accent
+        this.color = isDarkMode
+          ? Math.random() > 0.5 ? theme.colors.primary : theme.colors.secondary
           : Math.random() > 0.5 ? '#3A86FF' : '#4CC9F0';
         this.alpha = Math.random() * 0.6 + 0.1; // Transparency
         // More opacity in light mode
@@ -194,45 +194,30 @@ const ParticleBackground = () => {
   return (
     <>
       <ParticleCanvas ref={canvasRef} />
-      <LightModeDecorations isDarkMode={isDarkMode}>
+      <LightModeDecorations $isDarkMode={isDarkMode}>
         {/* Top right decorative circle */}
-        <Circle 
-          size="400px" 
-          color="rgba(58, 134, 255, 0.05)" 
-          top="-100px" 
-          left="70%" 
-          blur="50px"
+        <Circle
+          $size="400px"
+          $color="rgba(58, 134, 255, 0.05)"
+          $top="-100px"
+          $left="70%"
+          $blur="50px"
         />
         {/* Bottom left decorative circle */}
-        <Circle 
-          size="350px" 
-          color="rgba(76, 201, 240, 0.06)" 
-          top="65%" 
-          left="-100px" 
-          blur="30px"
+        <Circle
+          $size="350px"
+          $color="rgba(76, 201, 240, 0.06)"
+          $top="65%"
+          $left="-100px"
+          $blur="30px"
         />
-        {/* Center decorative circle */}
-        <Circle 
-          size="250px" 
-          color="rgba(131, 56, 236, 0.03)" 
-          top="40%" 
-          left="50%" 
-          blur="40px"
-        />
-        {/* Additional small accent circles */}
-        <Circle 
-          size="100px" 
-          color="rgba(58, 134, 255, 0.04)" 
-          top="20%" 
-          left="30%" 
-          blur="15px"
-        />
-        <Circle 
-          size="150px" 
-          color="rgba(76, 201, 240, 0.05)" 
-          top="70%" 
-          left="80%" 
-          blur="25px"
+        {/* Small accent circle */}
+        <Circle
+          $size="150px"
+          $color="rgba(76, 201, 240, 0.05)"
+          $top="70%"
+          $left="80%"
+          $blur="25px"
         />
       </LightModeDecorations>
     </>

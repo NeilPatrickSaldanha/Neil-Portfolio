@@ -280,7 +280,7 @@ const Footer = () => {
             <FaCode className="code-icon" />
             <span className="logo-text">Neil Patrick Saldanha</span>
           </FooterLogo>
-          <p>Software Development & Network Engineering student at Sheridan College passionate about technology and innovation.</p>
+          <p>Software Development & Network Engineering student at Sheridan College. I build web apps and AI automation that actually get used.</p>
           <SocialLinks>
             <SocialLink href="https://linkedin.com/in/neilpatsaldanha/" target="_blank" rel="noopener noreferrer">
               <FaLinkedin />
@@ -291,7 +291,7 @@ const Footer = () => {
             <SocialLink href="https://instagram.com/15._neil" target="_blank" rel="noopener noreferrer">
               <FaInstagram />
             </SocialLink>
-            <SocialLink href="mailto:saldanhn@sheridancollege.ca">
+            <SocialLink href="mailto:neilpatsal@gmail.com">
               <FaEnvelope />
             </SocialLink>
           </SocialLinks>
@@ -332,13 +332,13 @@ const Footer = () => {
           <h3>Contact Info</h3>
           <ContactInfo>
             <p>
-              <FaEnvelope /> <strong>Email:</strong> saldanhn@sheridancollege.ca
+              <FaEnvelope /> <strong>Email:</strong> neilpatsal@gmail.com
             </p>
             <p>
-              <FaPhoneAlt /> <strong>Phone:</strong> (437) 559-7528
+              <FaPhoneAlt /> <strong>Phone:</strong> +1 437-559-7528
             </p>
             <p>
-              <FaMapMarkerAlt /> <strong>Location:</strong> Oakville, ON L6L 2T4, Canada
+              <FaMapMarkerAlt /> <strong>Location:</strong> Oakville, ON (Toronto area)
             </p>
           </ContactInfo>
         </FooterSection>

@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import AnimatedText from './AnimatedText';
 
 const HeroSection = styled.section`
   min-height: 100vh;
@@ -50,9 +49,6 @@ const MainHeading = styled(motion.h1)`
   background: ${props => props.theme.gradients.primary};
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: ${props => props.theme.name === 'light' 
-    ? '0 0 10px rgba(30, 111, 234, 0.3)'
-    : '0 0 10px rgba(76, 201, 240, 0.3)'};
 `;
 
 const SubHeading = styled(motion.p)`
@@ -95,7 +91,7 @@ const Description = styled(motion.p)`
 `;
 
 const Highlight = styled.span`
-  color: ${props => props.color || props.theme.colors.secondary};
+  color: ${props => props.$color || props.theme.colors.secondary};
   font-weight: 600;
 `;
 
@@ -181,19 +177,11 @@ const ProfileImageBorder = styled(motion.div)`
     left: -3px;
     right: -3px;
     bottom: -3px;
-    background: conic-gradient(
-      ${props => props.theme.colors.primary},
-      ${props => props.theme.colors.secondary},
-      ${props => props.theme.colors.accent},
-      ${props => props.theme.colors.secondary},
-      ${props => props.theme.colors.primary}
-    );
+    background: ${props => props.theme.gradients.primary};
     border-radius: 23px; /* Slightly larger radius for border */
     z-index: -1;
   }
-  
-  
-  
+
   @media (max-width: ${props => props.theme.breakpoints.sm}) {
     width: 200px;
     height: 280px;
@@ -272,7 +260,7 @@ const Hero = ({ children }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            I'm a <Highlight>Software Development & Network Engineering</Highlight> student at Sheridan College who loves crafting interactive web applications and building <Highlight>AI automation workflows</Highlight> that actually make life easier. When I'm not coding React apps, you'll find me creating smart automation systems with <Highlight>n8n, Make.com, and OpenAI APIs</Highlight> that handle the boring stuff so humans can focus on the fun parts!
+            I'm a <Highlight>Software Development & Network Engineering</Highlight> student at Sheridan College. I like building web apps and <Highlight>AI automation workflows</Highlight> that actually make life easier. When I'm not coding in React, I'm building automations with <Highlight>n8n</Highlight> that handle the boring stuff so people can focus on what actually matters.
           </Description>
           
           <TypewriterText>

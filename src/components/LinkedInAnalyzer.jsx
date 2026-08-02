@@ -1,20 +1,18 @@
 import React, { useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  FaChartLine, 
-  FaHashtag, 
-  FaClock, 
-  FaThumbsUp, 
-  FaEye, 
+import {
+  FaChartLine,
+  FaHashtag,
+  FaClock,
+  FaThumbsUp,
+  FaEye,
   FaLightbulb,
   FaRocket,
   FaSpinner,
   FaCopy,
   FaDownload,
-  FaBrain,
-  FaCheckCircle,
-  FaExclamationTriangle
+  FaBrain
 } from 'react-icons/fa';
 import ParticleBackground from './ParticleBackground';
 const spin = keyframes`
@@ -120,7 +118,7 @@ const WorkflowStep = styled.div`
   position: relative;
   
   &::before {
-    content: '${props => props.step}';
+    content: '${props => props.$step}';
     position: absolute;
     top: -10px;
     left: 20px;
@@ -437,7 +435,7 @@ const HashtagTag = styled.div`
     ? 'rgba(58, 134, 255, 0.1)' 
     : 'rgba(76, 201, 240, 0.1)'
   };
-  color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.secondary};
+  color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.secondary};
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
   font-size: 0.8rem;
@@ -506,35 +504,6 @@ const ActionButton = styled(motion.button)`
   }
 `;
 
-const StatusIndicator = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  padding: 0.8rem;
-  border-radius: 8px;
-  background: ${props => 
-    props.status === 'success' 
-      ? 'rgba(16, 185, 129, 0.1)' 
-      : props.status === 'error' 
-        ? 'rgba(239, 68, 68, 0.1)' 
-        : 'rgba(59, 130, 246, 0.1)'
-  };
-  border: 1px solid ${props => 
-    props.status === 'success' 
-      ? 'rgba(16, 185, 129, 0.2)' 
-      : props.status === 'error' 
-        ? 'rgba(239, 68, 68, 0.2)' 
-        : 'rgba(59, 130, 246, 0.2)'
-  };
-  color: ${props => 
-    props.status === 'success' 
-      ? '#10B981' 
-      : props.status === 'error' 
-        ? '#EF4444' 
-        : '#3B82F6'
-  };
-`;
 const LoadingContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -590,7 +559,7 @@ const LoadingStep = styled(motion.div)`
     : 'rgba(76, 201, 240, 0.1)'
   };
   border-radius: 8px;
-  border-left: 3px solid ${props => props.active 
+  border-left: 3px solid ${props => props.$active 
     ? props.theme.colors.primary 
     : 'rgba(128, 128, 128, 0.3)'
   };
@@ -638,7 +607,7 @@ const Dot = styled.div`
   border-radius: 50%;
   background: ${props => props.theme.colors.primary};
   animation: ${bounce} 1.4s ease-in-out infinite both;
-  animation-delay: ${props => props.delay}s;
+  animation-delay: ${props => props.$delay}s;
 `;
 
 
@@ -685,7 +654,7 @@ const LinkedInAnalyzer = () => {
   const [results, setResults] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  const [status, setStatus] = useState('');
+  const [, setStatus] = useState('');
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -849,30 +818,30 @@ const LinkedInAnalyzer = () => {
             How It Works
           </WorkflowTitle>
           <WorkflowDescription>
-            This advanced n8n workflow leverages AI to analyze your LinkedIn content and predict its performance. 
-            The system processes your post through multiple analysis stages to provide comprehensive insights and optimization recommendations.
+            This n8n workflow uses AI to analyze your LinkedIn content and predict how it'll perform.
+            Your post runs through a few analysis stages that give you real, useful feedback and ways to improve it.
           </WorkflowDescription>
           
           <WorkflowSteps>
-            <WorkflowStep step="1">
+            <WorkflowStep $step="1">
               <StepIcon><FaRocket /></StepIcon>
               <StepTitle>Webhook Reception</StepTitle>
               <StepDescription>Receives your post data via secure API endpoint</StepDescription>
             </WorkflowStep>
             
-            <WorkflowStep step="2">
+            <WorkflowStep $step="2">
               <StepIcon><FaEye /></StepIcon>
               <StepTitle>Data Processing</StepTitle>
               <StepDescription>Extracts and standardizes content fields for analysis</StepDescription>
             </WorkflowStep>
             
-            <WorkflowStep step="3">
+            <WorkflowStep $step="3">
               <StepIcon><FaBrain /></StepIcon>
               <StepTitle>AI Analysis</StepTitle>
               <StepDescription>Advanced AI analyzes engagement potential and sentiment</StepDescription>
             </WorkflowStep>
             
-            <WorkflowStep step="4">
+            <WorkflowStep $step="4">
               <StepIcon><FaChartLine /></StepIcon>
               <StepTitle>Results Generation</StepTitle>
               <StepDescription>Compiles insights, scores, and actionable recommendations</StepDescription>
@@ -1010,23 +979,23 @@ const LinkedInAnalyzer = () => {
                   <LoadingSubtitle>Our AI is examining your LinkedIn post...</LoadingSubtitle>
                   
                   <LoadingSteps>
-                    <LoadingStep active={true}>
+                    <LoadingStep $active={true}>
                       <StepNumber>1</StepNumber>
                       <StepText>Processing content structure</StepText>
                       <StepCheck>✓</StepCheck>
                     </LoadingStep>
                     
-                    <LoadingStep active={true} delay={1}>
+                    <LoadingStep $active={true} $delay={1}>
                       <StepNumber>2</StepNumber>
                       <StepText>Analyzing engagement potential</StepText>
                       <LoadingDots>
-                        <Dot delay={0} />
-                        <Dot delay={0.2} />
-                        <Dot delay={0.4} />
+                        <Dot $delay={0} />
+                        <Dot $delay={0.2} />
+                        <Dot $delay={0.4} />
                       </LoadingDots>
                     </LoadingStep>
                     
-                    <LoadingStep active={false} delay={2}>
+                    <LoadingStep $active={false} $delay={2}>
                       <StepNumber>3</StepNumber>
                       <StepText>Generating recommendations</StepText>
                       <StepPending>⏳</StepPending>

@@ -6,6 +6,9 @@ import ThemeProvider, { ThemeContext } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import ChatBot from './components/ChatBot';
 import Home from './pages/Home';
+import AboutPage from './pages/AboutPage';
+import ProjectsPage from './pages/ProjectsPage';
+import ContactPage from './pages/ContactPage';
 import ResumePage from './pages/ResumePage'; // Make sure this import exists
 import LinkedInAnalyzerPage from './pages/LinkedInAnalyzerPage';
 
@@ -20,12 +23,11 @@ function AppContent() {
               <Navbar />
               <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/resume" element={<ResumePage />} />
+                <Route path="/contact" element={<ContactPage />} />
                 <Route path="/linkedin-analyzer" element={<LinkedInAnalyzerPage />} />
-                {/* Other routes redirect to home with section anchors */}
-                <Route path="/about" element={<Home />} />
-                <Route path="/projects" element={<Home />} />
-                <Route path="/contact" element={<Home />} />
               </Routes>
               <ChatBot />
             </div>

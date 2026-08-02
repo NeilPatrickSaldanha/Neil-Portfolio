@@ -1,24 +1,17 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { FaGithub, FaExternalLinkAlt, FaLaptopCode } from 'react-icons/fa';
 import projects from '../data/projects';
 import { ThemeContext } from '../context/ThemeContext';
 
+const CATEGORIES = ['All', 'AI Automation', 'Web Apps', 'Games'];
+
 const ShowcaseSection = styled.section`
   padding: 80px 0;
-  background-color: ${props => props.theme.colors.darkAccent};
+  background-color: ${props => props.theme.colors.background};
   position: relative;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, ${props => props.theme.colors.primary}, transparent);
-  }
 `;
 
 const Container = styled.div`
@@ -27,22 +20,27 @@ const Container = styled.div`
   margin: 0 auto;
 `;
 
-const SectionTitle = styled(motion.h2)`
-  font-size: 2.5rem;
-  color: ${props => props.theme.name === 'light' ? props.theme.colors.dark : props.theme.colors.light};
+const FilterBar = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
   margin-bottom: 2.5rem;
-  text-align: center;
-  position: relative;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 3px;
-    background: ${props => props.theme.gradients.primary};
+`;
+
+const FilterButton = styled.button`
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  border: 1px solid ${props => props.theme.name === 'light' ? 'rgba(30, 111, 234, 0.3)' : 'rgba(76, 201, 240, 0.3)'};
+  background: ${props => props.$active ? props.theme.gradients.primary : 'transparent'};
+  color: ${props => props.$active ? 'white' : (props.theme.name === 'light' ? props.theme.colors.primary : props.theme.colors.light)};
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(58, 134, 255, 0.25);
   }
 `;
 
@@ -84,8 +82,8 @@ const ProjectImage = styled.div`
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s ease;
-    filter: ${props => props.isDaniPat 
-      ? (props.isDarkMode ? 'brightness(10)' : 'brightness(0)') 
+    filter: ${props => props.$isDaniPat
+      ? (props.$isDarkMode ? 'brightness(10)' : 'brightness(0)')
       : 'none'};
   }
   
@@ -111,6 +109,14 @@ const ProjectTitle = styled.h3`
   }
 `;
 
+const ProjectTagline = styled.p`
+  font-size: 1rem;
+  font-weight: 600;
+  color: ${props => props.theme.name === 'light' ? props.theme.colors.primary : props.theme.colors.secondary};
+  margin-bottom: 0.8rem;
+  line-height: 1.4;
+`;
+
 const ProjectDescription = styled.p`
   font-size: 0.95rem;
   color: ${props => props.theme.name === 'light' ? '#333333' : 'rgba(224, 225, 221, 0.85)'};
@@ -128,7 +134,7 @@ const TechList = styled.div`
 const TechTag = styled.span`
   font-size: 0.75rem;
   background-color: ${props => props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.1)' : 'rgba(76, 201, 240, 0.1)'};
-  color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.secondary};
+  color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.secondary};
   padding: 0.3rem 0.8rem;
   border-radius: 50px;
   display: inline-block;
@@ -161,21 +167,27 @@ const ProjectLink = styled.a`
 
 const ProjectsShowcase = () => {
   const { isDarkMode } = useContext(ThemeContext);
-  // Show all projects
-  const showcaseProjects = projects;
-  
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const showcaseProjects = activeCategory === 'All'
+    ? projects
+    : projects.filter(project => project.category === activeCategory);
+
   return (
     <ShowcaseSection>
       <Container>
-        <SectionTitle
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          Other Projects
-        </SectionTitle>
-        
+        <FilterBar>
+          {CATEGORIES.map(category => (
+            <FilterButton
+              key={category}
+              $active={activeCategory === category}
+              onClick={() => setActiveCategory(category)}
+            >
+              {category}
+            </FilterButton>
+          ))}
+        </FilterBar>
+
         <ProjectsGrid>
           {showcaseProjects.map((project, index) => (
             <ProjectCard
@@ -186,10 +198,10 @@ const ProjectsShowcase = () => {
               transition={{ duration: 0.5, delay: index * 0.2 }}
             >
               <ProjectImage 
-                isDaniPat={project.title === "DaNiPatStore"}
-                isDarkMode={isDarkMode}
+                $isDaniPat={project.title === "DaNiPatStore"}
+                $isDarkMode={isDarkMode}
               >
-                <img src={project.image || '/images/projects/placeholder.jpg'} alt={project.title} />
+                <img src={project.image || '/images/projects/placeholder.svg'} alt={project.title} />
               </ProjectImage>
               
               <ProjectContent>
@@ -198,6 +210,7 @@ const ProjectsShowcase = () => {
                   {project.title}
                 </ProjectTitle>
                 
+                {project.tagline && <ProjectTagline>{project.tagline}</ProjectTagline>}
                 <ProjectDescription>{project.description}</ProjectDescription>
                 
                 <TechList>
@@ -205,6 +218,27 @@ const ProjectsShowcase = () => {
                     <TechTag key={idx}>{tech}</TechTag>
                   ))}
                 </TechList>
+
+                {(project.githubLink || (project.liveLink && !project.isChatbot)) && (
+                  <ProjectLinks>
+                    {project.githubLink && (
+                      <ProjectLink href={project.githubLink} target="_blank" rel="noopener noreferrer">
+                        <FaGithub /> Code
+                      </ProjectLink>
+                    )}
+                    {project.liveLink && !project.isChatbot && (
+                      project.isInternal ? (
+                        <ProjectLink as={Link} to={project.liveLink}>
+                          <FaExternalLinkAlt /> View
+                        </ProjectLink>
+                      ) : (
+                        <ProjectLink href={project.liveLink} target="_blank" rel="noopener noreferrer">
+                          <FaExternalLinkAlt /> Live Demo
+                        </ProjectLink>
+                      )
+                    )}
+                  </ProjectLinks>
+                )}
                </ProjectContent>
             </ProjectCard>
           ))}

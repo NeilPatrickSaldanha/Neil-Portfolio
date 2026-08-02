@@ -92,7 +92,7 @@ const ChatBot = () => {
       botResponseText = String(botResponseText)
         .replace(/^"|"$/g, '') // Remove quotes
         .replace(/\\n/g, '\n')  // Convert escaped newlines
-        .replace(/\\\"/g, '"')  // Convert escaped quotes
+        .replace(/\\"/g, '"')  // Convert escaped quotes
         .trim();
 
       console.log('💬 Final bot response:', botResponseText);

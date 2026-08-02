@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6930C3"/>
+      <stop offset="100%" stop-color="#3A86FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <circle cx="150" cy="90" r="120" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1080" cy="520" r="160" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1000" cy="80" r="60" fill="#ffffff" opacity="0.05"/>
+
+  <!-- routing/triage diagram: one source node fanning into three scored nodes -->
+  <g stroke="#ffffff" stroke-width="3" opacity="0.85" fill="none">
+    <line x1="430" y1="300" x2="600" y2="200"/>
+    <line x1="430" y1="300" x2="600" y2="300"/>
+    <line x1="430" y1="300" x2="600" y2="400"/>
+  </g>
+  <circle cx="430" cy="300" r="34" fill="#ffffff"/>
+  <circle cx="430" cy="300" r="34" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <g fill="#3A86FF" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="430" y="305">LEAD</text>
+  </g>
+
+  <circle cx="600" cy="200" r="30" fill="#FF6B6B"/>
+  <circle cx="600" cy="300" r="30" fill="#FFC857"/>
+  <circle cx="600" cy="400" r="30" fill="#3DDC97"/>
+  <g fill="#ffffff" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <text x="600" y="205">HOT</text>
+    <text x="600" y="305">WARM</text>
+    <text x="600" y="405">COLD</text>
+  </g>
+
+  <g stroke="#ffffff" stroke-width="3" opacity="0.85" fill="none">
+    <line x1="630" y1="200" x2="760" y2="200"/>
+  </g>
+  <rect x="760" y="175" width="130" height="50" rx="10" fill="#ffffff" opacity="0.95"/>
+  <g fill="#6930C3" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <text x="825" y="205">Slack Approval</text>
+  </g>
+
+  <text x="80" y="530" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="700" opacity="0.95">AI Inbound Lead Triage</text>
+  <text x="80" y="562" fill="#ffffff" font-family="Arial, sans-serif" font-size="18" opacity="0.75">Enrichment &amp; Routing Engine</text>
+</svg>

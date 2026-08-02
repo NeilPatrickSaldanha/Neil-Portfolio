@@ -168,7 +168,7 @@ const LeftColumn = styled.div`
 const SkillsTitle = styled.h4`
   font-size: 1.4rem;
   margin: 2rem 0 1rem;
-  color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.secondary};
+  color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.secondary};
 `;
 
 const SkillsGrid = styled.div`
@@ -231,7 +231,7 @@ const FeaturedTitle = styled.h3`
   color: ${props => props.theme.name === 'light' ? '#0D1B2A' : props.theme.colors.light};
   
   span {
-    color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.accent};
+    color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.accent};
   }
 `;
 
@@ -274,7 +274,7 @@ const StatCard = styled(motion.div)`
   
   .label {
     font-size: 0.9rem;
-    color: ${props => props.theme.name === 'light' ? '#0077B6' : props.theme.colors.secondary};
+    color: ${props => props.theme.name === 'light' ? '#006DA7' : props.theme.colors.secondary};
   }
 `;
 
