@@ -1,48 +1,45 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider as StyledThemeProvider } from 'styled-components';
 import { GlobalStyles } from './styles/GlobalStyles';
-import { ThemeProvider, ThemeContext } from './context/ThemeContext';
-import LoadingSpinner from './components/LoadingSpinner';
-import ThemeToggle from './components/ThemeToggle';
-
-// Import components
+import ThemeProvider, { ThemeContext } from './context/ThemeContext';
 import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import DecorativeElements from './components/DecorativeElements';
+import ChatBot from './components/ChatBot';
+import Home from './pages/Home';
+import ResumePage from './pages/ResumePage'; // Make sure this import exists
+import LinkedInAnalyzerPage from './pages/LinkedInAnalyzerPage';
 
-// Lazy load pages for better performance
-const Home = lazy(() => import('./pages/Home'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
-const ResumePage = lazy(() => import('./pages/ResumePage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
+function AppContent() {
+  return (
+    <ThemeContext.Consumer>
+      {({ theme }) => (
+        <StyledThemeProvider theme={theme}>
+          <GlobalStyles />
+          <Router>
+            <div className="App">
+              <Navbar />
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/resume" element={<ResumePage />} />
+                <Route path="/linkedin-analyzer" element={<LinkedInAnalyzerPage />} />
+                {/* Other routes redirect to home with section anchors */}
+                <Route path="/about" element={<Home />} />
+                <Route path="/projects" element={<Home />} />
+                <Route path="/contact" element={<Home />} />
+              </Routes>
+              <ChatBot />
+            </div>
+          </Router>
+        </StyledThemeProvider>
+      )}
+    </ThemeContext.Consumer>
+  );
+}
 
 function App() {
   return (
     <ThemeProvider>
-      <ThemeContext.Consumer>
-        {({ theme }) => (
-          <StyledThemeProvider theme={theme}>
-            <GlobalStyles />
-            <Router>
-              <DecorativeElements />
-              <Navbar />
-              <ThemeToggle />
-              <Suspense fallback={<LoadingSpinner />}>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="/projects" element={<ProjectsPage />} />
-                  <Route path="/resume" element={<ResumePage />} />
-                  <Route path="/contact" element={<ContactPage />} />
-                </Routes>
-              </Suspense>
-              <Footer />
-            </Router>
-          </StyledThemeProvider>
-        )}
-      </ThemeContext.Consumer>
+      <AppContent />
     </ThemeProvider>
   );
 }

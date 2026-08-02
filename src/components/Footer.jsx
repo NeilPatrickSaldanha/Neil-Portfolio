@@ -16,10 +16,12 @@ import {
 
 const FooterContainer = styled.footer`
   background-color: ${props => props.theme.colors.background};
-  color: ${props => props.theme.colors.light};
+  color: ${props => props.theme.colors.text};
   padding: 3rem 0 1.5rem;
   position: relative;
   transition: all 1.2s ease;
+  margin-top: auto;
+  z-index: 100;
   
   &::before {
     content: '';
@@ -48,7 +50,7 @@ const FooterSection = styled.div`
     margin-bottom: 1.5rem;
     position: relative;
     display: inline-block;
-    color: ${props => props.theme.colors.light};
+    color: ${props => props.theme.colors.text};
     transition: color 1.2s ease;
     
     &::after {
@@ -74,7 +76,7 @@ const FooterLink = styled.li`
   margin-bottom: 0.8rem;
   
   a {
-    color: rgba(224, 225, 221, 0.8);
+    color: ${props => props.theme.colors.text};
     transition: all 1.2s ease;
     display: flex;
     align-items: center;
@@ -107,7 +109,7 @@ const SocialLink = styled.a`
   height: 36px;
   border-radius: 50%;
   background-color: rgba(76, 201, 240, 0.1);
-  color: ${props => props.theme.colors.light};
+  color: ${props => props.theme.colors.text};
   transition: all 1.2s ease;
   border: 1px solid rgba(76, 201, 240, 0.2);
   
@@ -125,7 +127,7 @@ const FooterBottom = styled.div`
   transition: border-color 1.2s ease;
   
   p {
-    color: rgba(224, 225, 221, 0.6);
+    color: ${props => props.theme.colors.text};
     transition: color 1.2s ease;
   }
 `;
@@ -190,7 +192,7 @@ const ContactInfo = styled.div`
   p {
     margin-bottom: 0.5rem;
     font-size: 0.9rem;
-    color: rgba(224, 225, 221, 0.8);
+    color: ${props => props.theme.colors.text};
     display: flex;
     align-items: center;
     gap: 0.5rem;

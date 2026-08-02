@@ -3,8 +3,6 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import AnimatedText from './AnimatedText';
-// Import profile image directly
-import profileImage from '../assets/profile.jpeg';
 
 const HeroSection = styled.section`
   min-height: 100vh;
@@ -13,8 +11,8 @@ const HeroSection = styled.section`
   position: relative;
   overflow: hidden;
   padding: 0;
+  margin-top: -20px; /* Pulls content up closer to navbar */
   background: ${props => props.theme.colors.background};
-  transition: background-color 1.2s ease;
 `;
 
 const HeroContent = styled.div`
@@ -44,14 +42,17 @@ const TextContent = styled(motion.div)`
 const MainHeading = styled(motion.h1)`
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
-  color: ${props => props.theme.colors.secondary};
+  color: ${props => props.theme.name === 'light' 
+    ? props.theme.colors.primary
+    : props.theme.colors.secondary};
   margin-bottom: 0.5rem;
   line-height: 1.2;
   background: ${props => props.theme.gradients.primary};
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
-  transition: all 1.2s ease;
+  text-shadow: ${props => props.theme.name === 'light' 
+    ? '0 0 10px rgba(30, 111, 234, 0.3)'
+    : '0 0 10px rgba(76, 201, 240, 0.3)'};
 `;
 
 const SubHeading = styled(motion.p)`
@@ -61,7 +62,6 @@ const SubHeading = styled(motion.p)`
   font-weight: 500;
   display: flex;
   align-items: center;
-  transition: color 1.2s ease;
   
   &::before {
     content: '';
@@ -70,7 +70,6 @@ const SubHeading = styled(motion.p)`
     height: 2px;
     background: ${props => props.theme.gradients.primary};
     margin-right: 10px;
-    transition: background 1.2s ease;
   }
   
   @media (max-width: ${props => props.theme.breakpoints.lg}) {
@@ -86,8 +85,9 @@ const Description = styled(motion.p)`
   font-size: 1.1rem;
   margin: 1.5rem 0;
   max-width: 500px;
-  color: rgba(224, 225, 221, 0.8);
-  transition: color 1.2s ease;
+  color: ${props => props.theme.name === 'light' 
+    ? props.theme.colors.text
+    : 'rgba(224, 225, 221, 0.8)'};
   
   @media (max-width: ${props => props.theme.breakpoints.lg}) {
     margin: 1.5rem auto;
@@ -97,7 +97,6 @@ const Description = styled(motion.p)`
 const Highlight = styled.span`
   color: ${props => props.color || props.theme.colors.secondary};
   font-weight: 600;
-  transition: color 1.2s ease;
 `;
 
 const CTAButton = styled(motion.button)`
@@ -112,8 +111,9 @@ const CTAButton = styled(motion.button)`
   font-weight: 600;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(58, 134, 255, 0.3);
-  transition: all 0.3s ease, background 1.2s ease, box-shadow 1.2s ease;
+  box-shadow: ${props => props.theme.name === 'light'
+    ? '0 4px 15px rgba(30, 111, 234, 0.3)'
+    : '0 4px 15px rgba(58, 134, 255, 0.3)'};
   
   &::before {
     content: '';
@@ -135,11 +135,14 @@ const CTAButton = styled(motion.button)`
     border: 2px solid ${props => props.theme.colors.primary};
     color: ${props => props.theme.colors.primary};
     box-shadow: none;
-    transition: all 0.3s ease, border-color 1.2s ease, color 1.2s ease;
     
     &:hover {
-      background: rgba(58, 134, 255, 0.1);
-      box-shadow: 0 0 15px rgba(58, 134, 255, 0.3);
+      background: ${props => props.theme.name === 'light'
+        ? 'rgba(30, 111, 234, 0.1)'
+        : 'rgba(58, 134, 255, 0.1)'};
+      box-shadow: ${props => props.theme.name === 'light'
+        ? '0 0 15px rgba(30, 111, 234, 0.3)'
+        : '0 0 15px rgba(58, 134, 255, 0.3)'};
     }
   }
   
@@ -156,19 +159,20 @@ const ImageContainer = styled(motion.div)`
   
   @media (max-width: ${props => props.theme.breakpoints.lg}) {
     grid-row: 1;
+    margin-top: 110px; /* Add more space at the top for mobile */
+    padding-top: 30px; /* Additional padding to push image down */
   }
 `;
 
 const ProfileImageBorder = styled(motion.div)`
-  width: 310px;
-  height: 310px;
-  border-radius: 50%;
+  width: 241px; /* Width for rectangle */
+  height: 323px; /* Height for vertical rectangle */
+  border-radius: 80px; /* Rounded rectangle instead of circle */
   background: ${props => props.theme.gradients.primary};
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
-  transition: background 1.2s ease;
   
   &::before {
     content: '';
@@ -184,42 +188,32 @@ const ProfileImageBorder = styled(motion.div)`
       ${props => props.theme.colors.secondary},
       ${props => props.theme.colors.primary}
     );
-    border-radius: 50%;
+    border-radius: 23px; /* Slightly larger radius for border */
     z-index: -1;
-    animation: spin 8s linear infinite;
-    transition: background 1.2s ease;
   }
   
-  @keyframes spin {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
-    }
-  }
+  
   
   @media (max-width: ${props => props.theme.breakpoints.sm}) {
-    width: 250px;
-    height: 250px;
+    width: 200px;
+    height: 280px;
   }
 `;
 
 const ProfileImage = styled(motion.div)`
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background-image: url(${props => props.imageSrc});
+  width: 230px; /* Slightly smaller than border */
+  height: 310px; /* Slightly smaller than border */
+  border-radius: 17px; /* Rounded rectangle */
+  background-image: url('${require("../assets/profile.jpeg")}');
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   border: 4px solid ${props => props.theme.colors.background};
   position: relative;
   z-index: 2;
-  transition: border-color 1.2s ease;
   
   @media (max-width: ${props => props.theme.breakpoints.sm}) {
-    width: 240px;
-    height: 240px;
+    width: 190px;
+    height: 270px;
   }
 `;
 
@@ -228,7 +222,6 @@ const TypewriterText = styled.span`
   color: ${props => props.theme.colors.success};
   font-size: 1.1rem;
   display: inline-block;
-  transition: color 1.2s ease;
   
   &::after {
     content: '|';
@@ -247,11 +240,7 @@ const ButtonContainer = styled(motion.div)`
   
   @media (max-width: ${props => props.theme.breakpoints.sm}) {
     flex-direction: column;
-    align-items: ${props => props.centered ? 'center' : 'flex-start'};
-  }
-  
-  @media (max-width: ${props => props.theme.breakpoints.lg}) {
-    justify-content: center;
+    align-items: center;
   }
 `;
 
@@ -283,11 +272,11 @@ const Hero = ({ children }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            I'm a <Highlight>Software Development & Network Engineering</Highlight> student at Sheridan College specializing in creating engaging and interactive web applications. Passionate about using technology to build innovative solutions that make a difference.
+            I'm a <Highlight>Software Development & Network Engineering</Highlight> student at Sheridan College who loves crafting interactive web applications and building <Highlight>AI automation workflows</Highlight> that actually make life easier. When I'm not coding React apps, you'll find me creating smart automation systems with <Highlight>n8n, Make.com, and OpenAI APIs</Highlight> that handle the boring stuff so humans can focus on the fun parts!
           </Description>
           
           <TypewriterText>
-            ready to collaborate && solve_problems();
+            automateWorkflow() && buildCoolStuff();
           </TypewriterText>
           
           <ButtonContainer
@@ -322,7 +311,6 @@ const Hero = ({ children }) => {
         >
           <ProfileImageBorder>
             <ProfileImage
-              imageSrc={profileImage}
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 300 }}
             />

@@ -8,8 +8,11 @@ const PageContainer = styled.div`
 `;
 
 const PageHeader = styled.div`
-  background: linear-gradient(135deg, #3A86FF 0%, #1B263B 100%);
-  color: ${props => props.theme.colors.light};
+  background: ${props => props.theme.name === 'light'
+    ? 'linear-gradient(135deg, #1E6FEA 0%, #0D87D3 100%)'
+    : 'linear-gradient(135deg, #3A86FF 0%, #1B263B 100%)'
+  };
+  color: white;
   padding: 60px 0;
   text-align: center;
   position: relative;
@@ -23,19 +26,24 @@ const PageHeader = styled.div`
     width: 100%;
     height: 100%;
     background-image: 
-      radial-gradient(circle at 20% 30%, rgba(60, 201, 240, 0.1) 0%, transparent 25%),
-      radial-gradient(circle at 80% 70%, rgba(131, 56, 236, 0.1) 0%, transparent 25%);
+      radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 25%),
+      radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 25%);
   }
 `;
 
 const PageTitle = styled(motion.h1)`
   font-size: 3rem;
   margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  color: white;
 `;
 
 const Breadcrumb = styled.div`
   font-size: 1rem;
   color: rgba(255, 255, 255, 0.8);
+  position: relative;
+  z-index: 1;
   
   a {
     color: white;
@@ -49,7 +57,6 @@ const Breadcrumb = styled.div`
 
 const ContactPage = () => {
   useEffect(() => {
-    // Scroll to top when page loads
     window.scrollTo(0, 0);
   }, []);
   

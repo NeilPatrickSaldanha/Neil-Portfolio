@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaCode, FaLaptopCode } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt, FaLaptopCode, FaRobot } from 'react-icons/fa';
 import projects from '../data/projects';
+import { ThemeContext } from '../context/ThemeContext';
+import { useNavigate } from 'react-router-dom';
 
 const ProjectsSection = styled.section`
   padding: 100px 0;
@@ -42,7 +44,7 @@ const Container = styled.div`
 
 const SectionTitle = styled(motion.h2)`
   font-size: 2.5rem;
-  color: ${props => props.theme.colors.light};
+  color: ${props => props.theme.name === 'light' ? props.theme.colors.dark : props.theme.colors.light};
   margin-bottom: 1.5rem;
   position: relative;
   display: inline-block;
@@ -68,30 +70,29 @@ const ProjectsContainer = styled.div`
     grid-template-columns: 1fr;
   }
   
-  /* Add this to ensure content is visible even if few projects */
   min-height: 300px;
 `;
 
 const ProjectCard = styled(motion.div)`
-  background-color: ${props => props.theme.colors.darkAccent};
+  background-color: ${props => props.theme.name === 'light' ? 'white' : props.theme.colors.darkAccent};
   border-radius: ${props => props.theme.borderRadius};
   overflow: hidden;
   box-shadow: ${props => props.theme.boxShadow};
   transition: ${props => props.theme.transition};
   position: relative;
-  border: 1px solid rgba(76, 201, 240, 0.1);
+  border: 1px solid ${props => props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.1)' : 'rgba(76, 201, 240, 0.1)'};
   
   &:hover {
     transform: translateY(-10px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(76, 201, 240, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, ${props => props.theme.name === 'light' ? '0.1' : '0.4'});
+    border: 1px solid ${props => props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.3)' : 'rgba(76, 201, 240, 0.3)'};
   }
 `;
 
 const ProjectImage = styled.div`
   width: 100%;
   height: 0;
-  padding-top: 25%; /* Reduced from 56.25% to show only titles */
+  padding-top: 56.25%;
   overflow: hidden;
   position: relative;
   background-color: ${props => props.theme.colors.darkAccent};
@@ -114,7 +115,6 @@ const ProjectImage = styled.div`
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top; /* Show top part of image where title is */
     transition: transform 0.5s ease;
   }
   
@@ -123,29 +123,6 @@ const ProjectImage = styled.div`
   }
 `;
 
-// Add a component to handle image errors
-const ProjectImageWithFallback = ({ src, alt }) => {
-  const [imgSrc, setImgSrc] = React.useState(src);
-  const [imgError, setImgError] = React.useState(false);
-  
-  const onError = () => {
-    if (!imgError) {
-      setImgSrc('/images/projects/placeholder.jpg');
-      setImgError(true);
-    }
-  };
-  
-  return (
-    <ProjectImage>
-      <img 
-        src={imgSrc} 
-        alt={alt} 
-        onError={onError} 
-      />
-    </ProjectImage>
-  );
-};
-
 const ProjectContent = styled.div`
   padding: 1.5rem;
 `;
@@ -153,7 +130,7 @@ const ProjectContent = styled.div`
 const ProjectTitle = styled.h3`
   font-size: 1.4rem;
   margin-bottom: 0.8rem;
-  color: ${props => props.theme.colors.light};
+  color: ${props => props.theme.name === 'light' ? props.theme.colors.dark : props.theme.colors.light};
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -165,7 +142,7 @@ const ProjectTitle = styled.h3`
 
 const ProjectDescription = styled.p`
   font-size: 0.95rem;
-  color: rgba(224, 225, 221, 0.8);
+  color: ${props => props.theme.name === 'light' ? props.theme.colors.dark : 'rgba(224, 225, 221, 0.8)'};
   margin-bottom: 1.2rem;
   line-height: 1.5;
 `;
@@ -179,15 +156,15 @@ const TechStack = styled.div`
 
 const TechTag = styled.span`
   font-size: 0.75rem;
-  background-color: rgba(76, 201, 240, 0.1);
-  color: ${props => props.theme.colors.secondary};
+  background-color: ${props => props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.1)' : 'rgba(76, 201, 240, 0.1)'};
+  color: ${props => props.theme.name === 'light' ? props.theme.colors.secondary : props.theme.colors.secondary};
   padding: 0.3rem 0.7rem;
   border-radius: 50px;
   display: inline-block;
-  border: 1px solid rgba(76, 201, 240, 0.2);
+  border: 1px solid ${props => props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.2)' : 'rgba(76, 201, 240, 0.2)'};
   
   &:hover {
-    background-color: rgba(76, 201, 240, 0.2);
+    background-color: ${props => props.theme.name === 'light' ? 'rgba(58, 134, 255, 0.2)' : 'rgba(76, 201, 240, 0.2)'};
   }
 `;
 
@@ -204,6 +181,7 @@ const ProjectLink = styled.a`
   font-size: 0.9rem;
   font-weight: 500;
   transition: ${props => props.theme.transition};
+  cursor: pointer;
   
   &:hover {
     color: ${props => props.theme.colors.secondary};
@@ -215,36 +193,16 @@ const ProjectLink = styled.a`
   }
 `;
 
-const FilterButtons = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  
-  @media (max-width: ${props => props.theme.breakpoints.sm}) {
-    justify-content: center;
-  }
-`;
-
-const FilterButton = styled.button`
-  background-color: ${props => props.active ? props.theme.colors.primary : 'rgba(76, 201, 240, 0.1)'};
-  color: ${props => props.active ? 'white' : props.theme.colors.light};
-  border: 1px solid ${props => props.active ? props.theme.colors.primary : 'rgba(76, 201, 240, 0.2)'};
-  padding: 0.5rem 1rem;
-  border-radius: ${props => props.theme.borderRadius};
-  cursor: pointer;
-  transition: ${props => props.theme.transition};
-  font-size: 0.9rem;
-  
-  &:hover {
-    background-color: ${props => props.active ? props.theme.colors.primary : 'rgba(76, 201, 240, 0.2)'};
-    transform: translateY(-2px);
-  }
+const CodeBracket = styled.span`
+  color: ${props => props.theme.colors.accent};
+  font-family: ${props => props.theme.fonts.code};
+  font-weight: normal;
+  margin: 0 0.3rem;
 `;
 
 const ProjectCount = styled.div`
   font-size: 0.9rem;
-  color: rgba(224, 225, 221, 0.6);
+  color: ${props => props.theme.name === 'light' ? '#666666' : 'rgba(224, 225, 221, 0.6)'};
   margin-top: 0.5rem;
   margin-bottom: 1.5rem;
   
@@ -254,14 +212,102 @@ const ProjectCount = styled.div`
   }
 `;
 
-const CodeBracket = styled.span`
-  color: ${props => props.theme.colors.accent};
-  font-family: ${props => props.theme.fonts.code};
-  font-weight: normal;
-  margin: 0 0.3rem;
+// Chatbot Modal Styles
+const ChatbotModal = styled(motion.div)`
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+`;
+
+const ChatbotContent = styled.div`
+  background: ${props => props.theme.colors.background};
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  border: 2px solid ${props => props.theme.colors.primary};
+`;
+
+const ChatbotTitle = styled.h3`
+  color: #070ab9ff; /* Black color */
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+`;
+
+const ChatbotDescription = styled.p`
+  color: ${props => props.theme.colors.text};
+  margin-bottom: 2rem;
+  line-height: 1.6;
+`;
+
+const ChatbotButtons = styled.div`
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+`;
+
+const ChatbotButton = styled.button`
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &.primary {
+    background: ${props => props.theme.gradients.primary};
+    color: white;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(58, 134, 255, 0.4);
+    }
+  }
+  
+  &.secondary {
+    background: transparent;
+    color: ${props => props.theme.colors.primary};
+    border: 2px solid ${props => props.theme.colors.primary};
+    
+    &:hover {
+      background: ${props => props.theme.colors.primary};
+      color: white;
+    }
+  }
 `;
 
 const Projects = () => {
+  const { isDarkMode } = useContext(ThemeContext);
+  const navigate = useNavigate();
+  const [showChatbotModal, setShowChatbotModal] = useState(false);
+
+  const handleLiveDemo = (project) => {
+    if (project.isChatbot) {
+      setShowChatbotModal(true);
+    } else if (project.isInternal) {
+      navigate(project.liveLink);
+    } else {
+      window.open(project.liveLink, '_blank', 'noopener noreferrer');
+    }
+  };
+
+  const openChatbot = () => {
+    setShowChatbotModal(false);
+    // Add a small delay to ensure modal closes before chatbot opens
+    setTimeout(() => {
+      // Trigger chatbot to open (you'll need to implement this based on your chatbot component)
+      window.dispatchEvent(new CustomEvent('openChatbot'));
+    }, 300);
+  };
+
   return (
     <ProjectsSection id="projects">
       <Container>
@@ -289,14 +335,16 @@ const Projects = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <ProjectImageWithFallback 
-                src={project.image} 
-                alt={project.title} 
-              />
+              <ProjectImage>
+                <img 
+                  src={project.image || '/images/projects/placeholder.jpg'} 
+                  alt={project.title} 
+                />
+              </ProjectImage>
               
               <ProjectContent>
                 <ProjectTitle>
-                  <FaLaptopCode />
+                  {project.isChatbot ? <FaRobot /> : <FaLaptopCode />}
                   {project.title}
                 </ProjectTitle>
                 <ProjectDescription>{project.description}</ProjectDescription>
@@ -307,19 +355,48 @@ const Projects = () => {
                   ))}
                 </TechStack>
                 
-                <ProjectLinks>
-                  <ProjectLink href={project.githubLink} target="_blank" rel="noopener noreferrer">
-                    <FaGithub /> GitHub
-                  </ProjectLink>
-                  <ProjectLink href={project.liveLink} target="_blank" rel="noopener noreferrer">
-                    <FaExternalLinkAlt /> View Live
-                  </ProjectLink>
-                </ProjectLinks>
+               <ProjectLinks>
+  {project.githubLink && (
+    <ProjectLink href={project.githubLink} target="_blank" rel="noopener noreferrer">
+      <FaGithub /> GitHub
+    </ProjectLink>
+  )}
+  <ProjectLink onClick={() => handleLiveDemo(project)}>
+    <FaExternalLinkAlt /> Live Demo
+  </ProjectLink>
+</ProjectLinks>
               </ProjectContent>
             </ProjectCard>
           ))}
         </ProjectsContainer>
       </Container>
+
+      {/* Chatbot Modal */}
+      {showChatbotModal && (
+        <ChatbotModal
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setShowChatbotModal(false)}
+        >
+          <ChatbotContent onClick={(e) => e.stopPropagation()}>
+            <ChatbotTitle>🤖 AI Assistant Demo</ChatbotTitle>
+            <ChatbotDescription>
+              Experience my AI chatbot assistant! It can answer questions about my automation services, 
+              technical expertise, and project portfolio. The chatbot uses advanced n8n workflows and 
+              AI integration to provide intelligent responses.
+            </ChatbotDescription>
+            <ChatbotButtons>
+              <ChatbotButton className="primary" onClick={openChatbot}>
+                Open Chatbot
+              </ChatbotButton>
+              <ChatbotButton className="secondary" onClick={() => setShowChatbotModal(false)}>
+                Close
+              </ChatbotButton>
+            </ChatbotButtons>
+          </ChatbotContent>
+        </ChatbotModal>
+      )}
     </ProjectsSection>
   );
 };

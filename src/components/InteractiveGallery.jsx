@@ -213,23 +213,6 @@ const ProgressBar = styled.div`
   transition: width 0.2s linear;
 `;
 
-// Image component to handle image errors
-const ProjectImageWithFallback = ({ src, alt }) => {
-  const [imgSrc, setImgSrc] = React.useState(src || '/images/projects/placeholder.jpg');
-  const [imgError, setImgError] = React.useState(false);
-  
-  const onError = () => {
-    if (!imgError) {
-      setImgSrc('/images/projects/placeholder.jpg');
-      setImgError(true);
-    }
-  };
-  
-  return (
-    <img src={imgSrc} alt={alt} onError={onError} />
-  );
-};
-
 const InteractiveGallery = () => {
   const [[currentIndex, direction], setCurrentIndex] = useState([0, 0]);
   const [progress, setProgress] = useState(0);
@@ -300,9 +283,9 @@ const InteractiveGallery = () => {
             transition={{ type: 'tween', duration: 0.5 }}
           >
             <ProjectPreview>
-              <ProjectImageWithFallback 
-                src={projects[currentIndex].image} 
-                alt={projects[currentIndex].title}
+              <img 
+                src={projects[currentIndex].image || '/images/projects/placeholder.jpg'} 
+                alt={projects[currentIndex].title} 
               />
               <ProjectInfo>
                 <ProjectTitle>{projects[currentIndex].title}</ProjectTitle>
@@ -312,14 +295,18 @@ const InteractiveGallery = () => {
                     <TechTag key={index}>{tech}</TechTag>
                   ))}
                 </TechStack>
-                <div>
-                  <ProjectLink href={projects[currentIndex].githubLink} target="_blank" rel="noopener noreferrer">
-                    View GitHub
-                  </ProjectLink>
-                  <ProjectLink href={projects[currentIndex].liveLink} target="_blank" rel="noopener noreferrer">
-                    Live Demo
-                  </ProjectLink>
-                </div>
+                
+                {/* Only show buttons for non-DaNiPatStore projects */}
+                {projects[currentIndex].title !== "DaNiPatStore" && (
+                  <div>
+                    <ProjectLink href={projects[currentIndex].githubLink} target="_blank" rel="noopener noreferrer">
+                      View GitHub
+                    </ProjectLink>
+                    <ProjectLink href={projects[currentIndex].liveLink} target="_blank" rel="noopener noreferrer">
+                      Live Demo
+                    </ProjectLink>
+                  </div>
+                )}
               </ProjectInfo>
               <ExpandButton>
                 <FaExpand />
@@ -343,10 +330,7 @@ const InteractiveGallery = () => {
             active={index === currentIndex}
             onClick={() => handleThumbnailClick(index)}
           >
-            <ProjectImageWithFallback 
-              src={project.image} 
-              alt={`Thumbnail for ${project.title}`}
-            />
+            <img src={project.image || '/images/projects/placeholder.jpg'} alt={`Thumbnail for ${project.title}`} />
           </Thumbnail>
         ))}
       </ThumbsContainer>

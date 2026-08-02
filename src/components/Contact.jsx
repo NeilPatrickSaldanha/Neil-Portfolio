@@ -18,7 +18,9 @@ const Container = styled.div`
 
 const SectionTitle = styled(motion.h2)`
   font-size: 2.5rem;
-  color: ${props => props.theme.colors.primary};
+  color: ${props => props.theme.name === 'light'
+    ? props.theme.colors.primary
+    : props.theme.colors.primary};
   margin-bottom: 1.5rem;
   position: relative;
   display: inline-block;
@@ -62,24 +64,32 @@ const IconContainer = styled.div`
   color: ${props => props.theme.colors.primary};
   width: 50px;
   height: 50px;
-  background-color: rgba(58, 134, 255, 0.1);
+  background-color: ${props => props.theme.name === 'light'
+    ? 'rgba(30, 111, 234, 0.1)'
+    : 'rgba(58, 134, 255, 0.1)'};
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 15px rgba(58, 134, 255, 0.15);
+  box-shadow: ${props => props.theme.name === 'light'
+    ? '0 0 15px rgba(30, 111, 234, 0.15)'
+    : '0 0 15px rgba(58, 134, 255, 0.15)'};
 `;
 
 const ContactText = styled.div`
   h3 {
     font-size: 1.2rem;
     margin-bottom: 0.5rem;
-    color: ${props => props.theme.colors.light};
+    color: ${props => props.theme.name === 'light'
+      ? props.theme.colors.dark
+      : props.theme.colors.light};
   }
   
   p {
     font-size: 1rem;
-    color: rgba(224, 225, 221, 0.8);
+    color: ${props => props.theme.name === 'light'
+      ? props.theme.colors.text
+      : 'rgba(224, 225, 221, 0.8)'};
     line-height: 1.5;
   }
 `;
@@ -97,26 +107,38 @@ const SocialLink = styled.a`
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  background-color: rgba(58, 134, 255, 0.1);
-  color: ${props => props.theme.colors.light};
+  background-color: ${props => props.theme.name === 'light'
+    ? 'rgba(30, 111, 234, 0.1)'
+    : 'rgba(58, 134, 255, 0.1)'};
+  color: ${props => props.theme.name === 'light'
+    ? props.theme.colors.primary
+    : props.theme.colors.light};
   font-size: 1.2rem;
   transition: ${props => props.theme.transition};
-  border: 1px solid rgba(76, 201, 240, 0.2);
+  border: 1px solid ${props => props.theme.name === 'light'
+    ? 'rgba(30, 111, 234, 0.2)'
+    : 'rgba(76, 201, 240, 0.2)'};
   
   &:hover {
     background-color: ${props => props.theme.colors.primary};
     color: white;
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(58, 134, 255, 0.3);
+    box-shadow: ${props => props.theme.name === 'light'
+      ? '0 5px 15px rgba(30, 111, 234, 0.3)'
+      : '0 5px 15px rgba(58, 134, 255, 0.3)'};
   }
 `;
 
 const ContactForm = styled(motion.form)`
-  background-color: rgba(27, 38, 59, 0.7);
+  background-color: ${props => props.theme.name === 'light'
+    ? 'rgba(224, 236, 249, 0.9)'
+    : 'rgba(27, 38, 59, 0.7)'};
   padding: 2rem;
   border-radius: ${props => props.theme.borderRadius};
   box-shadow: ${props => props.theme.boxShadow};
-  border: 1px solid rgba(76, 201, 240, 0.1);
+  border: 1px solid ${props => props.theme.name === 'light'
+    ? 'rgba(30, 111, 234, 0.1)'
+    : 'rgba(76, 201, 240, 0.1)'};
 `;
 
 const FormGroup = styled.div`
@@ -127,23 +149,34 @@ const Label = styled.label`
   display: block;
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
-  color: ${props => props.theme.colors.light};
+  color: ${props => props.theme.name === 'light'
+    ? props.theme.colors.dark
+    : props.theme.colors.light};
+  font-weight: 500;
 `;
 
 const Input = styled.input`
   width: 100%;
   padding: 0.8rem;
   font-size: 1rem;
-  border: 1px solid rgba(76, 201, 240, 0.2);
+  border: 1px solid ${props => props.theme.name === 'light'
+    ? 'rgba(30, 111, 234, 0.2)'
+    : 'rgba(76, 201, 240, 0.2)'};
   border-radius: ${props => props.theme.borderRadius};
   font-family: inherit;
-  background-color: rgba(13, 27, 42, 0.7);
-  color: ${props => props.theme.colors.light};
+  background-color: ${props => props.theme.name === 'light'
+    ? 'rgba(255, 255, 255, 0.9)'
+    : 'rgba(13, 27, 42, 0.7)'};
+  color: ${props => props.theme.name === 'light'
+    ? props.theme.colors.dark
+    : props.theme.colors.light};
   
   &:focus {
     outline: none;
     border-color: ${props => props.theme.colors.primary};
-    box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.2);
+    box-shadow: 0 0 0 2px ${props => props.theme.name === 'light'
+      ? 'rgba(30, 111, 234, 0.2)'
+      : 'rgba(76, 201, 240, 0.2)'};
   }
 `;
 
@@ -151,18 +184,26 @@ const TextArea = styled.textarea`
   width: 100%;
   padding: 0.8rem;
   font-size: 1rem;
-  border: 1px solid rgba(76, 201, 240, 0.2);
+  border: 1px solid ${props => props.theme.name === 'light'
+    ? 'rgba(30, 111, 234, 0.2)'
+    : 'rgba(76, 201, 240, 0.2)'};
   border-radius: ${props => props.theme.borderRadius};
   resize: vertical;
   min-height: 150px;
   font-family: inherit;
-  background-color: rgba(13, 27, 42, 0.7);
-  color: ${props => props.theme.colors.light};
+  background-color: ${props => props.theme.name === 'light'
+    ? 'rgba(255, 255, 255, 0.9)'
+    : 'rgba(13, 27, 42, 0.7)'};
+  color: ${props => props.theme.name === 'light'
+    ? props.theme.colors.dark
+    : props.theme.colors.light};
   
   &:focus {
     outline: none;
     border-color: ${props => props.theme.colors.primary};
-    box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.2);
+    box-shadow: 0 0 0 2px ${props => props.theme.name === 'light'
+      ? 'rgba(30, 111, 234, 0.2)'
+      : 'rgba(76, 201, 240, 0.2)'};
   }
 `;
 
@@ -178,7 +219,9 @@ const SubmitButton = styled(motion.button)`
   font-weight: 600;
   
   &:hover {
-    box-shadow: 0 5px 15px rgba(58, 134, 255, 0.3);
+    box-shadow: ${props => props.theme.name === 'light'
+      ? '0 5px 15px rgba(30, 111, 234, 0.3)'
+      : '0 5px 15px rgba(58, 134, 255, 0.3)'};
     transform: translateY(-2px);
   }
   
@@ -192,7 +235,9 @@ const SubmitButton = styled(motion.button)`
 
 const SuccessMessage = styled(motion.div)`
   padding: 1rem;
-  background-color: rgba(6, 214, 160, 0.1);
+  background-color: ${props => props.theme.name === 'light'
+    ? 'rgba(10, 130, 97, 0.1)'
+    : 'rgba(6, 214, 160, 0.1)'};
   border: 1px solid ${props => props.theme.colors.success};
   color: ${props => props.theme.colors.success};
   border-radius: ${props => props.theme.borderRadius};
@@ -201,7 +246,9 @@ const SuccessMessage = styled(motion.div)`
 
 const ConnectTitle = styled.h3`
   font-size: 1.5rem;
-  color: ${props => props.theme.colors.light};
+  color: ${props => props.theme.name === 'light'
+    ? props.theme.colors.primary
+    : props.theme.colors.light};
   margin-bottom: 1.5rem;
   position: relative;
   display: inline-block;
