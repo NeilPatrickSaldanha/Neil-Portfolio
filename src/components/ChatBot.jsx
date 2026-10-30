@@ -40,15 +40,19 @@ const ChatBot = () => {
     try {
       console.log('🚀 Sending to webhook:', currentInput);
       
-      const webhookUrl = process.env.REACT_APP_CHAT_WEBHOOK_URL || 'http://localhost:5678/webhook/chat';
-      const response = await fetch(webhookUrl, {
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          chatInput: currentInput
+          chatInput: currentInput,
+          // Skip the canned greeting; send recent turns so the bot has context
+          conversationHistory: messages.slice(1).map(m => ({
+            role: m.type === 'user' ? 'user' : 'assistant',
+            content: m.text
+          }))
         }),
       });
 
