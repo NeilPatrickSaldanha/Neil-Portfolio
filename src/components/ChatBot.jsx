@@ -40,7 +40,8 @@ const ChatBot = () => {
     try {
       console.log('🚀 Sending to webhook:', currentInput);
       
-      const response = await fetch('https://neilsautomation.app.n8n.cloud/webhook/chat', {
+      const webhookUrl = process.env.REACT_APP_CHAT_WEBHOOK_URL || 'http://localhost:5678/webhook/chat';
+      const response = await fetch(webhookUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

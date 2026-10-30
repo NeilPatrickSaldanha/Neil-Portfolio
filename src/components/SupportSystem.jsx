@@ -185,7 +185,8 @@ const SupportSystem = () => {
 
       console.log('Sending to webhook:', webhookPayload); // Debug log
       
-      const response = await fetch('https://n8n.srv893971.hstgr.cloud/webhook/support-ticket', {
+      const webhookUrl = process.env.REACT_APP_SUPPORT_WEBHOOK_URL || 'http://localhost:5678/webhook/support-ticket';
+      const response = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',

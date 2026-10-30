@@ -677,7 +677,8 @@ const LinkedInAnalyzer = () => {
     try {
       console.log('Sending request with data:', formData);
       
-      const response = await fetch('https://neilsautomation.app.n8n.cloud/webhook/linkedin-analyzer', {
+      const webhookUrl = process.env.REACT_APP_LINKEDIN_WEBHOOK_URL || 'http://localhost:5678/webhook/linkedin-analyzer';
+      const response = await fetch(webhookUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
