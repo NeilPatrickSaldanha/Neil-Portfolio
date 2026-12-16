@@ -1,9 +1,33 @@
 // Portfolio chatbot. Replaces the n8n "Personal Brand AI Assistant" workflow.
-const { chatCompletion } = require('./_openai');
+const { chatCompletion, isFlagged } = require('./_openai');
 const { CHAT_SYSTEM_PROMPT } = require('./_prompts');
+const guard = require('../src/data/chat-guard.json');
+const { chatbot } = require('../src/data/content.json');
 
 const MAX_INPUT_CHARS = 1000;
 const MAX_HISTORY = 10;
+const REFUSAL = chatbot.refusal;
+
+// The same guardrails the chat widget checks, so a request sent straight to this endpoint can't skip them.
+const rules = (list) => list.map((p) => new RegExp(p, 'i'));
+const BLOCK = [...rules(guard.abuse), ...rules(guard.probing), ...rules(guard.personal)];
+const OFF_TOPIC = rules(guard.offTopic);
+const ON_TOPIC = new RegExp(guard.onTopic, 'i');
+const breaksGuard = (text) => {
+  const t = text.toLowerCase();
+  return BLOCK.some((r) => r.test(t)) || (OFF_TOPIC.some((r) => r.test(t)) && !ON_TOPIC.test(t));
+};
+
+// House style, enforced even if the model slips: no markdown emphasis, no emojis, no em dashes
+const clean = (text) =>
+  text
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/\*(.*?)\*/g, '$1')
+    .replace(/\p{Extended_Pictographic}️?/gu, '')
+    .replace(/\s*—\s*/g, ', ')
+    .replace(/ {2,}/g, ' ')
+    .replace(/ +([.,!?])/g, '$1')
+    .trim();
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -20,21 +44,27 @@ module.exports = async (req, res) => {
     .slice(-MAX_HISTORY)
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_INPUT_CHARS) }));
 
+  // Guardrail hits get a fixed reply and never reach the model
+  if (breaksGuard(chatInput)) {
+    return res.status(200).json({ text: REFUSAL, timestamp: new Date().toISOString() });
+  }
+
   try {
+    if (await isFlagged(chatInput)) {
+      return res.status(200).json({ text: REFUSAL, timestamp: new Date().toISOString() });
+    }
+
     const reply = await chatCompletion({
       messages: [
         { role: 'system', content: CHAT_SYSTEM_PROMPT },
         ...history,
         { role: 'user', content: chatInput },
       ],
-      maxTokens: 250,
-      temperature: 0.7,
+      maxTokens: 220,
+      temperature: 0.3,
     });
 
-    // Strip markdown bold/italic, same as the old n8n Code node
-    const text = reply.replace(/\*\*(.*?)\*\*/g, '$1').replace(/\*(.*?)\*/g, '$1').trim();
-
-    res.status(200).json({ text, timestamp: new Date().toISOString() });
+    res.status(200).json({ text: clean(reply), timestamp: new Date().toISOString() });
   } catch (error) {
     console.error(error);
     res.status(502).json({ error: 'AI service unavailable' });

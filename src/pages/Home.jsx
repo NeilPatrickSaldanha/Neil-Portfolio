@@ -1,23 +1,22 @@
-import React from 'react';
-import styled from 'styled-components';
 import Hero from '../components/Hero';
-import ParticleBackground from '../components/ParticleBackground';
+import Featured from '../components/Featured';
+import ProjectList from '../components/ProjectList';
+import About from '../components/About';
+import Skills from '../components/Skills';
+import Experience from '../components/Experience';
+import Contact from '../components/Contact';
 
-const PageContainer = styled.div`
-  min-height: 100vh;
-  width: 100%;
-  background: ${props => props.theme.colors.background};
-  padding-top: 80px;
-`;
-
-const Home = () => {
+// One steady dark background for the whole page (no colour wipe between sections).
+export default function Home() {
   return (
-    <PageContainer>
-      <Hero>
-        <ParticleBackground />
-      </Hero>
-    </PageContainer>
+    <main>
+      <Hero />
+      <Featured />
+      <ProjectList />
+      <About />
+      <Skills />
+      <Experience />
+      <Contact />
+    </main>
   );
-};
-
-export default Home;
+}

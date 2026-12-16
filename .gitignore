@@ -23,3 +23,16 @@ yarn-debug.log*
 yarn-error.log*
 
 .vercel
+
+# vite
+/dist
+.env
+/dist-ssr
+
+# old versions saved by the /edit text editor
+/.content-history
+
+# original source images Neil supplied (the site serves the .webp copies made from them)
+/public/images/NeilPhoto.png
+/public/images/NPSLogo.png
+/public/images/projects/*Pic.png

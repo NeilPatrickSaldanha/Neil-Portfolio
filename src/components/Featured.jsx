@@ -1,0 +1,88 @@
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { projects, projectsSection } from '../data/content';
+import Accent from '../lib/Accent';
+import ProjectArt from './ProjectArt';
+import { Arrow } from '../lib/icons';
+import { gsap, revealLines, reducedMotion, useIsoLayoutEffect } from '../lib/motion';
+import './Featured.css';
+
+const featured = projects.filter((p) => p.featured);
+
+export default function Featured() {
+  const scope = useRef(null);
+
+  useIsoLayoutEffect(() => {
+    const root = scope.current;
+    if (!root || reducedMotion()) return undefined;
+    const mm = gsap.matchMedia(root);
+
+    // Every screen size: the section pins and vertical scrolling slides the cards sideways.
+    mm.add('(min-width: 0px)', () => {
+      revealLines(root.querySelector('.featured__title'));
+      const track = root.querySelector('.featured__track');
+      const viewport = root.querySelector('.featured__viewport');
+      // How far the track must travel for the last card to sit fully on screen (the viewport's left padding is not usable width).
+      const distance = () => {
+        const padLeft = parseFloat(getComputedStyle(viewport).paddingLeft);
+        return Math.max(0, track.scrollWidth - (viewport.clientWidth - padLeft));
+      };
+
+      // The section pins and vertical scrolling slides the cards sideways until the last card is fully in view.
+      const slide = gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: root,
+          start: 'top top',
+          end: () => `+=${distance() * 1.3}`, // a little extra scroll so the slide feels unhurried
+          pin: true,
+          anticipatePin: 1,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+        },
+      });
+
+
+
+      // Sideways trackpad swipes over the track move it too, by scrolling the page.
+      const wheel = (e) => {
+        const st = slide.scrollTrigger;
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !st.isActive) return;
+        e.preventDefault();
+        window.scrollBy(0, e.deltaX);
+      };
+      root.addEventListener('wheel', wheel, { passive: false });
+      return () => root.removeEventListener('wheel', wheel);
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  return (
+    <section className="featured" id="projects" ref={scope}>
+      <div className="featured__head wrap">
+        <div className="featured__heading">
+          <Accent as="h2" className="h2 featured__title" text={projectsSection.featuredHeading} />
+        </div>
+      </div>
+
+      <div className="featured__viewport">
+        <ol className="featured__track">
+          {featured.map((p, i) => (
+            <li key={p.slug} className="featured__card">
+              <Link to={`/projects/${p.slug}`} className="featured__link" data-cursor>
+                <ProjectArt project={p} thumb />
+                <div className="featured__body">
+                  <h3>{p.title}</h3>
+                  <p className="muted">{p.tagline}</p>
+                  <span className="featured__go" aria-hidden="true"><Arrow /></span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

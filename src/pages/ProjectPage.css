@@ -1,0 +1,39 @@
+.pp { padding-top: 72px; }
+.pp__top { display: grid; gap: 1.4rem; justify-items: start; padding-block: clamp(3rem, 7vw, 6rem) 3rem; }
+.pp__back { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--silver); }
+.pp__back:hover { color: var(--ivory); }
+.pp__title { font-size: var(--step-h2); max-width: 18ch; }
+.pp__tagline { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem); max-width: 40rem; color: rgb(232 229 223 / 0.8); }
+.pp__tech { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pp__actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+/* The full screenshot at its own proportions: nothing cropped, zoomed or tinted */
+.pp__hero-art.rise { --i: 5; }
+.pp__hero-art { border-radius: var(--radius); border: 1px solid var(--line); background: var(--charcoal); }
+.pp__hero-art::after { display: none; }
+.pp__hero-art img { width: 100%; height: auto; max-height: 85vh; object-fit: contain; filter: none; }
+.pp__hero-art .art__placeholder { position: relative; aspect-ratio: 16 / 9; }
+
+.pp__body { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+.pp__desc { font: 400 clamp(1.4rem, 1.1rem + 1.1vw, 2.1rem) / 1.35 var(--serif); }
+.pp__sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.pp__section {
+  display: grid; align-content: start; gap: 0.7rem; padding: clamp(1.4rem, 2.5vw, 2rem);
+  background: linear-gradient(160deg, rgb(58 23 24 / 0.22), rgb(41 41 41 / 0.55) 55%);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.pp__section .counter { color: #d9a3a5; }
+.pp__section h3 { font: 400 clamp(1.3rem, 1.1rem + 0.5vw, 1.6rem) / 1.2 var(--serif); }
+.pp__section-text { margin: 0; font-size: 1rem; line-height: 1.75; color: #d6d2cc; }
+
+.pp__next { padding-block: 1rem clamp(3rem, 6vw, 4.5rem); color: var(--silver); font-size: 0.95rem; }
+.pp__next-link {
+  display: inline-flex; align-items: center; gap: 0.35rem; color: var(--ivory); font-weight: 500;
+  text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.3s;
+}
+.pp__next-link:hover { text-decoration-color: var(--ivory); }
+.pp__next-link .arrow { transition: transform 0.4s var(--ease); }
+.pp__next-link:hover .arrow { transform: translate(3px, -3px); }
+
+

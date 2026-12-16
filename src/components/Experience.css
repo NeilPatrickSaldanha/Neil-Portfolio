@@ -1,0 +1,29 @@
+.exp__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.exp__head > div { display: grid; gap: 1.2rem; }
+.exp__sub { max-width: 34rem; }
+
+.exp__list { position: relative; padding-left: 2.5rem; }
+.exp__rail { position: absolute; left: 7px; top: 0.6rem; bottom: 0; width: 1px; background: var(--line); }
+.exp__rail-fill { position: absolute; inset: 0; background: linear-gradient(var(--accent), #d9a3a5); transform-origin: top; }
+
+.exp__group + .exp__group { margin-top: 4rem; }
+.exp__group-title {
+  /* Group headings: Fraunces (bolder, brighter) so they stand apart from the mono dates and the Caslon role titles */
+  font: 500 clamp(1.35rem, 1.1rem + 0.7vw, 1.75rem) / 1.1 var(--list);
+  letter-spacing: 0; text-transform: none; color: #f6f3ee; gap: 0.75rem; margin-bottom: 1.5rem;
+}
+.exp__group-title::before { content: ''; width: 1.4rem; height: 2px; border-radius: 2px; background: var(--accent); }
+
+.exp__item { position: relative; display: grid; grid-template-columns: 13rem 1fr; gap: 2rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.exp__dot {
+  position: absolute; left: calc(-2.5rem + 1px); top: 2.35rem; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--black); border: 1px solid var(--line-strong);
+}
+.exp__body { display: grid; gap: 0.5rem; }
+.exp__body h4 { font: 400 var(--step-h3) / 1.1 var(--serif); margin: 0; }
+.exp__body ul { margin: 0.6rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; color: rgb(232 229 223 / 0.78); }
+.exp__body li::marker { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .exp__item { grid-template-columns: 1fr; gap: 0.6rem; }
+}

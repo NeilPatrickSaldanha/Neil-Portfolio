@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#160f11" />
+    <meta name="description" content="Neil Patrick Saldanha - Software Development & Network Engineering Portfolio" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://neilpatricksaldanha.xyz/" />
+    <meta property="og:title" content="Neil Patrick Saldanha - Portfolio" />
+    <meta property="og:description" content="Portfolio of Neil Patrick Saldanha - Software Development & Network Engineering Student" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preload" as="image" href="/images/neil-cutout.webp" imagesrcset="/images/neil-cutout-600.webp 600w, /images/neil-cutout.webp 957w" imagesizes="(max-width: 900px) 70vw, 560px" type="image/webp" fetchpriority="high" />
+    <title>Neil Patrick Saldanha - Portfolio</title>
+    <script>
+      // Before first paint: note whether the welcome screen was already seen and whether motion is off.
+      try {
+        var h = document.documentElement;
+        h.classList.add('js');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // a refresh starts at the top, not where you left off
+        if (sessionStorage.getItem('welcomed')) h.classList.add('pre-seen');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search)) h.classList.add('no-motion');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

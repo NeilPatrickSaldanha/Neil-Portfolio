@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit site text</title>
+<style>
+  :root { --bg: #151515; --panel: #1d1d1d; --field: #232323; --ivory: #e8e5df; --silver: #bab4ae; --dim: #8a8480; --accent: #a34d55; --rose: #d9a3a5; --line: rgb(232 229 223 / .12); --line2: rgb(232 229 223 / .22); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ivory); font: 400 15px/1.5 Inter, system-ui, -apple-system, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 14px 24px; background: rgb(21 21 21 / .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header h1 { font: 500 16px/1 inherit; margin: 0; white-space: nowrap; }
+  #search { flex: 1; max-width: 360px; background: var(--field); border: 1px solid var(--line2); color: var(--ivory); border-radius: 99px; padding: 9px 14px; font: inherit; }
+  #status { font-size: 13px; color: var(--silver); margin-left: auto; white-space: nowrap; }
+  #status.dirty { color: var(--rose); }
+  .btn { border: 1px solid rgb(163 77 85 / .7); background: #3a1718; color: var(--ivory); border-radius: 99px; padding: 9px 18px; font: 500 14px/1 inherit; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .btn:hover { border-color: var(--rose); }
+  .btn.ghost { background: transparent; border-color: var(--line2); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .layout { display: grid; grid-template-columns: 230px 1fr; gap: 0; }
+  nav { position: sticky; top: 61px; align-self: start; height: calc(100vh - 61px); overflow: auto; padding: 18px 10px; border-right: 1px solid var(--line); }
+  nav a { display: block; padding: 8px 14px; border-radius: 8px; color: var(--silver); text-decoration: none; font-size: 14px; }
+  nav a:hover, nav a.on { background: var(--panel); color: var(--ivory); }
+  main { padding: 26px clamp(18px, 4vw, 48px) 120px; max-width: 900px; }
+  .tip { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 12px 16px; color: var(--silver); font-size: 14px; margin-bottom: 26px; }
+  .tip b { color: var(--ivory); font-weight: 500; }
+  section.sec { margin-bottom: 46px; scroll-margin-top: 80px; }
+  section.sec > h2 { font: 400 28px/1.1 Georgia, 'Times New Roman', serif; margin: 0 0 18px; }
+  .group { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 12px 0; }
+  .group > summary { cursor: pointer; padding: 12px 16px; font-weight: 500; list-style: none; display: flex; align-items: center; gap: 10px; }
+  .group > summary::before { content: '▸'; color: var(--rose); transition: transform .2s; }
+  .group[open] > summary::before { transform: rotate(90deg); }
+  .group > .body { padding: 4px 16px 14px; }
+  .field { margin: 14px 0; }
+  .field > label { display: block; font-size: 12.5px; letter-spacing: .04em; color: var(--silver); margin-bottom: 6px; }
+  .field > label small { color: var(--dim); letter-spacing: 0; margin-left: 6px; }
+  textarea { width: 100%; resize: vertical; min-height: 42px; background: var(--field); color: var(--ivory); border: 1px solid var(--line2); border-radius: 9px; padding: 10px 12px; font: inherit; line-height: 1.55; }
+  textarea:focus, #search:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px rgb(163 77 85 / .25); }
+  textarea.changed { border-color: rgb(217 163 165 / .6); }
+  .list { display: grid; gap: 8px; }
+  .row { display: flex; gap: 8px; align-items: flex-start; }
+  .row textarea { min-height: 40px; }
+  .x { flex: none; width: 34px; height: 40px; border-radius: 9px; border: 1px solid var(--line2); background: transparent; color: var(--silver); cursor: pointer; font-size: 18px; }
+  .x:hover { color: var(--rose); border-color: var(--rose); }
+  .add { justify-self: start; background: none; border: 1px dashed var(--line2); color: var(--silver); border-radius: 9px; padding: 7px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+  .add:hover { color: var(--ivory); border-color: var(--ivory); }
+  .hidden { display: none !important; }
+  .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; background: var(--ivory); color: #151515; padding: 10px 18px; border-radius: 99px; font-weight: 500; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  .toast.err { background: #f3c1c4; }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } nav { display: none; } header { flex-wrap: wrap; } #search { order: 5; max-width: none; flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Edit site text</h1>
+  <input id="search" type="search" placeholder="Find text… (e.g. LedgerLine, soccer, email)">
+  <span id="status">Loading…</span>
+  <a class="btn ghost" href="/" target="_blank" rel="noopener">Open site ↗</a>
+  <button class="btn" id="save" disabled>Save</button>
+</header>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main>
+    <div class="tip">
+      Type in any box, then press <b>Save</b> (or <b>⌘S</b>). The site updates straight away in its own tab.
+      In headlines, wrap a word in <b>*asterisks*</b> to make it the oxblood accent word, like <b>Featured *Projects*</b>.
+      Every save keeps the previous version, so nothing is lost.
+    </div>
+    <div id="form"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // Friendly names for the sections and the most common fields.
+  const SECTIONS = {
+    site: 'Site & navigation', preloader: 'Welcome screen', hero: 'Hero (top of page)', projectsSection: 'Projects: headings',
+    projects: 'Projects', about: 'About', skills: 'Skills', experience: 'Experience & resume', contact: 'Contact',
+    footer: 'Footer', chatbot: 'Chat assistant', analyzer: 'LinkedIn analyzer page',
+  };
+  const LABELS = {
+    title: 'Title', tagline: 'One-line summary (shown on cards)', description: 'Full description (project page)', tech: 'Tech tags',
+    category: 'Category', github: 'GitHub link', live: 'Live link', headline: 'Headline', heading: 'Heading', label: 'Small label',
+    text: 'Text', body: 'Text', items: 'Items', highlights: 'Highlighted phrases (shown in rose)', sub: 'Small line under it',
+    name: 'Name', role: 'Role', org: 'Organisation', dates: 'Dates', points: 'Bullet points', hint: 'Hint',
+    intro: 'Intro paragraph', greeting: 'First message', placeholder: 'Input placeholder', prompts: 'Labels above the chat button',
+    email: 'Email', phone: 'Phone', location: 'Location', copyright: 'Copyright line', word: 'Big word', button: 'Button',
+  };
+  // Not text: kept as they are and not shown.
+  const HIDE = new Set(['slug', 'image', 'icon', 'href', 'featured', 'pending', 'file', 'w', 'h', 'nav']);
+
+  let data, saved;
+  const form = document.getElementById('form'), nav = document.getElementById('nav');
+  const status = document.getElementById('status'), saveBtn = document.getElementById('save'), toast = document.getElementById('toast');
+  const pretty = (k) => LABELS[k] || k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+  const itemName = (o, i) => o.title || o.name || o.role || o.label || o.word || o.q || `Item ${i + 1}`;
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  function grow(t) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; }
+  function box(get, set, original) {
+    const t = el('textarea'); t.rows = 1; t.value = get(); t.spellcheck = true;
+    t.addEventListener('input', () => { set(t.value); grow(t); t.classList.toggle('changed', t.value !== original); markDirty(); });
+    requestAnimationFrame(() => grow(t));
+    return t;
+  }
+
+  // Draw one value: strings become text boxes, lists of strings become editable lists, objects become groups.
+  function render(parent, obj, key, path) {
+    const value = obj[key];
+    if (HIDE.has(key)) return;
+    if (typeof value === 'string') {
+      const f = el('div', 'field'); f.dataset.search = `${pretty(key)} ${value}`.toLowerCase();
+      const l = el('label', '', pretty(key));
+      f.append(l, box(() => obj[key], (v) => { obj[key] = v; }, value));
+      parent.append(f);
+    } else if (Array.isArray(value) && value.every((v) => typeof v === 'string')) {
+      const f = el('div', 'field'); f.dataset.search = `${pretty(key)} ${value.join(' ')}`.toLowerCase();
+      f.append(el('label', '', pretty(key)));
+      const list = el('div', 'list');
+      const draw = () => {
+        list.innerHTML = '';
+        value.forEach((v, i) => {
+          const row = el('div', 'row');
+          const x = el('button', 'x', '×'); x.type = 'button'; x.title = 'Remove';
+          x.onclick = () => { value.splice(i, 1); draw(); markDirty(); };
+          row.append(box(() => value[i], (nv) => { value[i] = nv; }, v), x);
+          list.append(row);
+        });
+        const add = el('button', 'add', '+ Add another'); add.type = 'button';
+        add.onclick = () => { value.push(''); draw(); markDirty(); list.querySelectorAll('textarea')[value.length - 1]?.focus(); };
+        list.append(add);
+      };
+      draw(); f.append(list); parent.append(f);
+    } else if (Array.isArray(value)) {
+      value.forEach((item, i) => {
+        if (item && typeof item === 'object') group(parent, item, `${pretty(key)}: ${itemName(item, i)}`);
+      });
+    } else if (value && typeof value === 'object') {
+      group(parent, value, pretty(key));
+    }
+  }
+  function group(parent, obj, title) {
+    const d = el('details', 'group'); const s = el('summary', '', title); const b = el('div', 'body');
+    d.append(s, b); Object.keys(obj).forEach((k) => render(b, obj, k)); parent.append(d);
+  }
+
+  function build() {
+    form.innerHTML = ''; nav.innerHTML = '';
+    Object.keys(data).forEach((sec) => {
+      const s = el('section', 'sec'); s.id = sec;
+      s.append(el('h2', '', SECTIONS[sec] || pretty(sec)));
+      const val = data[sec];
+      if (Array.isArray(val)) val.forEach((item, i) => group(s, item, itemName(item, i)));
+      else Object.keys(val).forEach((k) => render(s, val, k));
+      form.append(s);
+      const a = el('a', '', SECTIONS[sec] || pretty(sec)); a.href = `#${sec}`; nav.append(a);
+    });
+  }
+
+  function markDirty() {
+    const dirty = JSON.stringify(data) !== saved;
+    saveBtn.disabled = !dirty;
+    status.textContent = dirty ? 'Unsaved changes' : 'All changes saved';
+    status.classList.toggle('dirty', dirty);
+  }
+  function flash(msg, err) { toast.textContent = msg; toast.classList.toggle('err', !!err); toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2200); }
+
+  async function save() {
+    if (saveBtn.disabled) return;
+    saveBtn.disabled = true; status.textContent = 'Saving…';
+    try {
+      const res = await fetch('/__content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error || 'Save failed');
+      saved = JSON.stringify(data);
+      document.querySelectorAll('textarea.changed').forEach((t) => t.classList.remove('changed'));
+      markDirty(); flash('Saved. The site has updated.');
+    } catch (e) { markDirty(); flash(`Couldn't save: ${e.message}`, true); }
+  }
+  saveBtn.onclick = save;
+  addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
+  addEventListener('beforeunload', (e) => { if (!saveBtn.disabled) { e.preventDefault(); e.returnValue = ''; } });
+
+  // Search: show only fields (and the groups/sections holding them) that contain the text.
+  document.getElementById('search').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.field').forEach((f) => f.classList.toggle('hidden', !!q && !f.dataset.search.includes(q)));
+    document.querySelectorAll('.group').forEach((g) => {
+      const any = g.querySelector('.field:not(.hidden)');
+      g.classList.toggle('hidden', !!q && !any); if (q && any) g.open = true;
+    });
+    document.querySelectorAll('section.sec').forEach((s) => s.classList.toggle('hidden', !!q && !s.querySelector('.field:not(.hidden)')));
+  });
+
+  fetch('/__content').then((r) => r.json()).then((d) => { data = d; saved = JSON.stringify(d); build(); markDirty(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* Loaded after the page is visible (see lib/fonts.js); text shows in a system font for that first moment. */
+@import '@fontsource/libre-caslon-display/latin-400.css';
+@import '@fontsource/fraunces/latin-500.css'; /* More Projects list */
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';

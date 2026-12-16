@@ -1,312 +1,77 @@
-import React from 'react';
-import styled from 'styled-components';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { useRef } from 'react';
+import { hero } from '../data/content';
+import Accent from '../lib/Accent';
+import Magnetic from '../lib/Magnetic';
+import SectionLink from '../lib/SectionLink';
+import { Arrow } from '../lib/icons';
+import { gsap, SplitText, useGsap } from '../lib/motion';
+import { introReady } from '../lib/intro';
+import './Hero.css';
 
-const HeroSection = styled.section`
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  padding: 0;
-  margin-top: -20px; /* Pulls content up closer to navbar */
-  background: ${props => props.theme.colors.background};
-`;
+export default function Hero() {
+  const scope = useRef(null);
 
-const HeroContent = styled.div`
-  width: 90%;
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 2rem;
-  
-  @media (max-width: ${props => props.theme.breakpoints.lg}) {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-`;
+  useGsap(scope, (root) => {
+    const title = root.querySelector('.hero__title');
+    const split = SplitText.create(title, { type: 'words,chars', mask: 'words' });
 
-const TextContent = styled(motion.div)`
-  position: relative;
-  z-index: 2;
-  
-  @media (max-width: ${props => props.theme.breakpoints.lg}) {
-    grid-row: 2;
-  }
-`;
+    // Intro: letters roll up inside their word masks, then everything else settles in.
+    // Intro and scroll animations touch different elements, so scrolling back always lands exactly where the intro left off.
+    const intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } })
+      .from(split.chars, { yPercent: 120, rotate: 8, duration: 1.3, stagger: 0.022 })
+      .from('.hero__photo', { yPercent: 14, duration: 1.6 }, 0.1)
+      .from('.hero__aura', { scale: 0.5, autoAlpha: 0, duration: 2.4, ease: 'power2.out' }, 0)
+      .from('.hero__fade', { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.5);
+    gsap.set('.hero__inner', { visibility: 'visible' }); // start states are applied, safe to show
+    introReady.then(() => { // after the welcome screen and the fonts
+      gsap.set('.hero__text', { visibility: 'visible' });
+      intro.play();
+    });
 
-const MainHeading = styled(motion.h1)`
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 700;
-  color: ${props => props.theme.name === 'light' 
-    ? props.theme.colors.primary
-    : props.theme.colors.secondary};
-  margin-bottom: 0.5rem;
-  line-height: 1.2;
-  background: ${props => props.theme.gradients.primary};
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-`;
+    // Scroll: the heading and the photo lift away together, while the aura swells and fades. Fully reversible.
+    const scrub = { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 };
+    gsap.fromTo(split.masks, { y: 0, opacity: 1 }, {
+      y: -90,
+      opacity: 0.08,
+      ease: 'none',
+      immediateRender: false,
+      scrollTrigger: scrub,
+    });
+    gsap.fromTo('.hero__visual', { y: 0 }, { y: -120, ease: 'none', immediateRender: false, scrollTrigger: scrub });
+    gsap.fromTo('.hero__aura-drift', { scale: 1, opacity: 1 }, { scale: 1.35, opacity: 0.35, ease: 'none', immediateRender: false, scrollTrigger: scrub });
+    gsap.fromTo('.hero__copy', { y: 0, opacity: 1 }, {
+      y: -60, opacity: 0, ease: 'none', immediateRender: false, scrollTrigger: { ...scrub, end: '55% top' },
+    });
+  });
 
-const SubHeading = styled(motion.p)`
-  font-size: 1.2rem;
-  color: ${props => props.theme.colors.secondary};
-  margin-bottom: 1rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  
-  &::before {
-    content: '';
-    display: inline-block;
-    width: 30px;
-    height: 2px;
-    background: ${props => props.theme.gradients.primary};
-    margin-right: 10px;
-  }
-  
-  @media (max-width: ${props => props.theme.breakpoints.lg}) {
-    justify-content: center;
-    
-    &::before {
-      display: none;
-    }
-  }
-`;
-
-const Description = styled(motion.p)`
-  font-size: 1.1rem;
-  margin: 1.5rem 0;
-  max-width: 500px;
-  color: ${props => props.theme.name === 'light' 
-    ? props.theme.colors.text
-    : 'rgba(224, 225, 221, 0.8)'};
-  
-  @media (max-width: ${props => props.theme.breakpoints.lg}) {
-    margin: 1.5rem auto;
-  }
-`;
-
-const Highlight = styled.span`
-  color: ${props => props.$color || props.theme.colors.secondary};
-  font-weight: 600;
-`;
-
-const CTAButton = styled(motion.button)`
-  padding: 12px 24px;
-  font-size: 1rem;
-  background: ${props => props.theme.gradients.primary};
-  color: white;
-  border: none;
-  border-radius: ${props => props.theme.borderRadius};
-  cursor: pointer;
-  margin-right: 1rem;
-  font-weight: 600;
-  position: relative;
-  overflow: hidden;
-  box-shadow: ${props => props.theme.name === 'light'
-    ? '0 4px 15px rgba(30, 111, 234, 0.3)'
-    : '0 4px 15px rgba(58, 134, 255, 0.3)'};
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: all 0.4s ease;
-  }
-  
-  &:hover::before {
-    left: 100%;
-  }
-  
-  &.outlined {
-    background: transparent;
-    border: 2px solid ${props => props.theme.colors.primary};
-    color: ${props => props.theme.colors.primary};
-    box-shadow: none;
-    
-    &:hover {
-      background: ${props => props.theme.name === 'light'
-        ? 'rgba(30, 111, 234, 0.1)'
-        : 'rgba(58, 134, 255, 0.1)'};
-      box-shadow: ${props => props.theme.name === 'light'
-        ? '0 0 15px rgba(30, 111, 234, 0.3)'
-        : '0 0 15px rgba(58, 134, 255, 0.3)'};
-    }
-  }
-  
-  @media (max-width: ${props => props.theme.breakpoints.sm}) {
-    margin: 0.5rem;
-  }
-`;
-
-const ImageContainer = styled(motion.div)`
-  display: flex;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-  
-  @media (max-width: ${props => props.theme.breakpoints.lg}) {
-    grid-row: 1;
-    margin-top: 110px; /* Add more space at the top for mobile */
-    padding-top: 30px; /* Additional padding to push image down */
-  }
-`;
-
-const ProfileImageBorder = styled(motion.div)`
-  width: 241px; /* Width for rectangle */
-  height: 323px; /* Height for vertical rectangle */
-  border-radius: 80px; /* Rounded rectangle instead of circle */
-  background: ${props => props.theme.gradients.primary};
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: -3px;
-    left: -3px;
-    right: -3px;
-    bottom: -3px;
-    background: ${props => props.theme.gradients.primary};
-    border-radius: 23px; /* Slightly larger radius for border */
-    z-index: -1;
-  }
-
-  @media (max-width: ${props => props.theme.breakpoints.sm}) {
-    width: 200px;
-    height: 280px;
-  }
-`;
-
-const ProfileImage = styled(motion.div)`
-  width: 230px; /* Slightly smaller than border */
-  height: 310px; /* Slightly smaller than border */
-  border-radius: 17px; /* Rounded rectangle */
-  background-image: url('${require("../assets/profile.jpeg")}');
-  background-size: cover;
-  background-position: center center;
-  border: 4px solid ${props => props.theme.colors.background};
-  position: relative;
-  z-index: 2;
-  
-  @media (max-width: ${props => props.theme.breakpoints.sm}) {
-    width: 190px;
-    height: 270px;
-  }
-`;
-
-const TypewriterText = styled.span`
-  font-family: ${props => props.theme.fonts.code};
-  color: ${props => props.theme.colors.success};
-  font-size: 1.1rem;
-  display: inline-block;
-  
-  &::after {
-    content: '|';
-    animation: blink 1s step-end infinite;
-  }
-  
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-`;
-
-const ButtonContainer = styled(motion.div)`
-  display: flex;
-  margin-top: 2rem;
-  
-  @media (max-width: ${props => props.theme.breakpoints.sm}) {
-    flex-direction: column;
-    align-items: center;
-  }
-`;
-
-const Hero = ({ children }) => {
   return (
-    <HeroSection>
-      {children}
-      <HeroContent>
-        <TextContent
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <SubHeading
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            style={{ marginTop: '2rem' }}
-          >
-            My Portfolio
-          </SubHeading>
-          
-          <MainHeading>
-            Hey there, I'm Neil Patrick Saldanha!
-          </MainHeading>
-          
-          <Description
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            I'm a <Highlight>Software Development & Network Engineering</Highlight> student at Sheridan College. I like building web apps and <Highlight>AI automation workflows</Highlight> that actually make life easier. When I'm not coding in React, I'm building automations with <Highlight>n8n</Highlight> that handle the boring stuff so people can focus on what actually matters.
-          </Description>
-          
-          <TypewriterText>
-            automateWorkflow() && buildCoolStuff();
-          </TypewriterText>
-          
-          <ButtonContainer
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-          >
-            <Link to="/projects">
-              <CTAButton
-                whileHover={{ translateY: -5 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                View My Work
-              </CTAButton>
-            </Link>
-            <Link to="/about">
-              <CTAButton
-                className="outlined"
-                whileHover={{ translateY: -5 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                About Me
-              </CTAButton>
-            </Link>
-          </ButtonContainer>
-        </TextContent>
-        
-        <ImageContainer
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <ProfileImageBorder>
-            <ProfileImage
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            />
-          </ProfileImageBorder>
-        </ImageContainer>
-      </HeroContent>
-    </HeroSection>
-  );
-};
+    <section className="hero" id="top" ref={scope}>
+      <div className="hero__inner wrap">
+        <div className="hero__text">
+          <p className="label label--accent hero__fade">{hero.label}</p>
+          <Accent as="h1" className="hero__title" text={hero.headline} />
+          <div className="hero__copy">
+            <p className="hero__intro hero__fade">{hero.intro}</p>
+            <div className="hero__actions hero__fade">
+              <Magnetic>
+                <SectionLink hash={hero.primary.href} className="btn">{hero.primary.label} <Arrow dir="right" /></SectionLink>
+              </Magnetic>
+              <Magnetic>
+                <SectionLink hash={hero.secondary.href} className="btn btn--ghost">{hero.secondary.label}</SectionLink>
+              </Magnetic>
+            </div>
+          </div>
+        </div>
 
-export default Hero;
+        <div className="hero__visual" aria-hidden="true">
+          <div className="hero__aura"><div className="hero__aura-drift"><span /><span /><span /></div></div>
+          <img className="hero__photo" src={hero.photo} srcSet={`${hero.photoSmall} 600w, ${hero.photo} 957w`} sizes="(max-width: 900px) 70vw, 560px" alt="" width="957" height="1150" fetchpriority="high" />
+        </div>
+      </div>
+
+      <SectionLink hash="#projects" className="hero__scroll" aria-label="Scroll to projects">
+        <Arrow dir="down" size={16} />
+      </SectionLink>
+    </section>
+  );
+}

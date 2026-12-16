@@ -1,0 +1,7 @@
+.footer { border-top: 1px solid var(--line); padding-block: 2.5rem 2rem; background: var(--bg); position: relative; }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.footer__icons a { color: var(--silver); transition: color 0.3s; }
+.footer__icons a:hover { color: var(--ivory); }
+.footer__icons { display: flex; gap: 2rem; }
+.footer__icons svg { width: 54px; height: 54px; stroke-width: 1.2; } /* 3x the old 18px */
+

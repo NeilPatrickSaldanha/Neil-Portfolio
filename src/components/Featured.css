@@ -1,0 +1,54 @@
+.featured { padding-top: calc(72px + clamp(1.75rem, 3.5vw, 3rem)); /* the section pins at the very top, so clear the fixed nav first */ padding-bottom: 2rem; overflow: hidden; }
+.featured__head { margin-bottom: 3rem; }
+.featured__heading { display: flex; align-items: baseline; gap: 1.5rem; }
+
+.featured__viewport { padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); }
+.featured__track { list-style: none; margin: 0; padding: 0 var(--gutter) 0 0; display: flex; gap: 1.6rem; width: max-content; }
+.featured__card { width: min(42vw, 560px); }
+
+.featured__link {
+  display: grid; height: 100%;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  background: var(--card);
+  transition: border-color 0.4s var(--ease), transform 0.6s var(--ease);
+}
+.featured__link:hover { border-color: rgb(122 52 56 / 0.7); }
+/* The thumbnail sits zoomed out inside a padded frame, so the busy diagrams get room to breathe.
+   Padding keeps the inner area at 16:10, the same shape as the pictures. */
+.featured__link .art {
+  aspect-ratio: 16 / 10; padding: 5% 8%; display: grid; place-items: center;
+  background: radial-gradient(120% 90% at 50% 0%, rgb(122 52 56 / 0.28), transparent 65%), #181616;
+  border-bottom: 1px solid var(--line);
+}
+.featured__link .art img {
+  width: 100%; height: 100%; object-fit: contain; border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(232 229 223 / 0.08), 0 24px 50px -24px rgb(0 0 0 / 0.9);
+}
+.featured__link .art::after { display: none; }
+.featured__link:hover .art img { scale: 1.03; filter: saturate(1.05) brightness(1.06); }
+
+.featured__body { position: relative; display: grid; gap: 0.6rem; padding: 1.6rem 4.5rem 1.8rem 1.6rem; }
+.featured__body h3 { font-size: var(--step-h3); }
+.featured__go {
+  position: absolute; right: 1.4rem; bottom: 1.6rem; width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--button); border: 1px solid rgb(122 52 56 / 0.55);
+  transition: transform 0.5s var(--ease);
+}
+.featured__link:hover .featured__go { transform: rotate(45deg); }
+
+/* Shared project art */
+.art { position: relative; overflow: hidden; background: var(--charcoal); }
+.art img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.95) brightness(1); transition: scale 0.9s var(--ease), filter 0.6s; }
+.art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 55%, rgb(58 23 24 / 0.25)); pointer-events: none; }
+.art__placeholder { position: absolute; inset: 0; background: radial-gradient(circle at 70% 30%, rgb(122 52 56 / 0.5), transparent 55%), linear-gradient(135deg, #1c1c1c, var(--charcoal)); }
+.art__placeholder span { position: absolute; border: 1px solid var(--line-strong); border-radius: 50%; }
+.art__placeholder span:first-child { width: 46%; aspect-ratio: 1; left: 18%; top: 18%; }
+.art__placeholder span:last-child { width: 30%; aspect-ratio: 1; left: 48%; top: 38%; border-color: rgb(122 52 56 / 0.6); }
+
+@media (max-width: 900px) {
+  .featured { padding-top: 5.5rem; }
+  .featured__head { margin-bottom: 1.6rem; }
+  .featured__track { gap: 1rem; }
+  .featured__card { width: 82vw; }
+  .featured__body { padding: 1.2rem 4rem 1.4rem 1.2rem; }
+}

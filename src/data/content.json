@@ -1,0 +1,785 @@
+{
+  "site": {
+    "name": "Neil Patrick Saldanha",
+    "initials": "NPS",
+    "resume": "/NeilSaldanhaResume.pdf",
+    "nav": [
+      {
+        "label": "Home",
+        "href": "#top"
+      },
+      {
+        "label": "Projects",
+        "href": "#projects"
+      },
+      {
+        "label": "About",
+        "href": "#about"
+      },
+      {
+        "label": "Experience",
+        "href": "#experience"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "navButton": "Let's talk"
+  },
+  "preloader": {
+    "word": "Welcome",
+    "label": "Neil Patrick Saldanha",
+    "sub": "Portfolio"
+  },
+  "hero": {
+    "label": "My Portfolio",
+    "headline": "I'm *Neil Patrick Saldanha!*",
+    "intro": "An AI automation developer based in Oakville, Ontario, with a Software Development & Network Engineering background from Sheridan College. I build AI automations that take the boring stuff off your plate, so you can focus on what actually matters. I've also worked in QA, so I'll try to break my own work before you get the chance. Right now I'm going deep into AI engineering, and I'm just getting started.",
+    "primary": {
+      "label": "View My Work",
+      "href": "#projects"
+    },
+    "secondary": {
+      "label": "About Me",
+      "href": "#about"
+    },
+    "photo": "/images/neil-cutout.webp",
+    "photoSmall": "/images/neil-cutout-600.webp"
+  },
+  "projectsSection": {
+    "featuredHeading": "Featured *Projects*",
+    "moreHeading": "More Projects",
+    "categories": [
+      "AI Automation",
+      "Web Apps"
+    ],
+    "backLink": "Back to projects",
+    "codeLabel": "Code",
+    "liveLabel": "Live Demo",
+    "viewLabel": "View"
+  },
+  "projects": [
+    {
+      "slug": "ledger-line",
+      "featured": true,
+      "title": "LedgerLine",
+      "tagline": "Reads invoice PDFs with AI, checks the work in code, and asks a person about anything doubtful.",
+      "description": "LedgerLine is a local invoice processor built on one rule: the model estimates, code decides, a human confirms. Typing invoice data into a ledger by hand is slow and easy to get wrong. An AI model can read the invoice for you, but it can be wrong and still sound completely sure. So LedgerLine lets GPT-4o do the reading, uses plain Python to check its work, and keeps a person in charge of anything doubtful.\n\n### How it reads an invoice\nIt starts with a folder. Drop a PDF into the inbox and a watcher waits until the file has finished copying. Before anything else it fingerprints the file, so the same invoice dropped twice goes straight to a duplicates folder without spending an API call. Digital PDFs are read with pdfplumber. Scans and phone photos are turned into images and read with GPT-4o vision instead, and they always go to a person, because a misread digit there is easy to miss.\n\n### The checks\nThe model returns six fields: vendor, date, amount, tax, currency and category. Each one comes with a confidence score, a status (verified, guessed or missing) and a quote from the document. Then the code takes over. An invoice is only approved automatically if every key field is at least 85% sure, every quote really appears in the PDF text, the value matches its quote, subtotal plus tax equals the total, the vendor isn't my own business name, and a person has approved that vendor before. Ambiguous dates like 03/04/26 are held, and a guessed currency only passes when the document shows clear Canadian tax evidence.\n\n### Human review\nAnything that fails waits on a review page, one card per invoice, with the exact reasons it was held. A person can approve it, fix the fields in a validated form, or decline it. Nothing is ever deleted, money is stored in cents to avoid rounding errors, and every action goes into an audit log. Once invoices are approved, you can ask questions about them in plain English from a chat page or Claude Desktop, and those queries are read-only.\n\n### Results\nI tested it on 21 synthetic invoices. The AI got 19 completely right. It got two wrong, and the checks held both, so nothing wrong was approved automatically. Then I took invoices that would pass, broke one field on purpose in eight different ways, like swapping the total for the subtotal or shifting the date, and the checks caught all 71 planted errors. The test set is small and synthetic, so this isn't a claim about real-world accuracy.\n\n### Known limits\nIt still has limits I'm upfront about. If the model picks a date that is really on the page but is the wrong one, like the due date, the checks pass and only a person catches it. It handles PDFs only, runs for a single user, and has no login yet.",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "OpenAI GPT-4o",
+        "Pydantic",
+        "SQLite",
+        "MCP",
+        "pdfplumber"
+      ],
+      "category": "AI Automation",
+      "github": "https://github.com/NeilPatrickSaldanha/LedgerLine",
+      "live": null,
+      "image": {
+        "file": "LedgerLine",
+        "w": 1400,
+        "h": 876
+      }
+    },
+    {
+      "slug": "rag-pipeline",
+      "featured": true,
+      "title": "Construction Document Q&A",
+      "tagline": "Ask a question about a pile of construction documents and get an answer with its source.",
+      "description": "Construction teams lose a lot of time digging through specs, safety manuals and building codes to find one number. This app lets them upload those files, ask a question in plain English, and get an answer that shows exactly which document, and which passage, it came from. I built it during my co-op at Flynn.\n\n### Uploads and safety\nThe backend is Python and FastAPI, and the interface is React with TypeScript. It accepts PDF, Word, text and Excel files up to 20 MB. Each upload is checked so the file's contents really match its extension, and the text is scanned for prompt injection before anything is stored. A document that says \"ignore previous instructions\" or tries to change the assistant's role gets rejected. Word files keep their tables under the heading they belong to, and spreadsheets keep their column headers, so table questions still work. The text is split into overlapping chunks, turned into embeddings with OpenAI, and stored in Supabase.\n\n### How it answers\nAnswering a question takes several steps. The app first cleans up the question, works out what kind of question it is, and rewrites follow-ups using the conversation so far, so \"what about for zone 7?\" makes sense on its own. It then searches two ways at once: by meaning, using the embeddings, and by keyword, where rarer terms and numbers count for more. It also notices when you name a file directly. The results are merged, an AI reranker scores every passage for relevance, and a cap stops one long document from crowding out the rest. Only then does the answer model write a reply, using just those passages, with sources you can open and read.\n\n### Document versions\nDocuments can be uploaded again as new versions, and the app keeps the old one, so it can answer from the latest copy or compare what changed. When nothing relevant is found, it says so honestly instead of guessing.\n\n### Testing\nI tested it against a written plan built from 16 real-style documents, including files that deliberately contradict each other and a blank form that contains almost no facts, to catch made-up answers. Every expected answer in the plan can be checked against the source text. About 25 people tried it during my co-op, and I fixed what they ran into, like messages with several questions in them. Their feedback shaped a lot of the small details, from how sources are grouped to how the page scrolls to a new answer.\n\n### What comes next\nIt's a working demo, so there's no login yet. Everyone sees the same document library for now, and I've drafted the database rules that would give each team its own.",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "OpenAI",
+        "Supabase",
+        "React",
+        "TypeScript",
+        "Claude Code"
+      ],
+      "category": "AI Automation",
+      "github": "https://github.com/NeilPatrickSaldanha/flynn-rag",
+      "live": "https://flynn-rag.vercel.app",
+      "image": {
+        "file": "RAG",
+        "w": 936,
+        "h": 484
+      },
+      "thumb": {
+        "file": "RAG-thumb",
+        "w": 1400,
+        "h": 875
+      }
+    },
+    {
+      "slug": "inbound-lead-triage",
+      "featured": true,
+      "title": "AI Lead Triage & Routing Engine",
+      "tagline": "Scores new sales leads, drafts the first email, and waits for a person to approve it.",
+      "description": "This n8n workflow takes new sales leads from Salesforce and decides what to do with each one, so a salesperson only spends time on the ones worth calling. I built it as a personal challenge to see how close I could get to a real sales operations system, including the messy integration problems that come with one.\n\n### Enrichment and privacy\nWhen a new lead appears in Salesforce, the workflow pulls in details about the person and their company: job title, seniority, whether the email is verified, industry, headcount, revenue and founding year. These details are mock data in Apollo.io's format, because the real lookup needs a paid plan. Before any of it reaches the AI, the lead's name, email and Salesforce record ID are swapped for placeholders, and the real values are kept aside to put back later.\n\n### Scoring\nGPT-4o-mini then scores the lead from 0 to 100 against an ideal customer profile: a company of 10 to 100 people, $5M to $50M in yearly revenue, a contact who makes decisions, like an owner, VP or director, and a verified email. A lead that matches all three is HOT, one or two is WARM, and a clear mismatch is COLD. The model has to answer in a fixed JSON format with a score, a grade, two or three sentences of reasoning and a recommended next step, so the workflow never has to guess what it said.\n\n### Approval before outreach\nHOT leads get a follow-up task created in Salesforce, and a second AI call drafts a first email. That email doesn't go anywhere on its own. It's posted to Slack, and only goes out through Gmail after someone approves it. WARM and COLD leads are logged with their reasoning.\n\n### Audit trail\nEvery outcome is saved to AWS S3 as an audit record: the masked data the AI saw, its score and reasoning, the drafted email, the person's decision and the final result. System failures are tracked separately. Seven points can fail, including scoring, drafting, the approval request, sending and the audit upload, and each one is logged to Google Sheets with a Slack alert, so nothing fails silently.\n\n### Problems I solved\nGetting it working meant solving three separate Salesforce sign-in problems (a callback address mismatch, the connected app's authorization and a PKCE conflict), a field that only accepted values from a fixed list, and an S3 signing bug caused by a colon in the file name. I tested every branch, HOT, WARM, COLD and each failure path, and injected failures on purpose. It's a demo and has never been used with a real customer.",
+      "tech": [
+        "n8n",
+        "OpenAI GPT-4o-mini",
+        "Salesforce",
+        "Slack",
+        "AWS S3",
+        "Google Sheets"
+      ],
+      "category": "AI Automation",
+      "github": "https://github.com/NeilPatrickSaldanha/Inbound-Lead-Triage",
+      "live": null,
+      "image": {
+        "file": "InboundLeadTriage",
+        "w": 936,
+        "h": 418
+      },
+      "thumb": {
+        "file": "InboundLeadTriage-thumb",
+        "w": 1400,
+        "h": 875
+      }
+    },
+    {
+      "slug": "hitl-invoice-processing",
+      "featured": true,
+      "title": "Human-in-the-Loop Invoice Processing",
+      "tagline": "Checks emailed invoices against purchase orders and flags anything off.",
+      "description": "This n8n workflow handles invoices that arrive by email. It reads each one with AI, checks it against the company's purchase orders, and asks a person about anything that doesn't line up. I built it to explore how to combine AI extraction with real business rules instead of trusting the AI blindly.\n\n### Reading the invoice\nIt watches a Gmail inbox. When an email arrives, it first checks there's actually an attachment, then pulls the text out of the PDF. An AI agent running on OpenAI reads the invoice and returns structured data: vendor, invoice number, date, total, currency, the purchase order number and a confidence level with its reason. If the extraction fails, the failure is logged and an alert goes to Slack.\n\n### Validation rules\nNext it looks up the purchase order in Google Sheets and puts the invoice and the PO side by side. It checks an audit log to see if this invoice number has been processed before, and rejects anything missing critical fields as malformed. Then it runs the validation rules. Is it a duplicate? Does the PO exist? Does the vendor name match the one on the PO? This is a fuzzy match: it strips endings like Inc, Ltd and LLC and punctuation, then compares the names letter by letter, and anything at least 85% similar counts. So \"Acme Supplies Inc.\" and \"ACME Supplies\" match, but a different company doesn't. Is the amount within 2% of the PO? Was the AI confident? Is the total over $2,500?\n\n### Human review\nIf every rule passes, the invoice is logged as approved automatically. If any fails, it goes to an invoice approvals channel in Slack. The message shows the invoice next to the PO record, the expected vendor and amount, and every reason it was flagged, with Approve and Decline buttons. The reviewer's decision is logged either way.\n\n### Timeouts and logging\nNobody gets to forget about an invoice. If no one answers within 24 hours, the workflow stops waiting, logs the invoice as timed out and unreviewed, and sends an alert. It never approves something just because time ran out. Every path ends in a log row: approved automatically, approved by a person, declined, timed out, malformed or failed. That gives a full record of what happened to each invoice and why.\n\n### How it was built\nI built it with n8n's Workflow SDK, writing the validation logic in JavaScript. It's a demo and hasn't been connected to a real company's invoices.",
+      "tech": [
+        "n8n",
+        "OpenAI GPT-4o-mini",
+        "Gmail",
+        "Google Sheets",
+        "Slack"
+      ],
+      "category": "AI Automation",
+      "github": "https://github.com/NeilPatrickSaldanha/HITL-Invoice-Processing",
+      "live": null,
+      "image": {
+        "file": "HITL",
+        "w": 936,
+        "h": 454
+      },
+      "thumb": {
+        "file": "HITL-thumb",
+        "w": 1400,
+        "h": 875
+      }
+    },
+    {
+      "slug": "order-to-cash-automation",
+      "title": "Order-to-Cash Automation Suite",
+      "tagline": "Five connected workflows that take an order from credit check to payment.",
+      "description": "Order-to-cash is everything that happens between a customer placing an order and the money landing in the bank: checking their credit, confirming the order, sending the invoice, chasing late payments and recording what's paid. This is a personal challenge project where I tried to automate that whole cycle in n8n, modelled on a large industrial company in the UAE, with amounts in AED. It's built from publicly available knowledge of how the process works, not any company's real systems. It's split into five connected workflows.\n\n### Customer onboarding\nCustomer onboarding takes a new customer through a webhook, adds them to the customer sheet with their credit limit, sends a welcome email and posts to Slack.\n\n### Order processing\nOrder processing is the main workflow. An order comes in, and the workflow finds the customer and checks their credit: their outstanding balance plus this order must stay under their credit limit. Unknown customers and orders over the limit are rejected with a clear reason, and an alert goes out. Approved orders are saved, the customer gets a confirmation email, and the workflow builds a branded invoice, turns it into a PDF with PDF.co and emails it.\n\n### Payment reminders\nPayment reminders run on a schedule. Every day they work out how many days each invoice is past due and pick a stage: a friendly reminder starting 15 days before the due date, then first, second and final notices at 30, 60 and 90 days overdue. GPT-4 writes each reminder in under 150 words, firmer at each stage but still polite. The email highlights the invoice number, amount and days overdue, and the sheet is updated so nobody gets the same reminder twice.\n\n### Payment reconciliation\nPayment reconciliation listens for Stripe payments. When one comes through, it converts the amount from cents, finds the matching invoice, marks it paid, emails a receipt and posts the update to Slack.\n\n### Purchase orders\nPurchase order generation also runs on a schedule. It picks up approved orders, creates a purchase order for the supplier with a delivery date 30 days out, turns it into a PDF, sends it to the vendor and updates the order's status.\n\n### Data and testing\nThe data lives in Google Sheets, so every step leaves a visible record. I tested the five workflows together on about 1,000 rows of mock customers, orders and invoices. It's a simulation and was never used by a real company, but it taught me how much of finance work is rules and timing, and how much of it a workflow can carry.",
+      "tech": [
+        "n8n",
+        "OpenAI GPT-4",
+        "Stripe",
+        "Google Sheets",
+        "Gmail",
+        "Slack",
+        "PDF.co"
+      ],
+      "category": "AI Automation",
+      "github": "https://github.com/NeilPatrickSaldanha/siemens-o2c-automation",
+      "live": null,
+      "image": {
+        "file": "o2c-workflows",
+        "w": 1600,
+        "h": 835
+      },
+      "thumb": {
+        "file": "o2c-workflows-thumb",
+        "w": 1400,
+        "h": 875
+      }
+    },
+    {
+      "slug": "linkedin-content-analyzer",
+      "title": "LinkedIn Content Analyzer",
+      "tagline": "Gives you AI feedback on a LinkedIn post before you publish it.",
+      "description": "The LinkedIn Content Analyzer gives you feedback on a post before you publish it. Paste in a draft, pick your industry, target audience and timezone, and a few seconds later you get scores, suggestions and hashtags. It's live on this site, so you can try it yourself.\n\n### The form\nThe form keeps things simple. You choose from ten industries, like technology, finance, healthcare or education, and seven audiences, like business leaders, job seekers or students, because the same post lands differently with each. The timezone is used for the posting time suggestion. Empty posts are caught before anything is sent, and very long posts are trimmed to a safe length.\n\n### The results\nThe results come back as an overall score and four measures: engagement potential, sentiment, readability and estimated read time. Below that are at least five specific suggestions for improving the post, hashtag ideas and a suggested time to post. You can copy the results, download them as a report, or click any hashtag to copy it.\n\n### How it runs\nI first built the analysis as an n8n workflow. A webhook received the post, the workflow cleaned up and standardized the fields, an AI step reviewed the content, and a final step put the results together and sent them back. When I rebuilt this site, I moved the same steps into a small server function so the page doesn't depend on a separate n8n server being up. It sends the post to OpenAI's GPT-4o-mini with a detailed scoring guide and a fixed response format, then checks and cleans the answer before showing it.\n\n### The scoring guide\nThe scoring guide is where most of the work went. It weighs content quality, engagement hooks like questions and calls to action, professional value and formatting, and it gives the model fixed reference points: a one-word post always scores very low and a strong multi-paragraph post lands in the 80s. The model's temperature is set to zero, so the same post gets close to the same result each time.\n\n### A second reader, not a prediction\nThe scores are still the AI's opinion, not a prediction of how many people will see or like your post. LinkedIn doesn't share that kind of data, and I didn't want the tool to pretend otherwise. I think of it as a second reader: something that points out a weak opening line, a missing call to action or a wall of text before you hit publish. While loading, it shows what it's doing step by step, from reading your post to putting the results together.",
+      "tech": [
+        "n8n",
+        "OpenAI",
+        "React",
+        "Webhooks"
+      ],
+      "category": "AI Automation",
+      "github": null,
+      "live": "/linkedin-analyzer",
+      "image": {
+        "file": "linkedin-analyzer",
+        "w": 1268,
+        "h": 822
+      },
+      "thumb": {
+        "file": "linkedin-analyzer-thumb",
+        "w": 1400,
+        "h": 875
+      }
+    },
+    {
+      "slug": "ai-chatbot-assistant",
+      "title": "AI Chatbot Assistant",
+      "tagline": "Ask it anything about my work.",
+      "description": "This is the chat assistant in the corner of the site. Recruiters and visitors can ask it about my projects, skills, experience or how to reach me, and get a straight answer without digging through every page.\n\n### Why I rebuilt it\nThe first version ran on an n8n workflow connected to an AI model. It worked, but every message, even \"hi\" or \"what's his email\", needed a network call and an AI response, and testing showed the model could be talked into saying things it shouldn't. A visitor could ask it to list everything it wasn't allowed to discuss, and it would. So I rebuilt it.\n\n### Layer 1: in your browser\nIt now has two layers. The first runs right in your browser with no internet and no AI. It reads the same content file that the rest of the site is built from, so its answers stay in sync whenever I update a project or a job. It recognizes common questions, like contact details, availability, education, each job, each project by name or nickname, whether I know a particular tool and where I used it, and the skill areas, and it answers them instantly from the real facts.\n\n### Guardrails\nThe same layer enforces the guardrails. Questions about the assistant's own rules or instructions, attempts to change its role, personal questions about family, relationships, address, immigration status or pay, abusive messages, and off-topic requests like recipes or jokes all get one fixed reply: it can't help with that, and here's what it can tell you about. It doesn't explain or list what it won't discuss, because that list is exactly what someone trying to get around it wants to see.\n\n### Layer 2: the AI\nOnly questions the first layer can't answer go to the second layer: a small server function that calls OpenAI's GPT-4o-mini. Before calling the model, the server runs the same guardrail checks again, so a request sent straight to it can't skip them, and runs OpenAI's moderation check too. The model gets a short fact sheet about my work, strict rules about staying on topic and never guessing, and the last few messages for context. Its reply is cleaned up to match the site's plain style before it's shown.\n\n### The result\nThe result is faster for common questions, cheaper to run, and much harder to misuse. The labels above the chat button rotate through a few friendly prompts, and the widget moves out of the way of the footer at the bottom of the page.",
+      "tech": [
+        "n8n",
+        "OpenAI",
+        "React",
+        "Webhooks"
+      ],
+      "category": "AI Automation",
+      "github": null,
+      "live": "chatbot",
+      "image": {
+        "file": "ai-chatbot",
+        "w": 1120,
+        "h": 700
+      },
+      "thumb": {
+        "file": "ai-chatbot-thumb",
+        "w": 1400,
+        "h": 875
+      }
+    },
+    {
+      "slug": "speed-typing-test",
+      "title": "Speed Typing Test",
+      "tagline": "Find out how fast and how accurately you type.",
+      "description": "Speed Typing Test is a browser game that measures how fast and how accurately you type. I built it with plain JavaScript, HTML and CSS, with a dark neon look.\n\n### Settings\nBefore you start, you choose a difficulty and a length. Easy uses short, simple sentences, medium uses longer passages on everyday topics, and hard uses dense text full of technical vocabulary. Rounds can be 30 seconds, 1 minute, 2 minutes or 5 minutes. The game picks a passage at random and won't repeat one until you've seen them all, so practicing doesn't turn into memorizing.\n\n### While you type\nAs you type, the passage updates one character at a time. Correct letters turn one colour, mistakes turn another, and a marker shows where you are. Backspace works the way you'd expect: it steps back, clears the mark on that letter and lets you fix it, while still counting every keystroke you made. The timer starts on your first key press rather than when the page loads, so you're never penalized for reading the instructions.\n\n### Your results\nWhen time runs out, you're taken to a results page. It shows your words per minute, characters per minute, accuracy, total characters typed, correct characters, errors, how long the round lasted and the difficulty. Under that is a breakdown of the passage itself, with every character you typed shown in place and your mistakes highlighted, so you can see exactly where you slipped. Repeated errors on the same letters usually point to a habit worth fixing.\n\n### Tips\nThe results page also gives tips based on your speed and accuracy. A slower typist is told to focus on accuracy first and practice daily to build muscle memory. Someone in the middle is encouraged to keep a steady rhythm and practice common words. A fast typist is told to protect their accuracy. Your settings are saved in the browser, so \"try again\" starts a new round with the same difficulty and length, or you can reset them.\n\n### What I learned\nBuilding it taught me a lot about handling keyboard events cleanly: telling real characters apart from keys like Shift, keeping the highlighting in sync with what was actually typed, and calculating speed and accuracy in a way that's fair. Words per minute uses the standard of five characters per word, and accuracy compares correct characters against everything typed. It's a small project, but the details are what make a typing test feel trustworthy, and it's live, so you can try it.",
+      "tech": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "React"
+      ],
+      "category": "Web Apps",
+      "github": "https://github.com/NeilPatrickSaldanha/SpeedTypingTest",
+      "live": "https://67d8e215cb9aee85d819179c--bright-tarsier-1d1a15.netlify.app/",
+      "image": {
+        "file": "speedtyping",
+        "w": 1600,
+        "h": 584
+      },
+      "thumb": {
+        "file": "speedtyping-thumb",
+        "w": 1400,
+        "h": 875
+      }
+    },
+    {
+      "slug": "weather-forecast-app",
+      "title": "Weather Forecast App",
+      "tagline": "Current weather and a 5-day forecast, with animated conditions.",
+      "description": "Weather Forecast App shows the current weather and the next five days for any city, with animated visuals that match the conditions. I built it with React, using the OpenWeatherMap API for the data.\n\n### Search\nYou start by searching for a city. Suggestions appear as you type, so you can pick the right one, which matters when several places share a name. If a city can't be found or the weather service has a problem, the app shows a clear, friendly message instead of a blank screen or a raw error.\n\n### Current weather and forecast\nThe current weather panel shows the temperature, what it feels like, the condition, humidity, wind speed and direction, and air pressure. Below it, the five-day forecast gives each day's high and low with an icon for the expected conditions, so you can plan the week at a glance.\n\n### Animated visuals\nThe part I enjoyed most was the visuals. Instead of a plain list of numbers, the screen reacts to the weather. Rain and drizzle bring falling raindrops, snow brings drifting snowflakes, and thunderstorms bring flashes of lightning. The background colour also shifts with the condition and the temperature, so a hot, clear day and a cold, cloudy one look and feel different before you read a single number. Each effect is built from small animated elements that React creates for the current condition and clears away when the weather changes, so the page doesn't slow down.\n\n### Code structure\nThe code is split into small components: the search bar, the current weather panel, the forecast and each forecast day, the weather icon and the animations. API calls and formatting live in separate helper files, which keeps the components focused on what they show. Temperatures, wind directions and dates are formatted in one place, so they read the same everywhere on the page.\n\n### Mock data mode\nI also added a mock data mode, so the app can be developed and styled without spending API calls or needing an internet connection, which made it much faster to work on the animations. The layout is responsive, so it works on phones, tablets and desktops.\n\n### Live demo\nIt's deployed on Netlify, so you can try it yourself. It was a good project for learning how to work with a real third-party API, handle the slow responses and errors that come with one, and turn raw data into something people actually enjoy looking at.",
+      "tech": [
+        "JavaScript",
+        "React",
+        "CSS",
+        "Weather API"
+      ],
+      "category": "Web Apps",
+      "github": "https://github.com/NeilPatrickSaldanha/WeatherforecastProj",
+      "live": "https://67df44c419cc590008597afd--willowy-duckanoo-c1c9f5.netlify.app/",
+      "image": {
+        "file": "weatherforecast",
+        "w": 1600,
+        "h": 732
+      },
+      "thumb": {
+        "file": "weatherforecast-thumb",
+        "w": 1400,
+        "h": 875
+      }
+    }
+  ],
+  "about": {
+    "label": "About Me",
+    "headline": "Less busywork, more *trust.*",
+    "highlights": [
+      "AI automation",
+      "QA Automation Engineer",
+      "75+ defects",
+      "AI Automation Developer",
+      "DaNiPatStore",
+      "LedgerLine",
+      "Construction Document Q&A",
+      "AI Lead Triage & Routing Engine",
+      "Knights of Columbus"
+    ],
+    "button": {
+      "label": "View My Projects",
+      "href": "#projects"
+    },
+    "flow": {
+      "hint": "Scroll to run the workflow",
+      "trigger": {
+        "name": "On scroll",
+        "sub": "Trigger"
+      },
+      "nodes": [
+        {
+          "icon": "cap",
+          "title": "Who I am",
+          "text": "I'm Neil. I graduated from Sheridan College in August 2026 with an Advanced Diploma in Software Development & Network Engineering. These days I focus on AI automation: taking slow, repetitive work and building something that does it properly."
+        },
+        {
+          "icon": "briefcase",
+          "title": "Where I've worked",
+          "text": "Most recently I was a QA Automation Engineer co-op at Flynn Group, where I logged 75+ defects in three months and wrote automated tests in Selenium with C#. Before that I was an AI Automation Developer on contract at SISales, working on lead generation in n8n. I started with two web development co-ops at a non-profit, and I also ran my own Etsy clothing store, DaNiPatStore."
+        },
+        {
+          "icon": "build",
+          "title": "What I build",
+          "text": "My main project is LedgerLine, which reads invoices and checks the AI's work before anything gets approved. I've also built Construction Document Q&A and an AI Lead Triage & Routing Engine. My QA co-op taught me to ask how something breaks, so I plan for that from the start. Right now I'm learning LangGraph and getting deeper into AI engineering."
+        },
+        {
+          "icon": "bulb",
+          "title": "How I'm wired",
+          "text": "Helpful, outspoken, responsible. I'll say the honest thing in the meeting, then stay back to help fix it."
+        },
+        {
+          "icon": "ball",
+          "title": "Off the clock",
+          "text": "Weekends belong to soccer. I follow the leagues week to week, and yes, I'll have opinions about your team. I also volunteer with the Knights of Columbus, where I help lead outreach and support local charity programs."
+        }
+      ]
+    }
+  },
+  "skills": {
+    "label": "Skills",
+    "heading": "Core Technical *Skills*",
+    "hint": "Move your cursor (or swipe sideways on a phone) to spin it. Hover or tap a skill to light up its group.",
+    "groups": [
+      {
+        "title": "AI & LLMs",
+        "items": [
+          "OpenAI API",
+          "Claude API",
+          "RAG",
+          "Structured Outputs",
+          "MCP",
+          "Prompt Engineering",
+          "LLM Evaluation",
+          "OpenAI Agents SDK",
+          "Gemini"
+        ]
+      },
+      {
+        "title": "Agents",
+        "items": [
+          "LangGraph",
+          "LangChain (building depth)",
+          "LangSmith",
+          "OpenAI Agents SDK",
+          "CrewAI",
+          "MCP"
+        ]
+      },
+      {
+        "title": "AI coding tools",
+        "items": [
+          "Claude Code",
+          "Custom Claude skills",
+          "Cursor",
+          "GitHub Copilot",
+          "Codex CLI",
+          "Replit"
+        ]
+      },
+      {
+        "title": "Automation & voice",
+        "items": [
+          "n8n",
+          "n8n Workflow SDK",
+          "Make.com",
+          "VAPI",
+          "Relevance AI",
+          "Replit",
+          "Webhooks",
+          "Docker (self-hosting n8n)"
+        ]
+      },
+      {
+        "title": "APIs & integrations",
+        "items": [
+          "REST APIs",
+          "Webhooks",
+          "OAuth2",
+          "Salesforce",
+          "Slack",
+          "Gmail",
+          "Google Sheets",
+          "Stripe",
+          "Twilio",
+          "SendGrid",
+          "PandaDoc",
+          "PDF.co",
+          "Clay",
+          "Hunter.io",
+          "Apollo.io",
+          "Postman"
+        ]
+      },
+      {
+        "title": "Languages",
+        "items": [
+          "Python",
+          "C# / .NET",
+          "JavaScript",
+          "TypeScript",
+          "React",
+          "HTML & CSS",
+          "SQL"
+        ]
+      },
+      {
+        "title": "Frameworks",
+        "items": [
+          "FastAPI",
+          "Pydantic",
+          "Streamlit",
+          "React",
+          "C# / .NET"
+        ]
+      },
+      {
+        "title": "Databases",
+        "items": [
+          "SQL",
+          "SQLite",
+          "PostgreSQL",
+          "Supabase",
+          "MongoDB / Atlas",
+          "MySQL",
+          "Firebase",
+          "DynamoDB (coursework)"
+        ]
+      },
+      {
+        "title": "Testing",
+        "items": [
+          "Selenium",
+          "NUnit",
+          "Postman",
+          "Smoke, regression and exploratory testing",
+          "Bug bashes and defect reporting"
+        ]
+      },
+      {
+        "title": "Cloud & DevOps",
+        "items": [
+          "AWS S3",
+          "AWS API Gateway (coursework)",
+          "Docker (self-hosting n8n)",
+          "Kubernetes",
+          "CI/CD / GitHub Actions (building depth)",
+          "Git & GitHub",
+          "Vercel, Render, Netlify",
+          "Azure DevOps"
+        ]
+      },
+      {
+        "title": "Work tools & process",
+        "items": [
+          "Jira",
+          "Confluence",
+          "Azure DevOps",
+          "Agile / Scrum",
+          "Excel / MS Office",
+          "Requirements gathering",
+          "Project management (PMP course)",
+          "Obsidian"
+        ]
+      },
+      {
+        "title": "Creative & business",
+        "items": [
+          "Higgsfield",
+          "Gemini",
+          "Blender",
+          "Motion graphics / AI video",
+          "Etsy / e-commerce"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "label": "Experience",
+    "heading": "Experience & *Education*",
+    "subheading": "Where I've worked and what I did there.",
+    "button": "Download Resume",
+    "education": {
+      "heading": "Education",
+      "items": [
+        {
+          "role": "Advanced Diploma, Software Development & Network Engineering (Co-op)",
+          "org": "Sheridan College, Trafalgar Campus, Oakville, ON",
+          "dates": "Graduated August 2026",
+          "points": []
+        }
+      ]
+    },
+    "work": {
+      "heading": "Professional Experience",
+      "items": [
+        {
+          "role": "QA Automation Engineer",
+          "org": "Flynn Group of Companies (Co-op, Ontario)",
+          "dates": "Jan. 2026 – Apr. 2026",
+          "points": [
+            "Logged 75+ defects in three months through smoke testing and bug bashes on internal applications",
+            "Wrote automated tests in Selenium with C# to cut down on repeated manual checks",
+            "Checked completed tickets against their requirements before sign-off"
+          ]
+        },
+        {
+          "role": "AI Automation Developer",
+          "org": "SISales (Contract, Remote)",
+          "dates": "Sept. 2025 – Dec. 2025",
+          "points": [
+            "Worked directly with the managing director to scope lead generation automations in n8n",
+            "Built Pod Hunter, a prototype that found local podcasters as potential leads and drafted a personal message to each one with OpenAI"
+          ]
+        },
+        {
+          "role": "Frontend Developer",
+          "org": "Non-profit Organization (Sheridan Co-op)",
+          "dates": "May 2025 – Sept. 2025",
+          "points": [
+            "Built React components for a multiplayer Sanskrit Pictionary game, including its real-time drawing features",
+            "Worked on the interface as part of a 12-person development team"
+          ]
+        },
+        {
+          "role": "Full Stack Developer",
+          "org": "Non-profit Organization (Sheridan Co-op)",
+          "dates": "Sept. 2024 – Dec. 2024",
+          "points": [
+            "Built web games that teach Sanskrit vocabulary, using HTML, CSS, JavaScript and React",
+            "Delivered them on schedule with a 4-person agile team"
+          ]
+        }
+      ]
+    },
+    "volunteer": {
+      "heading": "Volunteer Experience",
+      "items": [
+        {
+          "role": "Community Volunteer",
+          "org": "Knights of Columbus & St. James Church, Oakville",
+          "dates": "Feb. 2024 – Present",
+          "points": [
+            "Help lead community outreach and plan local charity events",
+            "Coordinate volunteer schedules and event logistics for the parish",
+            "Help with food drives that support local families"
+          ]
+        }
+      ]
+    }
+  },
+  "contact": {
+    "ctaHeadline": "Let's connect and *build something great together!*",
+    "heading": "Get In Touch",
+    "email": "neilpatsal@gmail.com",
+    "phone": "+1 437-559-7528",
+    "location": "Oakville, ON (Toronto area)",
+    "socialsHeading": "Connect With Me",
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "href": "https://linkedin.com/in/neilpatsaldanha/"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/NeilPatrickSaldanha"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com/15._neil"
+      }
+    ],
+    "form": {
+      "endpoint": "https://formspree.io/f/xaqrgvay",
+      "name": "Your Name",
+      "email": "Your Email",
+      "subject": "Subject",
+      "message": "Your Message",
+      "send": "Send Message",
+      "sending": "Sending...",
+      "success": "Thanks for reaching out! I'll get back to you soon.",
+      "error": "Something went wrong and your message didn't send. Please try again, or email me at neilpatsal@gmail.com."
+    },
+    "availability": "I'm open to full-time and contract roles in AI automation, in the GTA or anywhere in Canada, on-site, hybrid or remote."
+  },
+  "footer": {
+    "copyright": "© 2026 Neil Patrick Saldanha"
+  },
+  "chatbot": {
+    "prompts": [
+      {
+        "title": "Questions about my work?",
+        "sub": "My AI assistant has the answers"
+      },
+      {
+        "title": "Curious about a project?",
+        "sub": "Ask my AI assistant for the details"
+      },
+      {
+        "title": "Want the quick tour?",
+        "sub": "My AI assistant can walk you through it"
+      },
+      {
+        "title": "Hiring?",
+        "sub": "Ask my AI assistant about my experience"
+      }
+    ],
+    "title": "Neil's AI Assistant",
+    "status": "Online",
+    "placeholder": "Ask about Neil",
+    "greeting": "Hey! I'm Neil's AI assistant. What would you like to know about his work?",
+    "fallback": "Sorry, I didn't catch that. Could you ask it another way?",
+    "error": "Sorry, I'm having trouble connecting. Please try again, or email Neil at neilpatsal@gmail.com.",
+    "refusal": "I can't help with that. I can tell you about Neil's projects, experience, skills, or how to reach him.",
+    "answers": {
+      "about": "Neil Patrick Saldanha is an AI automation developer in Oakville, Ontario. He graduated from Sheridan College in August 2026 with an Advanced Diploma in Software Development & Network Engineering. He builds automations that take slow, repetitive work off people's plates, and he checks the AI's work in code before a person signs off.",
+      "availability": "Neil is open to full-time and contract roles in AI automation, in the GTA or anywhere in Canada, on-site, hybrid or remote.",
+      "personality": "Neil describes himself as helpful, outspoken and responsible. He'll say the honest thing in the meeting, then stay back to help fix it. His QA co-op also taught him to ask how something breaks, so he plans for that from the start.",
+      "hobbies": "Weekends belong to soccer. Neil follows the leagues week to week and has opinions about your team. He also volunteers with the Knights of Columbus, helping lead outreach and local charity programs.",
+      "learning": "Right now Neil is learning LangGraph and getting deeper into AI engineering, while building depth in LangChain and CI/CD with GitHub Actions.",
+      "best": "Neil's main project is LedgerLine. It reads invoice PDFs with GPT-4o, then plain Python checks every answer, and anything doubtful waits for a person. In testing, the checks caught both of the AI's mistakes and all 71 errors he planted on purpose."
+    }
+  },
+  "analyzer": {
+    "title": "LinkedIn Content *Analyzer*",
+    "subtitle": "Get AI feedback on your LinkedIn post before you publish it.",
+    "howHeading": "How It Works",
+    "howText": "Paste in your draft and an n8n workflow sends it to an AI model for review. You get scores, hashtag ideas and specific suggestions. The scores are the AI's opinion, so use them as a guide.",
+    "steps": [
+      [
+        "Send",
+        "Your post goes to the workflow through a webhook"
+      ],
+      [
+        "Prepare",
+        "The workflow cleans up the text for review"
+      ],
+      [
+        "Review",
+        "The AI looks at engagement, tone and readability"
+      ],
+      [
+        "Results",
+        "You get scores and suggestions you can use"
+      ]
+    ],
+    "tags": [
+      "n8n",
+      "OpenAI",
+      "Webhooks",
+      "JSON"
+    ],
+    "form": {
+      "postLabel": "Your LinkedIn Post",
+      "postPlaceholder": "Paste your draft here, including any hashtags and mentions...",
+      "emptyError": "Please enter your LinkedIn post content",
+      "networkError": "Network error. Please check your connection and try again.",
+      "industryLabel": "Your Industry",
+      "industries": [
+        "Technology",
+        "Business & Finance",
+        "Marketing & Advertising",
+        "Healthcare",
+        "Education",
+        "Consulting",
+        "Real Estate",
+        "Manufacturing",
+        "Retail",
+        "Other"
+      ],
+      "audienceLabel": "Target Audience",
+      "audiences": [
+        "Tech Professionals",
+        "Business Leaders",
+        "Students",
+        "Job Seekers",
+        "Entrepreneurs",
+        "Industry Experts",
+        "General Professional"
+      ],
+      "timezoneLabel": "Your Timezone",
+      "timezones": [
+        [
+          "EST",
+          "Eastern"
+        ],
+        [
+          "CST",
+          "Central"
+        ],
+        [
+          "MST",
+          "Mountain"
+        ],
+        [
+          "PST",
+          "Pacific"
+        ],
+        [
+          "GMT",
+          "GMT"
+        ],
+        [
+          "CET",
+          "Central European"
+        ]
+      ],
+      "button": "Analyze My Post",
+      "buttonBusy": "Analyzing..."
+    },
+    "loading": {
+      "heading": "Analyzing Your Post",
+      "text": "This usually takes a few seconds.",
+      "steps": [
+        "Reading your post",
+        "Checking engagement and tone",
+        "Writing suggestions",
+        "Putting your results together"
+      ]
+    },
+    "results": {
+      "overall": "Overall Score",
+      "metrics": [
+        [
+          "engagement_potential",
+          "Engagement"
+        ],
+        [
+          "sentiment_score",
+          "Sentiment"
+        ],
+        [
+          "readability_score",
+          "Readability"
+        ],
+        [
+          "estimated_read_time",
+          "Read Time"
+        ]
+      ],
+      "suggestions": "Improvement Suggestions",
+      "suggestionsEmpty": "No suggestions this time. Your post looks good!",
+      "hashtags": "Recommended Hashtags",
+      "hashtagsEmpty": "No hashtag suggestions for this one",
+      "timing": "Suggested Posting Time",
+      "timingDefault": "Tuesday to Thursday, 9-11 AM or 1-3 PM in your timezone",
+      "copy": "Copy Results",
+      "download": "Download Report",
+      "copyHint": "Click to copy"
+    }
+  }
+}

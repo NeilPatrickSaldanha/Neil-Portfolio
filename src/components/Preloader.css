@@ -1,0 +1,17 @@
+.pre { position: fixed; inset: 0; z-index: 200; pointer-events: all; }
+.pre-seen .pre, .no-motion .pre { display: none; } /* decided in <head> before first paint */
+.pre__curtain { position: absolute; inset: 0; }
+.pre__curtain--oxblood { background: var(--oxblood); }
+.pre__curtain--black { background: var(--black); display: grid; place-items: center; }
+
+.pre__center { display: grid; justify-items: center; gap: 1.6rem; }
+.pre__word {
+  opacity: 0;
+  font: 400 clamp(4rem, 2rem + 11vw, 13rem) / 1.1 var(--serif);
+  color: var(--ivory); letter-spacing: -0.02em; white-space: nowrap;
+}
+.pre__rule { display: block; width: min(60vw, 520px); height: 1px; background: linear-gradient(90deg, transparent, var(--accent), var(--ivory), var(--accent), transparent); }
+
+.pre__meta { position: absolute; margin: 0; }
+.pre__meta--tl { top: 2rem; left: var(--gutter); }
+.pre__meta--tr { top: 2rem; right: var(--gutter); }

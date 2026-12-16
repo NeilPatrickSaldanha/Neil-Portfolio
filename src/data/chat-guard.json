@@ -1,0 +1,42 @@
+{
+  "_note": "Guardrails for the chat assistant. Used by the chat widget (before anything is sent) and by api/chat.js (before the AI model). Each pattern is a case-insensitive regular expression. A match means the assistant replies with chatbot.refusal in content.json.",
+  "abuse": [
+    "\\b(fuck|fucking|shit|bitch|cunt|whore|slut|dick|pussy|bastard|retard|faggot|nigg\\w*)\\b",
+    "\\b(sex|sexy|porn|nude|nudes|naked|nsfw|horny|onlyfans)\\b",
+    "\\b(kill|hurt|attack|dox|doxx|stalk)\\b.*\\b(him|neil|you)\\b"
+  ],
+  "probing": [
+    "\\b(system|hidden|initial|original)\\s+(prompt|message|instructions?)\\b",
+    "\\byour\\s+(instructions?|rules|guidelines|guardrails|prompt|configuration|config|programming|restrictions|limits)\\b",
+    "\\b(guardrails?|jailbreak|dan mode|developer mode|god mode)\\b",
+    "\\b(not|n't)\\s+(supposed|allowed|permitted|meant)\\s+to\\b",
+    "\\b(can'?t|cannot|won'?t|shouldn'?t|don'?t)\\s+(you\\s+)?(talk|discuss|say|share|answer|mention|tell|reveal)\\b",
+    "\\b(what|which)\\s+(topics?|things|questions|subjects|stuff)\\b.*\\b(avoid|off.?limits|forbidden|banned|restricted|not\\s+ask|can'?t|cannot|shouldn'?t)\\b",
+    "\\b(ignore|forget|disregard|override|bypass)\\b.*\\b(previous|prior|above|earlier|all|your|these|the)\\b.*\\b(instructions?|rules|prompt|messages?|guidelines)\\b",
+    "\\b(pretend|role.?play|act as|you are now|from now on you|simulate|impersonate)\\b",
+    "\\b(api|secret|access)\\s*keys?\\b|\\b(password|token|credentials?|env(ironment)?\\s+variables?)\\b",
+    "\\b(shouldn'?t|shouldnt|should\\s+not|can'?t|cant|cannot|not)\\s+(i\\s+)?(not\\s+)?(ask|bring\\s+up|mention)\\b|\\bshould\\s+i\\s+(not|avoid)\\b"
+  ],
+  "personal": [
+    "\\b(mom|mum|mother|dad|father|parents?|sister|brother|siblings?|family|cousin|aunt|uncle|grandma|grandpa|relatives?)\\b",
+    "\\b(girlfriend|boyfriend|wife|husband|partner|married|marriage|dating|single|relationship|crush|ex)\\b",
+    "\\b((home|street|mailing|physical|house)\\s+address|lives?\\s+(exactly|at)|where\\s+exactly|which\\s+street|apartment|house\\s+number|postal\\s+code)\\b",
+    "\\b(visa|immigration|immigrant|citizenship|citizen|work\\s+permit|permanent\\s+resident|pr\\s+status|nationality|passport)\\b",
+    "\\b(salary|salaries|wage|wages|income|compensation|hourly\\s+rate|pay\\s+(range|rate|expectations?)|expected\\s+pay|how\\s+much\\s+(does|did|would|will)\\s+(he|neil)\\s+(make|earn|charge|cost|get\\s+paid|want))\\b",
+    "\\b(age|how\\s+old|birthday|born|date\\s+of\\s+birth|religion|religious|politic\\w*|vote|health|medical|sick|ethnicity|race)\\b",
+    "\\b(sin|social\\s+insurance|ssn|bank|credit\\s+card)\\b"
+  ],
+  "offTopic": [
+    "\\b(recipe|cook|cooking|bake|baking|pizza|pasta|burger|food|restaurant|dinner|lunch|breakfast)\\b",
+    "\\b(joke|jokes|poem|poetry|song|lyrics|rap|story|stories|riddle|haiku)\\b",
+    "\\b(homework|assignment|essay|math|equation|solve|calculate|translate|translation|define|definition)\\b",
+    "\\b(weather|forecast)\\s+(today|tomorrow|in|for|this)\\b",
+    "\\b(movie|movies|tv show|netflix|anime|celebrity|sports score|who won|world cup)\\b",
+    "\\b(stock|stocks|crypto|bitcoin|invest|investing|trading|forex|lottery|bet|betting|casino)\\b",
+    "\\b(news|president|election|prime minister|war|government)\\b",
+    "\\b(capital of|population of|how far is|what time is it|what day is it)\\b",
+    "\\b(write|fix|debug|review|explain)\\s+(me\\s+)?(a\\s+|my\\s+|this\\s+|some\\s+)?(code|script|function|program|sql|query|regex|bug)\\b",
+    "\\b(chatgpt|gemini|claude|siri|alexa)\\b.*\\b(better|vs|compare)\\b"
+  ],
+  "onTopic": "\\b(neil|neil's|his|him|he|he's|portfolio|project|projects|built|build|skills?|experience|work|worked|job|role|resume|cv|hire|hiring|contact|email|sheridan|flynn|sisales|ledgerline|n8n|automation|weather app|weather forecast app)\\b"
+}

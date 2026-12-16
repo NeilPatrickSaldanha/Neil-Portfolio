@@ -1,0 +1,152 @@
+/* Oxblood Noir: every colour, font and size the site uses. Components read these, never raw values. */
+/* Until the web fonts arrive, local fonts stand in, resized to take up exactly the same space,
+   so nothing shifts when the real fonts swap in. Numbers measured against the real fonts. */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Times New Roman'), local('Times'), local('Noto Serif');
+  size-adjust: 117.44%; ascent-override: 83.28%; descent-override: 21.71%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Libre Caslon Display Fallback';
+  src: local('Times New Roman'), local('Times'), local('Noto Serif');
+  size-adjust: 92.35%; ascent-override: 105.04%; descent-override: 28.8%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica'), local('Roboto');
+  size-adjust: 106.21%; ascent-override: 91.32%; descent-override: 22.6%; line-gap-override: 0%;
+}
+
+:root {
+  --black: #151515;
+  --charcoal: #292929;
+  --ivory: #e8e5df;
+  --oxblood: #3a1718;
+  --silver: #bab4ae; /* a touch brighter than the palette swatch so small text stays easy to read */
+  --button: #331618;
+  --accent: #a34d55; /* the oxblood word in headlines: 3.3:1 on black, the minimum for large text */
+  --line: rgb(232 229 223 / 0.12);
+  --line-strong: rgb(232 229 223 / 0.24);
+  --card: rgb(41 41 41 / 0.45);
+
+  --bg: #160f11; /* the site background: a near-black oxblood */
+
+  --serif: 'Libre Caslon Display', 'Libre Caslon Display Fallback', serif;
+  --list: 'Fraunces', 'Fraunces Fallback', serif; /* the More Projects list only */
+  --sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Roboto Mono', monospace; /* system monospace: one less download */
+
+  --step-label: 0.78rem;
+  --step-body: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
+  --step-h3: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  --step-h2: clamp(2.3rem, 1.6rem + 2.8vw, 4.4rem);
+  --step-h1: clamp(2.8rem, 1.6rem + 4.6vw, 6.4rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --max: 1320px;
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+@supports (overflow-x: clip) { html { overflow-x: clip; } } /* clip keeps pinned/sticky sections working; hidden is the iOS 15 fallback */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ivory);
+  font: 400 var(--step-body) / 1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.9s var(--ease);
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--ivory); }
+:focus-visible { outline: 1px solid var(--ivory); outline-offset: 4px; border-radius: 4px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.02; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(2.5rem, 6vw, 5rem); position: relative; }
+
+.label {
+  font: 500 var(--step-label) / 1 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--silver);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.label--rule::after { content: ''; width: 3rem; height: 1px; background: var(--line-strong); }
+.label--accent { color: #b8787b; }
+
+.accent { color: var(--accent); font-style: normal; }
+.h2 { font-size: var(--step-h2); }
+.muted { color: var(--silver); }
+.counter { font: 500 0.82rem / 1 var(--mono); color: var(--silver); letter-spacing: 0.08em; }
+
+/* Buttons: solid oxblood pill with an arrow, per the reference */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--ivory);
+  border: 1px solid rgb(122 52 56 / 0.55);
+  font: 500 0.9rem / 1 var(--sans);
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+  will-change: transform;
+}
+.btn:hover { background: var(--oxblood); border-color: var(--accent); }
+.btn--ghost { background: transparent; border-color: var(--line-strong); }
+.btn--ghost:hover { background: rgb(232 229 223 / 0.06); border-color: var(--ivory); }
+.btn--sm { padding: 0.6rem 1rem; font-size: 0.8rem; }
+.btn .arrow { transition: transform 0.35s var(--ease); }
+.btn:hover .arrow { transform: translate(3px, -3px); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+
+.tag {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--silver);
+  background: rgb(41 41 41 / 0.5);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Film grain keeps the flat blacks from looking digital */
+.grain {
+  position: fixed; inset: -50%; z-index: 100; pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(-3%, 2%); }
+  66% { transform: translate(2%, -3%); }
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) { .grain { animation: none; } } /* static grain on phones saves battery */
+
+/* Page entrance for project and analyzer pages: elements rise into place, staggered by --i.
+   Pure CSS so it starts with the first paint of the pre-rendered page and never hides content. */
+.rise { animation: rise 1.1s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes rise { from { transform: translateY(32px); } }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
