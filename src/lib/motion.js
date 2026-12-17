@@ -9,6 +9,10 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 
 export { gsap, ScrollTrigger, SplitText };
 
+// Scroll-linked animations follow the finger exactly on touch screens (no catch-up after you stop, which read
+// as things moving on their own); with a mouse a little smoothing (seconds) makes wheel steps feel fluid.
+export const scrub = (seconds) => (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches ? true : seconds);
+
 // Dev only: lets the browser console inspect and time animations.
 if (import.meta.env.DEV) window.gsap = gsap;
 

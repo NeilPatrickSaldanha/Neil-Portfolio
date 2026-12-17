@@ -4,7 +4,7 @@ import { projects, projectsSection } from '../data/content';
 import Accent from '../lib/Accent';
 import ProjectArt from './ProjectArt';
 import { Arrow } from '../lib/icons';
-import { gsap, ScrollTrigger, revealLines, reducedMotion, useIsoLayoutEffect } from '../lib/motion';
+import { gsap, ScrollTrigger, revealLines, reducedMotion, scrub, useIsoLayoutEffect } from '../lib/motion';
 import './Featured.css';
 
 const featured = projects.filter((p) => p.featured);
@@ -27,21 +27,25 @@ export default function Featured() {
     // while (HOLD) so the last project gets a proper look before the page moves on.
     const HOLD = 0.5; // extra scroll on the last card, as a share of the slide's own scroll length
     const travel = () => distance() * 1.3 * (1 + HOLD); // 1.3: a little extra so the slide feels unhurried
+    // Phones: one finger-length of scroll per card's worth of slide, and only a short hold at the end.
+    const PHONE_HOLD = 0.15;
+    const phoneTravel = () => distance() * (1 + PHONE_HOLD);
 
     // Phones and tablets: the same sideways slide, but held in place with native CSS sticky instead of pinning.
-    // The section is made tall enough for the slide (--travel) and its content sticks to the screen meanwhile,
-    // so the page keeps scrolling normally the whole time: no hand-off, so nothing to jolt on the way in or out.
+    // The heading and cards stick just under the nav while an empty runway (--travel tall) scrolls past
+    // underneath; that runway's scroll slides the cards. The page keeps scrolling normally the whole time
+    // (no hand-off to jolt), and the sticky block is only as tall as its content, so there is no dead space.
     mm.add('(max-width: 900px)', () => {
       revealLines(root.querySelector('.featured__title'));
       root.classList.add('is-sticky-slide');
-      const setTravel = () => root.style.setProperty('--travel', `${travel()}px`);
+      const setTravel = () => root.style.setProperty('--travel', `${phoneTravel()}px`);
       setTravel();
       ScrollTrigger.addEventListener('refreshInit', setTravel);
       gsap.timeline({
-        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.3, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: root, start: 'top 72px', end: () => `+=${phoneTravel()}`, scrub: scrub(0.3), invalidateOnRefresh: true },
       })
         .to(track, { x: () => -distance(), ease: 'none', duration: 1 })
-        .to({}, { duration: HOLD });
+        .to({}, { duration: PHONE_HOLD });
       return () => {
         ScrollTrigger.removeEventListener('refreshInit', setTravel);
         root.classList.remove('is-sticky-slide');
@@ -107,6 +111,7 @@ export default function Featured() {
         </ol>
       </div>
       </div>
+      <div className="featured__runway" aria-hidden="true" />
     </section>
   );
 }

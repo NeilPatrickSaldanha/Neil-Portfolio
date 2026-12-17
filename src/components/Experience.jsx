@@ -3,7 +3,7 @@ import { experience, site } from '../data/content';
 import Accent from '../lib/Accent';
 import Magnetic from '../lib/Magnetic';
 import { Arrow } from '../lib/icons';
-import { gsap, useGsap, revealLines } from '../lib/motion';
+import { gsap, useGsap, revealLines, scrub } from '../lib/motion';
 import './Experience.css';
 
 const groups = [experience.work, experience.education, experience.volunteer];
@@ -23,7 +23,7 @@ export default function Experience() {
       // screen and goes back if you scroll up, so it always animates in front of you, however you arrive.
       gsap.fromTo(item, { autoAlpha: 0, y: 48 }, {
         autoAlpha: 1, y: 0, ease: 'power2.out',
-        scrollTrigger: { trigger: item, start: 'top 96%', end: 'top 68%', scrub: 0.4 },
+        scrollTrigger: { trigger: item, start: 'top 96%', end: 'top 68%', scrub: scrub(0.4) },
       });
       gsap.to(item.querySelector('.exp__dot'), {
         backgroundColor: '#7a3438', borderColor: '#d9a3a5',

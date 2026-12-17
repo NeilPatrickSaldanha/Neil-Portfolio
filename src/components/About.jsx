@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { about } from '../data/content';
 import Accent from '../lib/Accent';
-import { gsap, useGsap, revealLines } from '../lib/motion';
+import { gsap, useGsap, revealLines, scrub } from '../lib/motion';
 import AboutFlow from './AboutFlow';
 import './About.css';
 
@@ -13,7 +13,7 @@ export default function About() {
     // The heading scrolls up as normal and fades out over the next 160px once it reaches the nav (the About link lands it just above that, fully visible); scrolling up fades it back in.
     gsap.to(root.querySelector('.about__head'), {
       opacity: 0, ease: 'none',
-      scrollTrigger: { trigger: root.querySelector('.about__head'), start: 'top 120px', end: 'top -40px', scrub: 0.2 },
+      scrollTrigger: { trigger: root.querySelector('.about__head'), start: 'top 120px', end: 'top -40px', scrub: scrub(0.2) },
     });
   });
 

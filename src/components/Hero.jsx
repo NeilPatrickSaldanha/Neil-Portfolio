@@ -4,7 +4,7 @@ import Accent from '../lib/Accent';
 import Magnetic from '../lib/Magnetic';
 import SectionLink from '../lib/SectionLink';
 import { Arrow } from '../lib/icons';
-import { gsap, SplitText, useGsap } from '../lib/motion';
+import { gsap, SplitText, useGsap, scrub } from '../lib/motion';
 import { introReady } from '../lib/intro';
 import './Hero.css';
 
@@ -31,14 +31,14 @@ export default function Hero() {
     // Scroll (desktop): the whole text block and the photo lift away together, while the aura swells and fades.
     // The text moves as one piece so its lines can never slide into each other. Fully reversible.
     // On phones the hero just scrolls normally: the text sits below the photo, so a lift only gets in the way.
-    const scrub = { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 };
+    const scrolled = { trigger: root, start: 'top top', end: 'bottom top', scrub: scrub(0.6) };
     gsap.matchMedia().add('(min-width: 901px)', () => {
       gsap.fromTo('.hero__text', { y: 0, opacity: 1 }, {
-        y: -90, opacity: 0.08, ease: 'none', immediateRender: false, scrollTrigger: scrub,
+        y: -90, opacity: 0.08, ease: 'none', immediateRender: false, scrollTrigger: scrolled,
       });
-      gsap.fromTo('.hero__visual', { y: 0 }, { y: -120, ease: 'none', immediateRender: false, scrollTrigger: scrub });
+      gsap.fromTo('.hero__visual', { y: 0 }, { y: -120, ease: 'none', immediateRender: false, scrollTrigger: scrolled });
     });
-    gsap.fromTo('.hero__aura-drift', { scale: 1, opacity: 1 }, { scale: 1.35, opacity: 0.35, ease: 'none', immediateRender: false, scrollTrigger: scrub });
+    gsap.fromTo('.hero__aura-drift', { scale: 1, opacity: 1 }, { scale: 1.35, opacity: 0.35, ease: 'none', immediateRender: false, scrollTrigger: scrolled });
   });
 
   return (

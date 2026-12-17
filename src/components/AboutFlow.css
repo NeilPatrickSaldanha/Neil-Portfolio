@@ -98,3 +98,8 @@
   .flow__out h3 { margin: 0 0 0.5rem; }
   .flow__out p { font-size: 0.9rem; line-height: 1.6; }
 }
+
+/* Phones: a little less scroll per node and a short tail, so no stretch of scrolling leaves the screen unchanged */
+@media (max-width: 900px) {
+  .flow { height: calc(var(--stops, 5) * 88 * var(--vh, 1vh) + 30 * var(--vh, 1vh)); }
+}

@@ -59,7 +59,7 @@ export default function AboutFlow() {
     const legs = [...root.querySelectorAll('.flow__leg')].map((path) => ({ path, len: path.getTotalLength() }));
     const packets = [...root.querySelectorAll('.flow__packet')];
     const cards = [...root.querySelectorAll('.flow__out')];
-    const n = STOPS.length, intro = 0.08, outro = 0.12; // the last 12% of the scroll pulls the camera back out
+    const n = STOPS.length, intro = 0.08, outro = innerWidth > 900 ? 0.12 : 0.04; // the last part of the scroll pulls the camera back out (short on phones, where the overview is tiny)
 
     function frame() {
       const r = root.getBoundingClientRect();
