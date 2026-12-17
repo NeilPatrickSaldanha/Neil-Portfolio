@@ -77,12 +77,15 @@
    light up in view. Its own detail box is hidden here because the list already shows each group's skills. */
 @media (max-width: 900px) and (pointer: coarse), (max-width: 600px) {
   .skills__stage {
-    position: sticky; top: 72px; z-index: 2; align-self: start; margin-top: 0.5rem;
-    padding-bottom: 1.2rem;
-    background: linear-gradient(to bottom, rgb(22 15 17 / 0.95) 88%, transparent); /* lets the aurora glow show through a little */
+    position: sticky; top: 72px; z-index: 2; align-self: start; margin: 0.4rem calc(var(--gutter) * -1) 0;
+    padding: 0.6rem var(--gutter) 0.9rem;
+    pointer-events: none; /* only the sphere itself takes taps, not the strip around it */
+    /* A frosted strip: the list blurs away behind the sphere instead of showing through it */
+    background: rgb(22 15 17 / 0.72);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
   }
-  .skills__stage { pointer-events: none; } /* its faded edge must not swallow taps meant for the list */
-  .skills__stage .sphere { width: min(100%, 40svh); pointer-events: auto; }
+  .skills__stage .sphere { width: min(64vw, 30svh, 300px); pointer-events: auto; }
   .skills__detail { display: none; }
 }
 

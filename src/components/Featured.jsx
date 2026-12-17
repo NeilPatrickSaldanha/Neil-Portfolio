@@ -17,8 +17,12 @@ export default function Featured() {
     if (!root || reducedMotion()) return undefined;
     const mm = gsap.matchMedia(root);
 
-    // Every screen size: the section pins and vertical scrolling slides the cards sideways.
-    mm.add('(min-width: 0px)', () => {
+    mm.add('(max-width: 900px)', () => { revealLines(root.querySelector('.featured__title')); });
+
+    // Phones and tablets: no pinning. The cards sit in a row you swipe sideways (see the CSS), because pinning
+    // fights the phone's own momentum scrolling and made the page jolt on the way in and out of this section.
+    // Bigger screens: the section pins and vertical scrolling slides the cards sideways.
+    mm.add('(min-width: 901px)', () => {
       revealLines(root.querySelector('.featured__title'));
       const track = root.querySelector('.featured__track');
       const viewport = root.querySelector('.featured__viewport');

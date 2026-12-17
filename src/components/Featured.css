@@ -51,4 +51,12 @@
   .featured__track { gap: 1rem; }
   .featured__card { width: 82vw; }
   .featured__body { padding: 1.2rem 4rem 1.4rem 1.2rem; }
+  /* A native swipeable row that snaps card by card (the next card peeks in), instead of a pinned section */
+  .featured__viewport {
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.4rem;
+  }
+  .featured__viewport::-webkit-scrollbar { display: none; }
+  .featured__card { scroll-snap-align: start; }
 }

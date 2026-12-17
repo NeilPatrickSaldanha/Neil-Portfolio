@@ -19,7 +19,12 @@ export default function Experience() {
       scrollTrigger: { trigger: '.exp__list', start: 'top 70%', end: 'bottom 70%', scrub: true },
     });
     gsap.utils.toArray('.exp__item').forEach((item) => {
-      gsap.from(item, { autoAlpha: 0, y: 40, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: item, start: 'top 85%', once: true } });
+      // Tied to the scroll itself (not a one-off timed play): each entry fades and rises as it comes up the
+      // screen and goes back if you scroll up, so it always animates in front of you, however you arrive.
+      gsap.fromTo(item, { autoAlpha: 0, y: 48 }, {
+        autoAlpha: 1, y: 0, ease: 'power2.out',
+        scrollTrigger: { trigger: item, start: 'top 96%', end: 'top 68%', scrub: 0.4 },
+      });
       gsap.to(item.querySelector('.exp__dot'), {
         backgroundColor: '#7a3438', borderColor: '#d9a3a5',
         scrollTrigger: { trigger: item, start: 'top 70%', toggleActions: 'play none none reverse' },
