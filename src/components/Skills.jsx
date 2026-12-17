@@ -170,7 +170,22 @@ export default function Skills() {
   const shown = active ? active.map((i) => skills.groups[i]) : [];
   const isOn = (i) => active !== null && active.includes(i);
 
-  useGsap(scope, (root) => revealLines(root.querySelector('.skills__title')));
+  useGsap(scope, (root) => {
+    revealLines(root.querySelector('.skills__title'));
+    // Phones: the sphere starts full size and shrinks as you scroll down into the list (and grows back as you
+    // scroll up), ending small and pinned under the nav so a tapped group's skills light up in view.
+    // The sphere scales (its tags shrink with it) and its frosted strip's height follows, all tied to the scroll.
+    gsap.matchMedia(root).add('(max-width: 900px) and (pointer: coarse), (max-width: 600px)', () => {
+      const stage = root.querySelector('.skills__stage');
+      const sphere = stage.querySelector('.sphere');
+      const pad = () => { const cs = getComputedStyle(stage); return parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); };
+      const big = () => sphere.offsetWidth; // its full, unscaled size
+      const small = () => Math.min(innerWidth * 0.6, innerHeight * 0.28, 260);
+      const scroll = { trigger: stage, start: 'top 26%', end: 'top -240px', scrub: true, invalidateOnRefresh: true }; // full size on arrival, shrinks over the next stretch of scrolling
+      gsap.fromTo(sphere, { scale: 1 }, { scale: () => small() / big(), transformOrigin: '50% 0%', ease: 'none', scrollTrigger: scroll });
+      gsap.fromTo(stage, { height: () => big() + pad() }, { height: () => small() + pad(), ease: 'none', scrollTrigger: { ...scroll } });
+    });
+  });
 
   // A tap focuses the button and then clicks it. The focus already turns the group on, so a click that
   // lands right after that focus must not toggle it straight back off (that made phones need two taps).

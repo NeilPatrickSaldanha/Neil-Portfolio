@@ -4,7 +4,7 @@ import { projects, projectsSection } from '../data/content';
 import Accent from '../lib/Accent';
 import ProjectArt from './ProjectArt';
 import { Arrow } from '../lib/icons';
-import { gsap, revealLines, reducedMotion, useIsoLayoutEffect } from '../lib/motion';
+import { gsap, ScrollTrigger, revealLines, reducedMotion, useIsoLayoutEffect } from '../lib/motion';
 import './Featured.css';
 
 const featured = projects.filter((p) => p.featured);
@@ -16,30 +16,47 @@ export default function Featured() {
     const root = scope.current;
     if (!root || reducedMotion()) return undefined;
     const mm = gsap.matchMedia(root);
+    const track = root.querySelector('.featured__track');
+    const viewport = root.querySelector('.featured__viewport');
+    // How far the track must travel for the last card to sit fully on screen (the viewport's left padding is not usable width).
+    const distance = () => {
+      const padLeft = parseFloat(getComputedStyle(viewport).paddingLeft);
+      return Math.max(0, track.scrollWidth - (viewport.clientWidth - padLeft));
+    };
+    // Vertical scrolling slides the cards sideways until the last card is fully in view, then holds there for a
+    // while (HOLD) so the last project gets a proper look before the page moves on.
+    const HOLD = 0.5; // extra scroll on the last card, as a share of the slide's own scroll length
+    const travel = () => distance() * 1.3 * (1 + HOLD); // 1.3: a little extra so the slide feels unhurried
 
-    mm.add('(max-width: 900px)', () => { revealLines(root.querySelector('.featured__title')); });
+    // Phones and tablets: the same sideways slide, but held in place with native CSS sticky instead of pinning.
+    // The section is made tall enough for the slide (--travel) and its content sticks to the screen meanwhile,
+    // so the page keeps scrolling normally the whole time: no hand-off, so nothing to jolt on the way in or out.
+    mm.add('(max-width: 900px)', () => {
+      revealLines(root.querySelector('.featured__title'));
+      root.classList.add('is-sticky-slide');
+      const setTravel = () => root.style.setProperty('--travel', `${travel()}px`);
+      setTravel();
+      ScrollTrigger.addEventListener('refreshInit', setTravel);
+      gsap.timeline({
+        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.3, invalidateOnRefresh: true },
+      })
+        .to(track, { x: () => -distance(), ease: 'none', duration: 1 })
+        .to({}, { duration: HOLD });
+      return () => {
+        ScrollTrigger.removeEventListener('refreshInit', setTravel);
+        root.classList.remove('is-sticky-slide');
+        root.style.removeProperty('--travel');
+      };
+    });
 
-    // Phones and tablets: no pinning. The cards sit in a row you swipe sideways (see the CSS), because pinning
-    // fights the phone's own momentum scrolling and made the page jolt on the way in and out of this section.
     // Bigger screens: the section pins and vertical scrolling slides the cards sideways.
     mm.add('(min-width: 901px)', () => {
       revealLines(root.querySelector('.featured__title'));
-      const track = root.querySelector('.featured__track');
-      const viewport = root.querySelector('.featured__viewport');
-      // How far the track must travel for the last card to sit fully on screen (the viewport's left padding is not usable width).
-      const distance = () => {
-        const padLeft = parseFloat(getComputedStyle(viewport).paddingLeft);
-        return Math.max(0, track.scrollWidth - (viewport.clientWidth - padLeft));
-      };
-
-      // The section pins and vertical scrolling slides the cards sideways until the last card is fully in view,
-      // then holds there for a while (HOLD) so the last project gets a proper look before the page moves on.
-      const HOLD = 0.5; // extra scroll on the last card, as a share of the slide's own scroll length
       const slide = gsap.timeline({
         scrollTrigger: {
           trigger: root,
           start: 'top top',
-          end: () => `+=${distance() * 1.3 * (1 + HOLD)}`, // 1.3: a little extra so the slide feels unhurried
+          end: () => `+=${travel()}`,
           pin: true,
           anticipatePin: 1,
           scrub: 0.8,
@@ -65,6 +82,7 @@ export default function Featured() {
 
   return (
     <section className="featured" id="projects" ref={scope}>
+      <div className="featured__sticky">
       <div className="featured__head wrap">
         <div className="featured__heading">
           <Accent as="h2" className="h2 featured__title" text={projectsSection.featuredHeading} />
@@ -87,6 +105,7 @@ export default function Featured() {
             </li>
           ))}
         </ol>
+      </div>
       </div>
     </section>
   );
