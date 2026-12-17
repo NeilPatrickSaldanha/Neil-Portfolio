@@ -45,7 +45,7 @@
   padding: calc(0.3rem * var(--fit, 1)) calc(0.7rem * var(--fit, 1)); border-radius: 999px;
   font: 400 calc(clamp(0.72rem, 0.6rem + 0.4vw, 1rem) * var(--fit, 1)) / 1 var(--sans); color: var(--ivory);
   border: 1px solid transparent; will-change: transform;
-  opacity: calc(0.18 + var(--depth) * 0.82);
+  opacity: calc(0.06 + var(--depth) * var(--depth) * 0.94); /* back of the sphere stays faint so the front's motion reads clearly */
   transition: color 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.3s;
 }
 /* Highlighted group: solid, bright and glowing, always in front */
@@ -64,7 +64,7 @@
 
 .skills__detail { min-height: 7rem; display: grid; gap: 0.4rem; text-align: center; max-width: 30rem; margin: 0 auto; }
 .skills__detail h3 { font-size: var(--step-h3); }
-.skills__detail-items { font: 400 0.8rem / 1.6 var(--mono); color: #d9a3a5; }
+.skills__detail-items { font: 500 0.85rem / 1.6 var(--sans); color: #d9a3a5; }
 
 @media (max-width: 900px) {
   .skills__grid { grid-template-columns: 1fr; grid-template-areas: 'head' 'stage' 'list'; }
@@ -73,3 +73,20 @@
   .sphere__tag { font-size: calc(0.7rem * var(--fit, 1)); padding: 0.2rem 0.45rem; }
   .skills__detail { min-height: 5.5rem; }
 }
+/* Phones: the sphere stays pinned under the nav while you scroll the groups, so a tapped group's skills
+   light up in view. Its own detail box is hidden here because the list already shows each group's skills. */
+@media (max-width: 900px) and (pointer: coarse), (max-width: 600px) {
+  .skills__stage {
+    position: sticky; top: 72px; z-index: 2; align-self: start; margin-top: 0.5rem;
+    padding-bottom: 1.2rem;
+    background: linear-gradient(to bottom, rgb(22 15 17 / 0.95) 88%, transparent); /* lets the aurora glow show through a little */
+  }
+  .skills__stage { pointer-events: none; } /* its faded edge must not swallow taps meant for the list */
+  .skills__stage .sphere { width: min(100%, 40svh); pointer-events: auto; }
+  .skills__detail { display: none; }
+}
+
+/* "Core Technical" on one line, the accent word on the next; the size shrinks to fit the column when it's narrow */
+.skills__head { container-type: inline-size; }
+.skills__title { white-space: nowrap; font-size: min(var(--step-h2), 13.8cqi); }
+.skills__title .accent { display: block; }

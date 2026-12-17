@@ -1,9 +1,6 @@
 import { useRef } from 'react';
 import { about } from '../data/content';
 import Accent from '../lib/Accent';
-import Magnetic from '../lib/Magnetic';
-import SectionLink from '../lib/SectionLink';
-import { Arrow } from '../lib/icons';
 import { gsap, useGsap, revealLines } from '../lib/motion';
 import AboutFlow from './AboutFlow';
 import './About.css';
@@ -23,15 +20,10 @@ export default function About() {
   return (
     <section className="about section" id="about" ref={scope}>
       <div className="wrap about__head">
-        <p className="label label--rule">{about.label}</p>
         <Accent as="h2" className="h2 about__title" text={about.headline} />
+        <p className="label about__line">{about.label}</p>
       </div>
       <AboutFlow />
-      <div className="wrap about__foot">
-        <Magnetic>
-          <SectionLink hash={about.button.href} className="btn">{about.button.label} <Arrow dir="right" /></SectionLink>
-        </Magnetic>
-      </div>
     </section>
   );
 }

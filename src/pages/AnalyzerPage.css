@@ -7,7 +7,7 @@
 .an__how h2 { font-size: var(--step-h3); }
 .an__how ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.9rem; }
 .an__how li { display: grid; gap: 0.2rem; }
-.an__how li::marker { color: var(--accent); font-family: var(--mono); font-size: 0.8em; }
+.an__how li::marker { color: var(--accent); font-family: var(--list); font-weight: 500; }
 .an__tags, .an__hashtags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .an__hashtags .tag { cursor: copy; }
 

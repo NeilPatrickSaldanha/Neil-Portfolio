@@ -18,7 +18,8 @@
         var h = document.documentElement;
         h.classList.add('js');
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // a refresh starts at the top, not where you left off
-        if (sessionStorage.getItem('welcomed')) h.classList.add('pre-seen');
+        // ?intro in the address plays the welcome screen on every refresh (for previewing it); visitors still see it once per tab.
+        if (sessionStorage.getItem('welcomed') && !/[?&]intro\b/.test(location.search)) h.classList.add('pre-seen');
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search)) h.classList.add('no-motion');
       } catch (e) {}
     </script>

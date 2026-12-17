@@ -59,10 +59,9 @@ export function revealUp(targets, trigger, opts = {}) {
 }
 
 // Glides the page to a section so every scroll animation on the way plays, instead of jumping there.
-// It moves about twice as fast as a steady hand scroll, and every animation on the way runs faster too,
-// so a nav click feels like a quick scroll-through rather than a wait.
+// It moves about twice as fast as a steady hand scroll. (It used to also speed up GSAP's global clock while
+// gliding; changing that clock made the next glide skip straight to the end, so nav clicks sometimes jumped.)
 const NAV_PACE = 2600; // pixels per second
-const NAV_BOOST = 1.7; // animation speed-up while gliding
 
 export function scrollToSection(hash, { instant = false } = {}) {
   const target = hash === '#top' ? 0 : document.querySelector(hash);
@@ -75,19 +74,48 @@ export function scrollToSection(hash, { instant = false } = {}) {
   // Keep the address bar clean (no #about), so a refresh always opens at the top of the page.
   window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
 
+  // Tell the nav where we're headed, so it doesn't flash every section the glide passes on the way.
+  window.dispatchEvent(new CustomEvent('glidestart', { detail: hash }));
+  const end = (cut = false) => window.dispatchEvent(new CustomEvent('glideend', { detail: { cut } }));
   if (instant || reducedMotion()) {
     gsap.set(window, { scrollTo: y });
+    requestAnimationFrame(() => end());
     return;
   }
   const seconds = gsap.utils.clamp(0.7, 2.6, distance / NAV_PACE);
-  const restore = () => gsap.globalTimeline.timeScale(1);
-  gsap.globalTimeline.timeScale(NAV_BOOST);
   gsap.to(window, {
-    scrollTo: { y, autoKill: true, onAutoKill: restore }, // the visitor scrolling takes over
-    duration: seconds * NAV_BOOST, // the global speed-up applies to this tween too, so it still takes `seconds`
+    scrollTo: { y, autoKill: true, onAutoKill: () => end(true) }, // the visitor scrolling takes over
+    duration: seconds,
     ease: 'power2.inOut',
     overwrite: true,
-    onComplete: restore,
-    onInterrupt: restore,
+    onComplete: () => end(),
   });
+}
+
+// Swap pages behind a veil the colour of the background: fade the veil in, change page (and jump to the top)
+// while nothing shows, then fade it out. The nav stays visible above it throughout.
+let veilRun = 0; // only the latest page change counts if two links are tapped quickly
+export function veilNavigate(change) {
+  if (reducedMotion()) { change(); return; }
+  const run = ++veilRun;
+  document.querySelectorAll('.page-veil').forEach((v) => v.remove()); // a quick second click starts fresh
+  const veil = document.createElement('div');
+  veil.className = 'page-veil';
+  document.body.appendChild(veil);
+  const once = (fn) => { let done = false; return () => { if (!done) { done = true; fn(); } }; };
+  const remove = () => { gsap.killTweensOf(veil); veil.remove(); };
+  const reveal = once(() => {
+    gsap.to(veil, { opacity: 0, duration: 0.6, ease: 'power2.out', delay: 0.05, overwrite: true, onComplete: remove });
+    setTimeout(remove, 1200); // if the fade itself is held up, take the cover away anyway
+  });
+  const swap = once(() => {
+    if (run !== veilRun) return; // a newer tap took over
+    change();
+    // Give the new page a couple of frames to render and reach the top, but never wait long for them.
+    requestAnimationFrame(() => requestAnimationFrame(reveal));
+    setTimeout(reveal, 250);
+  });
+  gsap.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.inOut', onComplete: swap });
+  setTimeout(swap, 700); // in case the fade-in is held up (e.g. a background tab)
+  setTimeout(remove, 3000); // the cover can never be left behind
 }

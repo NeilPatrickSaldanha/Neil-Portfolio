@@ -6,9 +6,9 @@
 .exp__rail { position: absolute; left: 7px; top: 0.6rem; bottom: 0; width: 1px; background: var(--line); }
 .exp__rail-fill { position: absolute; inset: 0; background: linear-gradient(var(--accent), #d9a3a5); transform-origin: top; }
 
-.exp__group + .exp__group { margin-top: 4rem; }
+.exp__group + .exp__group { margin-top: 1.75rem; }
 .exp__group-title {
-  /* Group headings: Fraunces (bolder, brighter) so they stand apart from the mono dates and the Caslon role titles */
+  /* Group headings: Fraunces (bolder, brighter) so they stand apart from the dates and the serif role titles */
   font: 500 clamp(1.35rem, 1.1rem + 0.7vw, 1.75rem) / 1.1 var(--list);
   letter-spacing: 0; text-transform: none; color: #f6f3ee; gap: 0.75rem; margin-bottom: 1.5rem;
 }

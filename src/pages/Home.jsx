@@ -11,9 +11,9 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <About />
       <Featured />
       <ProjectList />
-      <About />
       <Skills />
       <Experience />
       <Contact />

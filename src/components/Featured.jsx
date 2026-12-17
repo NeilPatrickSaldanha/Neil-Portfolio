@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import VeilLink from '../lib/VeilLink';
 import { projects, projectsSection } from '../data/content';
 import Accent from '../lib/Accent';
 import ProjectArt from './ProjectArt';
@@ -28,22 +28,22 @@ export default function Featured() {
         return Math.max(0, track.scrollWidth - (viewport.clientWidth - padLeft));
       };
 
-      // The section pins and vertical scrolling slides the cards sideways until the last card is fully in view.
-      const slide = gsap.to(track, {
-        x: () => -distance(),
-        ease: 'none',
+      // The section pins and vertical scrolling slides the cards sideways until the last card is fully in view,
+      // then holds there for a while (HOLD) so the last project gets a proper look before the page moves on.
+      const HOLD = 0.5; // extra scroll on the last card, as a share of the slide's own scroll length
+      const slide = gsap.timeline({
         scrollTrigger: {
           trigger: root,
           start: 'top top',
-          end: () => `+=${distance() * 1.3}`, // a little extra scroll so the slide feels unhurried
+          end: () => `+=${distance() * 1.3 * (1 + HOLD)}`, // 1.3: a little extra so the slide feels unhurried
           pin: true,
           anticipatePin: 1,
           scrub: 0.8,
           invalidateOnRefresh: true,
         },
-      });
-
-
+      })
+        .to(track, { x: () => -distance(), ease: 'none', duration: 1 })
+        .to({}, { duration: HOLD });
 
       // Sideways trackpad swipes over the track move it too, by scrolling the page.
       const wheel = (e) => {
@@ -65,20 +65,21 @@ export default function Featured() {
         <div className="featured__heading">
           <Accent as="h2" className="h2 featured__title" text={projectsSection.featuredHeading} />
         </div>
+
       </div>
 
       <div className="featured__viewport">
         <ol className="featured__track">
           {featured.map((p, i) => (
             <li key={p.slug} className="featured__card">
-              <Link to={`/projects/${p.slug}`} className="featured__link" data-cursor>
+              <VeilLink to={`/projects/${p.slug}`} className="featured__link" data-cursor>
                 <ProjectArt project={p} thumb />
                 <div className="featured__body">
                   <h3>{p.title}</h3>
                   <p className="muted">{p.tagline}</p>
                   <span className="featured__go" aria-hidden="true"><Arrow /></span>
                 </div>
-              </Link>
+              </VeilLink>
             </li>
           ))}
         </ol>

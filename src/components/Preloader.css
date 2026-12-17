@@ -2,12 +2,20 @@
 .pre-seen .pre, .no-motion .pre { display: none; } /* decided in <head> before first paint */
 .pre__curtain { position: absolute; inset: 0; }
 .pre__curtain--oxblood { background: var(--oxblood); }
-.pre__curtain--black { background: var(--black); display: grid; place-items: center; }
+/* Same look as the site behind it: the oxblood-black with the soft burgundy glows of the aurora background */
+.pre__curtain--black {
+  display: grid; place-items: center;
+  background:
+    radial-gradient(70vmax 70vmax at 8% 4%, rgb(122 47 55 / 0.30), rgb(90 32 40 / 0.12) 40%, transparent 70%),
+    radial-gradient(60vmax 60vmax at 96% 62%, rgb(74 28 33 / 0.40), rgb(60 22 28 / 0.15) 40%, transparent 70%),
+    radial-gradient(55vmax 55vmax at 45% 108%, rgb(163 77 85 / 0.16), transparent 65%),
+    var(--bg);
+}
 
 .pre__center { display: grid; justify-items: center; gap: 1.6rem; }
 .pre__word {
   opacity: 0;
-  font: 400 clamp(4rem, 2rem + 11vw, 13rem) / 1.1 var(--serif);
+  font: 400 min(clamp(4rem, 2rem + 11vw, 13rem), 24vw) / 1.1 var(--serif); /* capped by width so it fits on phones */
   color: var(--ivory); letter-spacing: -0.02em; white-space: nowrap;
 }
 .pre__rule { display: block; width: min(60vw, 520px); height: 1px; background: linear-gradient(90deg, transparent, var(--accent), var(--ivory), var(--accent), transparent); }

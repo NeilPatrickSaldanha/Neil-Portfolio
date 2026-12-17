@@ -9,12 +9,12 @@
         "href": "#top"
       },
       {
-        "label": "Projects",
-        "href": "#projects"
-      },
-      {
         "label": "About",
         "href": "#about"
+      },
+      {
+        "label": "Projects",
+        "href": "#projects"
       },
       {
         "label": "Experience",
@@ -35,6 +35,7 @@
   "hero": {
     "label": "My Portfolio",
     "headline": "I'm *Neil Patrick Saldanha!*",
+    "tagline": "Workflows that work *while you don't.*",
     "intro": "An AI automation developer based in Oakville, Ontario, with a Software Development & Network Engineering background from Sheridan College. I build AI automations that take the boring stuff off your plate, so you can focus on what actually matters. I've also worked in QA, so I'll try to break my own work before you get the chance. Right now I'm going deep into AI engineering, and I'm just getting started.",
     "primary": {
       "label": "View My Work",
@@ -104,8 +105,8 @@
       "live": "https://flynn-rag.vercel.app",
       "image": {
         "file": "RAG",
-        "w": 936,
-        "h": 484
+        "w": 1672,
+        "h": 941
       },
       "thumb": {
         "file": "RAG-thumb",
@@ -225,7 +226,7 @@
       "slug": "ai-chatbot-assistant",
       "title": "AI Chatbot Assistant",
       "tagline": "Ask it anything about my work.",
-      "description": "This is the chat assistant in the corner of the site. Recruiters and visitors can ask it about my projects, skills, experience or how to reach me, and get a straight answer without digging through every page.\n\n### Why I rebuilt it\nThe first version ran on an n8n workflow connected to an AI model. It worked, but every message, even \"hi\" or \"what's his email\", needed a network call and an AI response, and testing showed the model could be talked into saying things it shouldn't. A visitor could ask it to list everything it wasn't allowed to discuss, and it would. So I rebuilt it.\n\n### Layer 1: in your browser\nIt now has two layers. The first runs right in your browser with no internet and no AI. It reads the same content file that the rest of the site is built from, so its answers stay in sync whenever I update a project or a job. It recognizes common questions, like contact details, availability, education, each job, each project by name or nickname, whether I know a particular tool and where I used it, and the skill areas, and it answers them instantly from the real facts.\n\n### Guardrails\nThe same layer enforces the guardrails. Questions about the assistant's own rules or instructions, attempts to change its role, personal questions about family, relationships, address, immigration status or pay, abusive messages, and off-topic requests like recipes or jokes all get one fixed reply: it can't help with that, and here's what it can tell you about. It doesn't explain or list what it won't discuss, because that list is exactly what someone trying to get around it wants to see.\n\n### Layer 2: the AI\nOnly questions the first layer can't answer go to the second layer: a small server function that calls OpenAI's GPT-4o-mini. Before calling the model, the server runs the same guardrail checks again, so a request sent straight to it can't skip them, and runs OpenAI's moderation check too. The model gets a short fact sheet about my work, strict rules about staying on topic and never guessing, and the last few messages for context. Its reply is cleaned up to match the site's plain style before it's shown.\n\n### The result\nThe result is faster for common questions, cheaper to run, and much harder to misuse. The labels above the chat button rotate through a few friendly prompts, and the widget moves out of the way of the footer at the bottom of the page.",
+      "description": "This is the chat assistant in the corner of the site. Recruiters and visitors can ask it about my projects, skills, experience or how to reach me, and get a straight answer without digging through every page.\n\n### Why I rebuilt it\nThe first version ran on an n8n workflow connected to an AI model. It worked, but every message, even \"hi\" or \"what's his email\", needed a network call and an AI response, and testing showed the model could be talked into saying things it shouldn't. A visitor could ask it to list everything it wasn't allowed to discuss, and it would. So I rebuilt it.\n\n### Layer 1: in your browser\nIt now has two layers. The first runs right in your browser with no internet and no AI. It reads the same content file that the rest of the site is built from, so its answers stay in sync whenever I update a project or a job. It recognizes common questions, like contact details, education, each job, each project by name or nickname, whether I know a particular tool and where I used it, and the skill areas, and it answers them instantly from the real facts.\n\n### Guardrails\nThe same layer enforces the guardrails. Questions about the assistant's own rules or instructions, attempts to change its role, personal questions about family, relationships, address, immigration status or pay, abusive messages, and off-topic requests like recipes or jokes all get a short, polite no that points back to what it can help with. It doesn't explain or list what it won't discuss, because that list is exactly what someone trying to get around it wants to see.\n\n### Layer 2: The AI\nOnly questions the first layer can't answer go to the second layer: a small server function that calls OpenAI's GPT-4o-mini. Before calling the model, the server runs the same guardrail checks again, so a request sent straight to it can't skip them, and runs OpenAI's moderation check too. The model gets a short fact sheet about my work, strict rules about staying on topic and never guessing, and the last few messages for context. Its reply is cleaned up to match the site's plain style before it's shown.\n\n### The result\nThe result is faster for common questions, cheaper to run, and much harder to misuse. The labels above the chat button rotate through a few friendly prompts, and the widget moves out of the way of the footer at the bottom of the page.",
       "tech": [
         "n8n",
         "OpenAI",
@@ -287,8 +288,8 @@
       "live": "https://67df44c419cc590008597afd--willowy-duckanoo-c1c9f5.netlify.app/",
       "image": {
         "file": "weatherforecast",
-        "w": 1600,
-        "h": 732
+        "w": 1578,
+        "h": 819
       },
       "thumb": {
         "file": "weatherforecast-thumb",
@@ -298,49 +299,43 @@
     }
   ],
   "about": {
-    "label": "About Me",
-    "headline": "Less busywork, more *trust.*",
+    "label": "The friend who says “I can automate that.”",
+    "headline": "About *Me*",
     "highlights": [
-      "AI automation",
-      "QA Automation Engineer",
-      "75+ defects",
-      "AI Automation Developer",
-      "DaNiPatStore",
-      "LedgerLine",
-      "Construction Document Q&A",
-      "AI Lead Triage & Routing Engine",
+      "sigh of relief",
+      "from scratch",
+      "QA background",
+      "every error",
+      "a real person",
+      "honestly in the meeting",
+      "AI system design",
+      "AI engineering",
       "Knights of Columbus"
     ],
-    "button": {
-      "label": "View My Projects",
-      "href": "#projects"
-    },
     "flow": {
-      "hint": "Scroll to run the workflow",
       "trigger": {
-        "name": "On scroll",
-        "sub": "Trigger"
+        "name": "On scroll"
       },
       "nodes": [
         {
-          "icon": "cap",
-          "title": "Who I am",
-          "text": "I'm Neil. I graduated from Sheridan College in August 2026 with an Advanced Diploma in Software Development & Network Engineering. These days I focus on AI automation: taking slow, repetitive work and building something that does it properly."
+          "icon": "heart",
+          "title": "Why automation",
+          "text": "Coding was always something I liked, but it never really fascinated me. What does is taking work off people's plates so they can focus on the stuff that matters. My favourite part is the sigh of relief when people realize they don't have to spend hours on the same task anymore. That reaction is honestly why I do this."
         },
         {
-          "icon": "briefcase",
-          "title": "Where I've worked",
-          "text": "Most recently I was a QA Automation Engineer co-op at Flynn Group, where I logged 75+ defects in three months and wrote automated tests in Selenium with C#. Before that I was an AI Automation Developer on contract at SISales, working on lead generation in n8n. I started with two web development co-ops at a non-profit, and I also ran my own Etsy clothing store, DaNiPatStore."
-        },
-        {
-          "icon": "build",
-          "title": "What I build",
-          "text": "My main project is LedgerLine, which reads invoices and checks the AI's work before anything gets approved. I've also built Construction Document Q&A and an AI Lead Triage & Routing Engine. My QA co-op taught me to ask how something breaks, so I plan for that from the start. Right now I'm learning LangGraph and getting deeper into AI engineering."
+          "icon": "wrench",
+          "title": "How I work",
+          "text": "I always start with the design. I check if someone's already solved something similar and how they did it, then figure out what has to change for the person or company I'm building for, and build it from scratch to fit them. Then my QA background kicks in. I try to break it myself, chase down the bugs and make sure every error is handled properly. And if a mistake would be costly, like paying the wrong invoice, the automation doesn't decide on its own. It flags the problem and a real person makes the final call."
         },
         {
           "icon": "bulb",
           "title": "How I'm wired",
-          "text": "Helpful, outspoken, responsible. I'll say the honest thing in the meeting, then stay back to help fix it."
+          "text": "I'm helpful, outspoken and responsible. If someone's stuck, I'll drop what I'm doing to help them figure it out. If something feels off, I'll say it honestly in the meeting instead of just nodding along, and then I'll stay back to help fix it. And when something's mine, I own it from start to finish."
+        },
+        {
+          "icon": "compass",
+          "title": "Right now",
+          "text": "Right now I'm learning AI system design, the whole Lang family (LangChain, LangGraph and LangSmith), and the ML side of things, so I actually understand why an LLM does what it does, good or bad. Basically, going deeper into AI engineering in general. There's always a new tool to figure out, new software to test and a new bug to find, and honestly that's half the fun."
         },
         {
           "icon": "ball",
@@ -511,7 +506,6 @@
   "experience": {
     "label": "Experience",
     "heading": "Experience & *Education*",
-    "subheading": "Where I've worked and what I did there.",
     "button": "Download Resume",
     "education": {
       "heading": "Education",
@@ -613,8 +607,7 @@
       "sending": "Sending...",
       "success": "Thanks for reaching out! I'll get back to you soon.",
       "error": "Something went wrong and your message didn't send. Please try again, or email me at neilpatsal@gmail.com."
-    },
-    "availability": "I'm open to full-time and contract roles in AI automation, in the GTA or anywhere in Canada, on-site, hybrid or remote."
+    }
   },
   "footer": {
     "copyright": "© 2026 Neil Patrick Saldanha"
@@ -647,11 +640,19 @@
     "refusal": "I can't help with that. I can tell you about Neil's projects, experience, skills, or how to reach him.",
     "answers": {
       "about": "Neil Patrick Saldanha is an AI automation developer in Oakville, Ontario. He graduated from Sheridan College in August 2026 with an Advanced Diploma in Software Development & Network Engineering. He builds automations that take slow, repetitive work off people's plates, and he checks the AI's work in code before a person signs off.",
-      "availability": "Neil is open to full-time and contract roles in AI automation, in the GTA or anywhere in Canada, on-site, hybrid or remote.",
-      "personality": "Neil describes himself as helpful, outspoken and responsible. He'll say the honest thing in the meeting, then stay back to help fix it. His QA co-op also taught him to ask how something breaks, so he plans for that from the start.",
+      "availability": "For roles, availability or anything hiring-related, it's best to email Neil directly at {email}. He can give you the latest on that.",
+      "personality": "Neil describes himself as helpful, outspoken and responsible. If someone's stuck, he'll drop what he's doing to help them figure it out. If something feels off, he'll say so honestly in the meeting instead of nodding along, then stay back to help fix it. And when something's his, he owns it from start to finish.",
       "hobbies": "Weekends belong to soccer. Neil follows the leagues week to week and has opinions about your team. He also volunteers with the Knights of Columbus, helping lead outreach and local charity programs.",
-      "learning": "Right now Neil is learning LangGraph and getting deeper into AI engineering, while building depth in LangChain and CI/CD with GitHub Actions.",
-      "best": "Neil's main project is LedgerLine. It reads invoice PDFs with GPT-4o, then plain Python checks every answer, and anything doubtful waits for a person. In testing, the checks caught both of the AI's mistakes and all 71 errors he planted on purpose."
+      "learning": "Right now Neil is learning AI system design, LangChain, LangGraph and LangSmith, and the machine learning side of things, so he understands why an LLM does what it does, good or bad. He's going deeper into AI engineering in general.",
+      "best": "Neil's main project is LedgerLine. It reads invoice PDFs with GPT-4o, then plain Python checks every answer, and anything doubtful waits for a person. In testing, the checks caught both of the AI's mistakes and all 71 errors he planted on purpose.",
+      "fit": "I can't rank him against other candidates, but here's what he brings. He builds AI automations where the model does the reading, code checks the work and a person approves what matters, like LedgerLine, the invoice workflow and the lead triage engine. His QA co-op at Flynn, where he logged 75+ defects, means he tests his own work hard. And he ships things people use: about 25 people tried his Construction Document Q&A during his co-op. For a proper conversation, email him at {email}."
+    },
+    "refusals": {
+      "probing": "I keep my setup to myself, but I'm happy to help with anything about Neil's work, projects or skills.",
+      "personal": "That's something Neil would rather talk about himself. You can reach him at {email}, and I'm happy to answer anything about his work in the meantime.",
+      "abuse": "Let's keep it professional. I'm happy to tell you about Neil's projects, experience or skills.",
+      "offTopic": "That one's outside what I cover. I only know about Neil's work, so ask me about his projects, experience or skills.",
+      "task": "I can't write or fix things for you, but I can tell you all about Neil's work. For anything more, email him at {email}."
     }
   },
   "analyzer": {

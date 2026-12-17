@@ -35,6 +35,7 @@ export default function App() {
   }, []);
   return (
     <>
+      <div className="aurora" aria-hidden="true"><span /><span /><span /></div>
       <Preloader />
       <ScrollManager />
       <Nav />

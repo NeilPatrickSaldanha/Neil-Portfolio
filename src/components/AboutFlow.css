@@ -1,11 +1,10 @@
 /* neil.workflow: the About text as a 3D n8n-style canvas driven by scroll (see AboutFlow.jsx) */
-.flow { position: relative; height: calc(var(--stops, 5) * 110vh + 60vh); margin-top: -24vh; } /* tuck the canvas up under the heading */
+.flow { position: relative; height: calc(var(--stops, 5) * 110vh + 60vh); margin: -24vh 0 -32vh; } /* tuck the canvas up under the heading, and let Skills rise into the empty space below the nodes */
 .flow__stage {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   perspective: 1500px; perspective-origin: 50% 40%;
   background: radial-gradient(ellipse at 40% 48%, rgb(58 23 24 / 0.35), transparent 62%);
 }
-.flow__hint { position: absolute; left: 50%; bottom: 1.6rem; translate: -50% 0; z-index: 3; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); white-space: nowrap; }
 
 .flow__world {
   position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform; --tilt: 32deg;
@@ -18,12 +17,16 @@
 }
 .flow__world > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .flow__wire { fill: none; stroke: rgb(232 229 223 / 0.22); stroke-width: 3; }
-.flow__lit { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 0 99999; filter: drop-shadow(0 0 7px rgb(163 77 85 / 0.9)); }
+.flow__lit { fill: none; stroke: #4fb477; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 0 99999; } /* fills green behind the packet */
 .flow__leg { fill: none; stroke: none; } /* invisible copies of each leg, used to place the packets */
-.flow__packet { fill: #d9a3a5; opacity: 0; filter: drop-shadow(0 0 6px #d9a3a5); }
+.flow__packet { fill: #b8f5cd; opacity: 0; }
 
 /* A node is a solid 3D block: rounded layers stacked to height --d, with the n8n tile on top */
 .flow__node { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; transform-style: preserve-3d; --d: 4px; }
+/* Nodes are clickable: the page glides to that node, running or rewinding the steps on the way */
+.flow:not(.flow--still) .flow__node { cursor: pointer; }
+.flow:not(.flow--still) .flow__node:not(.is-run):not(.is-done):hover .flow__top { border-color: #8a8a8a; color: var(--ivory); }
+.flow:not(.flow--still) .flow__node:hover .flow__name { color: var(--ivory); }
 .flow__layer, .flow__top { position: absolute; inset: 0; border-radius: 18px; }
 .is-trigger :is(.flow__layer, .flow__top) { border-radius: 56px 18px 18px 56px; }
 .flow__layer { transform: translateZ(calc(var(--d) * var(--k))); background: #1d1d1d; border: 1px solid #2f2f2f; transition: background 0.35s, border-color 0.35s; }
@@ -36,26 +39,26 @@
 .flow__h--in { left: -9px; }
 .flow__h--out { right: -9px; }
 .is-trigger .flow__h--in { display: none; }
-.flow__ok {
-  position: absolute; top: -11px; right: -11px; width: 26px; height: 26px; border-radius: 50%; background: #d9a3a5; color: var(--black);
-  display: grid; place-items: center; transform: translateZ(calc(var(--d) + 2px)) scale(0); transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-.flow__ok svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3; }
 /* Names stand upright facing the camera, so they read straight instead of lying flat on the canvas */
 .flow__name {
   position: absolute; top: calc(100% + 14px); left: 50%; width: 220px; margin-left: -110px; text-align: center;
   transform-origin: 50% 0; transform: rotateX(calc(-1 * var(--tilt)));
   font: 500 15px / 1.2 var(--sans); color: rgb(232 229 223 / 0.6); transition: color 0.35s;
 }
-.flow__name small { display: block; font-size: 11px; font-weight: 400; color: var(--silver); margin-top: 3px; }
 .flow__shadow { position: absolute; inset: 6px; border-radius: 22px; background: rgb(0 0 0 / 0.55); filter: blur(calc(var(--d) * 0.45)); transform: translate(calc(var(--d) * 0.15), calc(var(--d) * 0.35)); }
 
 .flow__node.is-run .flow__top { border-color: var(--accent); background: #2c1e20; color: #d9a3a5; box-shadow: 0 0 0 6px rgb(163 77 85 / 0.2), 0 0 50px rgb(163 77 85 / 0.6); }
-.flow__node.is-done .flow__top { border-color: rgb(217 163 165 / 0.7); background: #2a1d1f; color: #d9a3a5; }
+/* A finished node's top turns green (no glow); its sides stay burgundy until the whole workflow is done */
+.flow__node.is-done .flow__top { border-color: #4fb477; background: #183022; color: #8fe0ad; }
 .flow__node:is(.is-run, .is-done) .flow__layer { background: #4a1c21; border-color: #6e2a30; }
-.flow__node.is-done .flow__ok { transform: translateZ(calc(var(--d) + 2px)) scale(1); }
 .flow__node:is(.is-run, .is-done) .flow__name { color: var(--ivory); }
-.flow__node:is(.is-run, .is-done) .flow__h { background: var(--accent); border-color: #d9a3a5; }
+.flow__node.is-run .flow__h { background: var(--accent); border-color: #d9a3a5; }
+.flow__node.is-done .flow__h { background: #2f7a4e; border-color: #8fe0ad; }
+
+/* Once the last node has finished, the sides of every block turn green too, so the whole workflow is green.
+   Scrolling back up before the end turns the sides burgundy again. */
+:is(.flow.is-complete, .flow--still, .no-motion .flow) .flow__node .flow__layer { background: #1f4a31; border-color: #2f6b47; }
+:is(.flow--still, .no-motion .flow) .flow__node .flow__top { border-color: #4fb477; background: #183022; color: #8fe0ad; }
 
 /* The card opens right under its node (JS places it), with a small notch pointing up at the node */
 .flow__cards { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
@@ -66,8 +69,7 @@
   background: rgb(26 26 26 / 0.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border: 1px solid rgb(163 77 85 / 0.55); box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.8), 0 0 60px -20px rgb(163 77 85 / 0.5);
 }
-.flow__no { font: 500 0.7rem / 1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: #d9a3a5; }
-.flow__out h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.9rem); margin: 0.7rem 0 0.6rem; }
+.flow__out h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.9rem); margin: 0 0 0.6rem; }
 .flow__out::before { content: ''; position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; margin-left: -6px; rotate: 45deg; background: rgb(26 26 26); border-left: 1px solid rgb(163 77 85 / 0.55); border-top: 1px solid rgb(163 77 85 / 0.55); }
 .flow__out--up { transform: translate(-50%, calc((1 - var(--in, 0)) * -18px)); }
 .flow__out--up::before { top: auto; bottom: -7px; rotate: 225deg; }
@@ -78,10 +80,10 @@
 .flow__list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; }
 
 /* Reduced motion: a still, finished workflow with the text as cards underneath */
-.flow--still, .no-motion .flow { height: auto; }
+.flow--still, .no-motion .flow { height: auto; margin-bottom: 0; }
 .flow--still .flow__stage, .no-motion .flow__stage { position: relative; height: 58vh; min-height: 360px; }
-.flow--still :is(.flow__cards, .flow__hint, .flow__packet),
-.no-motion .flow :is(.flow__cards, .flow__hint, .flow__packet) { display: none; }
+.flow--still :is(.flow__cards, .flow__packet),
+.no-motion .flow :is(.flow__cards, .flow__packet) { display: none; }
 .flow--still .flow__node, .no-motion .flow__node { --d: 40px; }
 .flow--still .flow__lit, .no-motion .flow__lit { stroke-dasharray: none; }
 .flow--still .flow__list, .no-motion .flow__list {
@@ -93,6 +95,6 @@
 
 @media (max-width: 900px) {
   .flow__out { padding: 1.25rem 1.4rem; }
-  .flow__out h3 { margin: 0.6rem 0 0.5rem; }
+  .flow__out h3 { margin: 0 0 0.5rem; }
   .flow__out p { font-size: 0.9rem; line-height: 1.6; }
 }

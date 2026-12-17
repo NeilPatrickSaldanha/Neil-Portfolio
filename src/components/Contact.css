@@ -29,6 +29,11 @@
 .contact__form button { justify-self: start; }
 .field { display: grid; gap: 0.5rem; width: 100%; }
 .field span { font-size: 0.85rem; color: var(--ivory); font-weight: 500; }
+/* Hint when a character is blocked, or an error after a failed check */
+.field__note { min-height: 1.1em; margin-top: -0.15rem; font-size: 0.78rem; line-height: 1.35; color: var(--silver); }
+.field__note:empty { min-height: 0; margin: 0; }
+.field__note.is-error { color: #f0a3a9; }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #c45a63; }
 .field input, .field textarea {
   width: 100%; background: rgb(41 41 41 / 0.7); border: 1px solid var(--line-strong); border-radius: 10px;
   padding: 0.85rem 1rem; font-size: 1rem; resize: vertical;

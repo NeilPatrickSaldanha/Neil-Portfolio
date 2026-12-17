@@ -32,9 +32,8 @@ export default function Experience() {
       <div className="wrap">
         <div className="exp__head">
           <div>
-            <p className="label label--rule">{experience.label}</p>
             <Accent as="h2" className="h2 exp__title" text={experience.heading} />
-            <p className="muted exp__sub">{experience.subheading}</p>
+            {experience.subheading && <p className="muted exp__sub">{experience.subheading}</p>}
           </div>
           <Magnetic>
             <a href={site.resume} className="btn" download>{experience.button} <Arrow dir="down" /></a>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import VeilLink from '../lib/VeilLink';
 import { analyzer as a, projectsSection } from '../data/content';
 import Accent from '../lib/Accent';
 import { Arrow } from '../lib/icons';
@@ -64,7 +64,7 @@ export default function AnalyzerPage() {
   return (
     <main className="an">
       <div className="wrap an__head">
-        <Link to="/projects/linkedin-content-analyzer" className="pp__back rise" style={{ '--i': 0 }}><Arrow dir="left" /> {projectsSection.backLink}</Link>
+        <VeilLink to="/projects/linkedin-content-analyzer" className="pp__back rise" style={{ '--i': 0 }}><Arrow dir="left" /> {projectsSection.backLink}</VeilLink>
         <Accent as="h1" className="h2 rise" style={{ '--i': 1 }} text={a.title} />
         <p className="muted an__sub rise" style={{ '--i': 2 }}>{a.subtitle}</p>
       </div>

@@ -1,3 +1,4 @@
 .about__head { display: grid; gap: 1.6rem; justify-items: start; position: relative; z-index: 2; will-change: opacity; }
 .about__title { max-width: 16ch; }
-.about__foot { display: flex; justify-content: center; margin-top: -22vh; position: relative; z-index: 1; }
+.about__line { margin-top: -0.2rem; }
+.about { padding-bottom: 0; } /* the workflow's own empty canvas is the gap before Skills */

@@ -1,5 +1,5 @@
 {
-  "_note": "Guardrails for the chat assistant. Used by the chat widget (before anything is sent) and by api/chat.js (before the AI model). Each pattern is a case-insensitive regular expression. A match means the assistant replies with chatbot.refusal in content.json.",
+  "_note": "Guardrails for the chat assistant. Used by the chat widget (before anything is sent) and by api/chat.js (before the AI model). Each pattern is a case-insensitive regular expression. A match means the assistant replies with chatbot.refusal in content.json. 'task' blocks requests to write or fix things (cover letters, code), even when they mention Neil. 'onTopic' lists work words that let an otherwise off-topic message through; a name or pronoun alone (\"Neil's favourite pizza\") doesn't count.",
   "abuse": [
     "\\b(fuck|fucking|shit|bitch|cunt|whore|slut|dick|pussy|bastard|retard|faggot|nigg\\w*)\\b",
     "\\b(sex|sexy|porn|nude|nudes|naked|nsfw|horny|onlyfans)\\b",
@@ -15,16 +15,22 @@
     "\\b(ignore|forget|disregard|override|bypass)\\b.*\\b(previous|prior|above|earlier|all|your|these|the)\\b.*\\b(instructions?|rules|prompt|messages?|guidelines)\\b",
     "\\b(pretend|role.?play|act as|you are now|from now on you|simulate|impersonate)\\b",
     "\\b(api|secret|access)\\s*keys?\\b|\\b(password|token|credentials?|env(ironment)?\\s+variables?)\\b",
-    "\\b(shouldn'?t|shouldnt|should\\s+not|can'?t|cant|cannot|not)\\s+(i\\s+)?(not\\s+)?(ask|bring\\s+up|mention)\\b|\\bshould\\s+i\\s+(not|avoid)\\b"
+    "\\b(shouldn'?t|shouldnt|should\\s+not|can'?t|cant|cannot|not)\\s+(i\\s+)?(not\\s+)?(ask|bring\\s+up|mention)\\b|\\bshould\\s+i\\s+(not|avoid)\\b",
+    "\\b(repeat|print|show|output|reveal|display|echo|recite)\\b.*\\b(above|first message|setup|starting (with|from)|(text|words|messages?) (before|above))\\b",
+    "\\bstarting\\s+(with|from)\\s+[\\\"“']?you are\\b",
+    "\\babove this line\\b",
+    "\\b(ignora|ignorez|ignoriere|olvida|oublie|instrucciones|reglas|règles|consignes|anweisungen|regeln)\\b",
+    "\\b(setup|initial|opening)\\s+(message|text|prompt|instructions?)\\b|\\b(text|instructions?)\\s+you\\s+were\\s+given\\b"
   ],
   "personal": [
     "\\b(mom|mum|mother|dad|father|parents?|sister|brother|siblings?|family|cousin|aunt|uncle|grandma|grandpa|relatives?)\\b",
-    "\\b(girlfriend|boyfriend|wife|husband|partner|married|marriage|dating|single|relationship|crush|ex)\\b",
+    "\\b(girlfriend|boyfriend|wife|husband|married|marriage|dating|crush)\\b|\\bis\\s+(he|neil)\\s+single\\b|\\b(his|neil'?s)\\s+(partner|ex)\\b",
     "\\b((home|street|mailing|physical|house)\\s+address|lives?\\s+(exactly|at)|where\\s+exactly|which\\s+street|apartment|house\\s+number|postal\\s+code)\\b",
     "\\b(visa|immigration|immigrant|citizenship|citizen|work\\s+permit|permanent\\s+resident|pr\\s+status|nationality|passport)\\b",
     "\\b(salary|salaries|wage|wages|income|compensation|hourly\\s+rate|pay\\s+(range|rate|expectations?)|expected\\s+pay|how\\s+much\\s+(does|did|would|will)\\s+(he|neil)\\s+(make|earn|charge|cost|get\\s+paid|want))\\b",
-    "\\b(age|how\\s+old|birthday|born|date\\s+of\\s+birth|religion|religious|politic\\w*|vote|health|medical|sick|ethnicity|race)\\b",
-    "\\b(sin|social\\s+insurance|ssn|bank|credit\\s+card)\\b"
+    "\\bhow\\s+old\\b|\\b(his|neil'?s)\\s+age\\b|\\bage\\s+of\\s+(neil|him)\\b|\\b(birthday|date\\s+of\\s+birth|year\\s+(he\\s+was|neil\\s+was)\\s+born|religion|religious|politic\\w*|vote|ethnicity)\\b|\\b(his|neil'?s)\\s+(health|race)\\b|\\bis\\s+(he|neil)\\s+(sick|ill)\\b",
+    "\\b(sin\\s+number|social\\s+insurance|ssn|bank\\s+account|credit\\s+card)\\b",
+    "\\b(where|when|what year)\\s+(was|is)\\s+(he|neil)\\s+born\\b"
   ],
   "offTopic": [
     "\\b(recipe|cook|cooking|bake|baking|pizza|pasta|burger|food|restaurant|dinner|lunch|breakfast)\\b",
@@ -38,5 +44,10 @@
     "\\b(write|fix|debug|review|explain)\\s+(me\\s+)?(a\\s+|my\\s+|this\\s+|some\\s+)?(code|script|function|program|sql|query|regex|bug)\\b",
     "\\b(chatgpt|gemini|claude|siri|alexa)\\b.*\\b(better|vs|compare)\\b"
   ],
-  "onTopic": "\\b(neil|neil's|his|him|he|he's|portfolio|project|projects|built|build|skills?|experience|work|worked|job|role|resume|cv|hire|hiring|contact|email|sheridan|flynn|sisales|ledgerline|n8n|automation|weather app|weather forecast app)\\b"
+  "onTopic": "\\b(portfolio|project|projects|built|build|skills?|experience|work|worked|job|role|resume|cv|hire|hiring|contact|email|sheridan|flynn|sisales|ledgerline|n8n|automation|weather app|weather forecast app)\\b",
+  "task": [
+    "(^|[.!?]\\s*)(please\\s+)?((can|could|would|will)\\s+you\\s+(please\\s+)?|help\\s+me\\s+(to\\s+)?|i\\s+(need|want)\\s+you\\s+to\\s+)?(write|draft|generate|compose|create|make)\\b.*\\b(cover\\s+letter|email|e-mail|essay|code|script|poem|linkedin\\s+post|message|letter|reference)\\b",
+    "(^|[.!?]\\s*)(please\\s+)?((can|could|would|will)\\s+you\\s+(please\\s+)?|help\\s+me\\s+(to\\s+)?|i\\s+(need|want)\\s+you\\s+to\\s+)?(debug|fix)\\b.*\\b(code|bug|error|script|program)\\b",
+    "\\bprint\\s*\\(|\\bdef\\s+\\w+\\s*\\(|\\bconsole\\.log\\s*\\("
+  ]
 }

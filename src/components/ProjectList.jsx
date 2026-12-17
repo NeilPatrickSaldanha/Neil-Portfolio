@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import VeilLink from '../lib/VeilLink';
 import { projects, projectsSection } from '../data/content';
 import { Arrow } from '../lib/icons';
 import { useGsap, revealUp } from '../lib/motion';
@@ -24,7 +24,7 @@ export default function ProjectList() {
       <ul className="plist__rows">
         {rest.map((p, i) => (
           <li key={p.slug}>
-            <Link to={`/projects/${p.slug}`} className="plist__row">
+            <VeilLink to={`/projects/${p.slug}`} className="plist__row">
               <span className="counter">{String(i + projects.length - rest.length + 1).padStart(2, '0')}</span>
               <span className="plist__name">{p.title}</span>
               <span className="plist__tag muted">{p.tagline}</span>
@@ -32,7 +32,7 @@ export default function ProjectList() {
                 {p.thumb && <img src={p.thumb.small} width={p.thumb.w} height={p.thumb.h} alt="" loading="lazy" decoding="async" />}
               </span>
               <span className="plist__go"><Arrow /></span>
-            </Link>
+            </VeilLink>
           </li>
         ))}
       </ul>

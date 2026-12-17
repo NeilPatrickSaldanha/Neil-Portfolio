@@ -25,8 +25,9 @@ const fibonacciSphere = (n) =>
     return [Math.cos(t) * r, y, Math.sin(t) * r];
   });
 
-const IDLE = { vx: 0.0012, vy: 0.0028 }; // gentle spin when nothing steers it
-const STEER = { x: 0.022, y: 0.035 };   // how strongly the cursor's position speeds it up
+const IDLE = { vx: 0.0012, vy: 0.0028 }; // gentle spin; its direction follows the side the cursor is on
+const LEAN = { x: 0.55, y: 0.9 };        // how far (radians) the sphere turns toward the cursor
+const FAST = { x: 0.01, y: 0.024 };      // extra spin with the cursor at the far edge: about a quarter turn a second sideways, never more
 const READING = 0.08;                   // speed multiplier while a skill or group is highlighted
 
 function Sphere({ items, activeGroups, hotSkill, onHover, onHot }) {
@@ -39,9 +40,11 @@ function Sphere({ items, activeGroups, hotSkill, onHover, onHot }) {
     const el = stage.current;
     const points = fibonacciSphere(items.length);
     let radius = el.clientWidth * 0.42;
-    let ax = 0.3, ay = 0;            // current rotation
-    let vx = IDLE.vx, vy = IDLE.vy;  // current speed
-    let steer = { ...IDLE };         // speed the cursor asks for
+    let bx = 0.3, by = 0;            // slow drift angle
+    let vx = IDLE.vx, vy = IDLE.vy;  // current drift speed
+    let drift = { ...IDLE };         // drift speed asked for (direction set by the cursor's side)
+    let ox = 0, oy = 0, lean = { x: 0, y: 0 }; // turn toward the cursor: current and target
+    let ax = bx, ay = by;            // rotation drawn
     let visible = true, frame;
     const still = reducedMotion();
 
@@ -69,30 +72,35 @@ function Sphere({ items, activeGroups, hotSkill, onHover, onHot }) {
       // While a skill or group is highlighted the sphere almost stops, so its names can be read.
       const slow = reading.current ? READING : 1;
       const ease = 1 - Math.pow(reading.current ? 0.86 : 0.92, dt);
-      vx += (steer.vx * slow - vx) * ease;
-      vy += (steer.vy * slow - vy) * ease;
-      ax += vx * dt; ay += vy * dt;
+      vx += (drift.vx * slow - vx) * ease;
+      vy += (drift.vy * slow - vy) * ease;
+      bx += vx * dt; by += vy * dt;
+      const follow = 1 - Math.pow(0.94, dt);
+      ox += (lean.x - ox) * follow; oy += (lean.y - oy) * follow;
+      ax = bx + ox; ay = by + oy;
       draw();
       if (visible) frame = requestAnimationFrame(tick);
     };
 
-    // A mouse steers the spin from anywhere on the page: the further left/right (or up/down)
-    // of the sphere it sits, the faster it turns that way.
+    // Attract: the front of the sphere turns toward the cursor and keeps spinning its way, faster the further away it is.
     const move = (e) => {
       if (e.pointerType !== 'mouse') return;
       const r = el.getBoundingClientRect();
       const dx = gsap.utils.clamp(-1, 1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2));
       const dy = gsap.utils.clamp(-1, 1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2));
-      steer = { vx: IDLE.vx - dy * STEER.x, vy: IDLE.vy + dx * STEER.y };
+      lean = { x: -dy * LEAN.x, y: dx * LEAN.y };
+      // The further away the cursor, the faster it spins its way; the curve keeps it gentle near the sphere and capped at the edge.
+      const fx = Math.pow(Math.abs(dx), 1.4), fy = Math.pow(Math.abs(dy), 1.4);
+      drift = { vx: -Math.sign(dy || 1) * (IDLE.vx * Math.min(1, Math.abs(dy) * 4) + fy * FAST.x), vy: Math.sign(dx || 1) * (IDLE.vy + fx * FAST.y) };
     };
-    const leave = () => { steer = { ...IDLE }; };
+    const leave = () => { lean = { x: 0, y: 0 }; drift = { ...IDLE }; };
 
     // On phones, a sideways swipe across the sphere spins it (vertical swipes still scroll the page).
     let dragX = null;
     const down = (e) => { if (e.pointerType !== 'mouse') dragX = e.clientX; };
     const drag = (e) => {
       if (dragX === null) return;
-      vy += (e.clientX - dragX) * 0.0009;
+      by += (e.clientX - dragX) * 0.006; // the swipe turns it directly, in the swipe's direction
       dragX = e.clientX;
     };
     const up = () => { dragX = null; };
@@ -164,19 +172,26 @@ export default function Skills() {
 
   useGsap(scope, (root) => revealLines(root.querySelector('.skills__title')));
 
+  // A tap focuses the button and then clicks it. The focus already turns the group on, so a click that
+  // lands right after that focus must not toggle it straight back off (that made phones need two taps).
+  const focused = useRef({ i: -1, t: 0 });
   const groupProps = (i) => ({
     onPointerEnter: (e) => { if (e.pointerType === 'mouse') { setActive([i]); setHot(null); } },
     onPointerLeave: (e) => e.pointerType === 'mouse' && setActive(null),
-    onFocus: () => setActive([i]),
+    onFocus: () => { setActive([i]); focused.current = { i, t: performance.now() }; },
     onBlur: () => setActive(null),
-    onClick: () => { setHot(null); setActive((a) => (a && a.length === 1 && a[0] === i ? null : [i])); }, // tap on phones toggles
+    onClick: () => {
+      setHot(null);
+      const justFocused = focused.current.i === i && performance.now() - focused.current.t < 500;
+      if (justFocused) { setActive([i]); return; } // first tap: on
+      setActive((a) => (a && a.length === 1 && a[0] === i ? null : [i])); // tap again: off
+    },
   });
 
   return (
     <section className="skills section" id="skills" ref={scope}>
       <div className="wrap skills__grid">
         <div className="skills__head">
-          <p className="label label--rule">{skills.label}</p>
           <Accent as="h2" className="h2 skills__title" text={skills.heading} />
           <p className="muted skills__hint">{skills.hint}</p>
         </div>

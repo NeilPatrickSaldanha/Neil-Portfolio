@@ -28,20 +28,17 @@ export default function Hero() {
       intro.play();
     });
 
-    // Scroll: the heading and the photo lift away together, while the aura swells and fades. Fully reversible.
+    // Scroll (desktop): the whole text block and the photo lift away together, while the aura swells and fades.
+    // The text moves as one piece so its lines can never slide into each other. Fully reversible.
+    // On phones the hero just scrolls normally: the text sits below the photo, so a lift only gets in the way.
     const scrub = { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 };
-    gsap.fromTo(split.masks, { y: 0, opacity: 1 }, {
-      y: -90,
-      opacity: 0.08,
-      ease: 'none',
-      immediateRender: false,
-      scrollTrigger: scrub,
+    gsap.matchMedia().add('(min-width: 901px)', () => {
+      gsap.fromTo('.hero__text', { y: 0, opacity: 1 }, {
+        y: -90, opacity: 0.08, ease: 'none', immediateRender: false, scrollTrigger: scrub,
+      });
+      gsap.fromTo('.hero__visual', { y: 0 }, { y: -120, ease: 'none', immediateRender: false, scrollTrigger: scrub });
     });
-    gsap.fromTo('.hero__visual', { y: 0 }, { y: -120, ease: 'none', immediateRender: false, scrollTrigger: scrub });
     gsap.fromTo('.hero__aura-drift', { scale: 1, opacity: 1 }, { scale: 1.35, opacity: 0.35, ease: 'none', immediateRender: false, scrollTrigger: scrub });
-    gsap.fromTo('.hero__copy', { y: 0, opacity: 1 }, {
-      y: -60, opacity: 0, ease: 'none', immediateRender: false, scrollTrigger: { ...scrub, end: '55% top' },
-    });
   });
 
   return (
@@ -50,6 +47,7 @@ export default function Hero() {
         <div className="hero__text">
           <p className="label label--accent hero__fade">{hero.label}</p>
           <Accent as="h1" className="hero__title" text={hero.headline} />
+          {hero.tagline && <Accent as="p" className="hero__tagline hero__fade" text={hero.tagline} />}
           <div className="hero__copy">
             <p className="hero__intro hero__fade">{hero.intro}</p>
             <div className="hero__actions hero__fade">
@@ -69,7 +67,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <SectionLink hash="#projects" className="hero__scroll" aria-label="Scroll to projects">
+      <SectionLink hash="#about" className="hero__scroll" aria-label="Scroll to about me">
         <Arrow dir="down" size={16} />
       </SectionLink>
     </section>
