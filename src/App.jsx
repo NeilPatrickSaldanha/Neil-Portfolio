@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import ChatBot from './components/ChatBot';
@@ -10,16 +10,46 @@ const ProjectPage = lazy(() => import('./pages/ProjectPage'));
 const AnalyzerPage = lazy(() => import('./pages/AnalyzerPage'));
 import { ScrollTrigger, scrollToSection } from './lib/motion';
 
+// Where the page was scrolled to on each step of the browser history, so Back returns to the same spot
+// (e.g. the project you clicked) instead of the top. Kept in sessionStorage so it survives a refresh.
+const SCROLLS = 'scroll-positions';
+const readScrolls = () => { try { return JSON.parse(sessionStorage.getItem(SCROLLS)) || {}; } catch { return {}; } };
+const saveScroll = (key, y) => {
+  try { sessionStorage.setItem(SCROLLS, JSON.stringify({ ...readScrolls(), [key]: Math.round(y) })); } catch { /* storage full or blocked */ }
+};
+
 // New page: start at the top, or glide to the section in the URL (e.g. arriving at /#about from a project page).
+// Back/Forward: return to where that page was scrolled to.
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { hash, key } = useLocation();
+  const navType = useNavigationType();
+
+  // Keep this history step's scroll position up to date as the visitor scrolls. (Not on leaving: by then the
+  // next page may already be in place and the browser may have clamped the position to its shorter height.)
   useEffect(() => {
+    let raf = 0;
+    const record = () => { raf = 0; saveScroll(key, window.scrollY); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(record); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, [key]);
+
+  useEffect(() => {
+    const saved = navType === 'POP' ? readScrolls()[key] : undefined;
+    if (saved !== undefined) {
+      // Pinned sections set their real heights only once the page's animations are built, and images and
+      // fonts can still shift things, so restore after measuring again (and once more a moment later).
+      window.scrollTo(0, saved);
+      let raf = requestAnimationFrame(() => { ScrollTrigger.refresh(); window.scrollTo(0, saved); });
+      const id = setTimeout(() => { ScrollTrigger.refresh(); window.scrollTo(0, saved); }, 350);
+      return () => { cancelAnimationFrame(raf); clearTimeout(id); };
+    }
     window.scrollTo(0, 0);
     if (!hash) return undefined;
     const id = setTimeout(() => { ScrollTrigger.refresh(); scrollToSection(hash); }, 350);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+  }, [key]);
   return null;
 }
 
