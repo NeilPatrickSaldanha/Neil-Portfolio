@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import ChatBot from './components/ChatBot';
@@ -80,6 +82,9 @@ export default function App() {
       <Footer />
       <ChatBot open={chatOpen} setOpen={setChatOpen} />
       <div className="grain" aria-hidden="true" />
+      {/* Vercel visitor analytics and real-world loading speed (viewed in the Vercel dashboard; no cookies) */}
+      <Analytics />
+      <SpeedInsights />
     </>
   );
 }
