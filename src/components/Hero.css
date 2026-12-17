@@ -1,4 +1,4 @@
-.hero { min-height: 100svh; display: flex; align-items: center; padding-top: 72px; position: relative; overflow: hidden; }
+.hero { min-height: calc(100 * var(--vh, 1svh)); display: flex; align-items: center; padding-top: 72px; position: relative; overflow: hidden; }
 .js.pre-seen:not(.no-motion) .hero__inner { visibility: hidden; }
 /* Text waits (under the welcome screen) for its real font, so nothing visibly shifts when it swaps in */
 .js:not(.no-motion) .hero__text { visibility: hidden; }
@@ -12,7 +12,7 @@
 .hero__intro { color: rgb(232 229 223 / 0.78); }
 .hero__actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.4rem; }
 
-.hero__visual { position: relative; align-self: center; height: clamp(400px, 62svh, 580px); } /* sized to match the text block beside it */
+.hero__visual { position: relative; align-self: center; height: clamp(400px, calc(62 * var(--vh, 1svh)), 580px); } /* sized to match the text block beside it */
 /* Soft burgundy aura behind the portrait: layered blurred glows, no hard edges anywhere */
 .hero__aura { position: absolute; inset: -12% -18% -6%; pointer-events: none; }
 .hero__aura-drift { position: absolute; inset: 0; }
@@ -56,7 +56,7 @@
 
 @media (max-width: 900px) {
   .hero__inner { grid-template-columns: 1fr; }
-  .hero__visual { order: -1; height: 48svh; margin-top: 1rem; }
+  .hero__visual { order: -1; height: calc(48 * var(--vh, 1svh)); margin-top: 1rem; }
   .hero__text { padding-block: 0 5rem; }
   .hero__scroll { display: none; }
 }

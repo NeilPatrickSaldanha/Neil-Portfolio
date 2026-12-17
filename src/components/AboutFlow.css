@@ -1,5 +1,5 @@
 /* neil.workflow: the About text as a 3D n8n-style canvas driven by scroll (see AboutFlow.jsx) */
-.flow { position: relative; height: calc(var(--stops, 5) * 110vh + 60vh); margin: -24vh 0 -32vh; } /* tuck the canvas up under the heading, and let Skills rise into the empty space below the nodes */
+.flow { position: relative; height: calc(var(--stops, 5) * 110 * var(--vh, 1vh) + 60 * var(--vh, 1vh)); margin: calc(-24 * var(--vh, 1vh)) 0 calc(-32 * var(--vh, 1vh)); } /* tuck the canvas up under the heading, and let Skills rise into the empty space below the nodes */
 .flow__stage {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   perspective: 1500px; perspective-origin: 50% 40%;
@@ -81,7 +81,7 @@
 
 /* Reduced motion: a still, finished workflow with the text as cards underneath */
 .flow--still, .no-motion .flow { height: auto; margin-bottom: 0; }
-.flow--still .flow__stage, .no-motion .flow__stage { position: relative; height: 58vh; min-height: 360px; }
+.flow--still .flow__stage, .no-motion .flow__stage { position: relative; height: calc(58 * var(--vh, 1vh)); min-height: 360px; }
 .flow--still :is(.flow__cards, .flow__packet),
 .no-motion .flow :is(.flow__cards, .flow__packet) { display: none; }
 .flow--still .flow__node, .no-motion .flow__node { --d: 40px; }

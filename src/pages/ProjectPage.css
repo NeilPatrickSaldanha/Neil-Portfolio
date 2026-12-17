@@ -12,7 +12,7 @@
 .pp__hero-art.rise { --i: 5; }
 .pp__hero-art { border-radius: var(--radius); border: 1px solid var(--line); background: var(--charcoal); }
 .pp__hero-art::after { display: none; }
-.pp__hero-art img { width: 100%; height: auto; max-height: 85vh; object-fit: contain; filter: none; }
+.pp__hero-art img { width: 100%; height: auto; max-height: calc(85 * var(--vh, 1vh)); object-fit: contain; filter: none; }
 .pp__hero-art .art__placeholder { position: relative; aspect-ratio: 16 / 9; }
 
 .pp__body { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: 0; }

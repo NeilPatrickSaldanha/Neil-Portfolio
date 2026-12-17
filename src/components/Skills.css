@@ -4,7 +4,7 @@
 }
 .skills__head { grid-area: head; display: grid; gap: 1.4rem; }
 .skills__hint { font-size: 0.9rem; }
-.skills__stage { grid-area: stage; position: relative; align-self: center; margin-top: clamp(3rem, 9vh, 7rem); } /* sits a little lower than the heading */
+.skills__stage { grid-area: stage; position: relative; align-self: center; margin-top: clamp(3rem, calc(9 * var(--vh, 1vh)), 7rem); } /* sits a little lower than the heading */
 
 /* Group list: the hovered group steps forward, the rest step back */
 .skills__groups { grid-area: list; list-style: none; margin: 0.6rem 0 0; padding: 0; border-top: 1px solid var(--line); }

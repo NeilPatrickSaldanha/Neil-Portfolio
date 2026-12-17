@@ -20,6 +20,13 @@
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // a refresh starts at the top, not where you left off
         // ?intro in the address plays the welcome screen on every refresh (for previewing it); visitors still see it once per tab.
         if (sessionStorage.getItem('welcomed') && !/[?&]intro\b/.test(location.search)) h.classList.add('pre-seen');
+        // A screen-height unit (--vh) measured once, for layouts whose height must not change while you scroll.
+        // Phones resize the screen as the toolbar slides in and out; sections sized in plain vh then grow and
+        // shrink mid-scroll and everything below jumps. It only updates when the width changes (a rotation).
+        var setVh = function () { h.style.setProperty('--vh', window.innerHeight / 100 + 'px'); };
+        var lastW = window.innerWidth; setVh();
+        var mouse = matchMedia('(pointer: fine)').matches; // on a computer, resizing the window's height should still resize the layout
+        window.addEventListener('resize', function () { if (mouse || window.innerWidth !== lastW) { lastW = window.innerWidth; setVh(); } });
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search)) h.classList.add('no-motion');
       } catch (e) {}
     </script>
