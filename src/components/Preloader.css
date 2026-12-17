@@ -21,5 +21,7 @@
 .pre__rule { display: block; width: min(60vw, 520px); height: 1px; background: linear-gradient(90deg, transparent, var(--accent), var(--ivory), var(--accent), transparent); }
 
 .pre__meta { position: absolute; margin: 0; }
+/* Hidden until the intro starts (like the word), so nothing flashes on screen while the page loads */
+.pre__rule, .pre__meta { opacity: 0; }
 .pre__meta--tl { top: 2rem; left: var(--gutter); }
 .pre__meta--tr { top: 2rem; right: var(--gutter); }

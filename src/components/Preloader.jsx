@@ -99,9 +99,9 @@ export default function Preloader() {
           setDone(true);
         },
       })
-        .from('.pre__meta', { autoAlpha: 0, duration: 0.8, stagger: 0.08 })
+        .fromTo('.pre__meta', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, stagger: 0.08 })
         .from('.pre__word', { autoAlpha: 0, y: 18, duration: 1.1 }, 0.15)
-        .from('.pre__rule', { scaleX: 0, autoAlpha: 0, duration: 1.2, ease: 'expo.inOut' }, 0.3)
+        .fromTo('.pre__rule', { scaleX: 0, autoAlpha: 0 }, { scaleX: 1, autoAlpha: 1, duration: 1.2, ease: 'expo.inOut' }, 0.3)
         .add(EXITS[exitStyle()](root), 1.75);
     }));
 
