@@ -103,3 +103,20 @@
 @media (max-width: 900px) {
   .flow { height: calc(var(--stops, 5) * 88 * var(--vh, 1vh) + 30 * var(--vh, 1vh)); }
 }
+
+/* Finished (after a full run, until refresh): one still screen showing the green overview, no long scroll path.
+   Clicking a node opens its card. Comes last so it beats the phone height above. */
+.flow.flow--done { height: calc(100 * var(--vh, 1vh)); }
+.flow--done .flow__stage { position: relative; height: calc(100 * var(--vh, 1vh)); }
+.flow--done .flow__node .flow__layer { background: #1f4a31; border-color: #2f6b47; }
+.flow--done .flow__node .flow__top { border-color: #4fb477; background: #183022; color: #8fe0ad; }
+.flow--done .flow__packet { display: none; }
+/* A clicked node's card may hang past the stage edge, over the next section */
+.flow.flow--done { z-index: 2; }
+.flow--done .flow__stage { overflow: visible; }
+.flow--done .flow__grid { inset: -200px -700px; }
+/* Phones: the finished overview is small, so give it a short screen instead of a full one */
+@media (max-width: 900px) {
+  .flow.flow--done { height: calc(52 * var(--vh, 1vh)); margin: calc(-10 * var(--vh, 1vh)) 0 calc(-8 * var(--vh, 1vh)); }
+  .flow--done .flow__stage { height: calc(52 * var(--vh, 1vh)); }
+}

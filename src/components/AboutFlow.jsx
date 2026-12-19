@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { about } from '../data/content';
-import { gsap, reducedMotion } from '../lib/motion';
+import { gsap, ScrollTrigger, reducedMotion } from '../lib/motion';
 import './AboutFlow.css';
 
 // "neil.workflow": the About text told as a 3D n8n-style canvas. Scrolling runs it: packets travel the wires,
 // each node block rises and executes, the camera glides to it and a card opens beside it with that part of the story.
 // Nothing moves on its own; scrolling back up rewinds it.
+// Once a visitor has run it all the way through, it stays finished (all green) until the page is refreshed:
+// the long scroll path collapses to one screen, so passing it again (by scrolling or from the nav) is quick.
+let completed = false; // module scope: survives leaving and coming back to the home page, resets on refresh
 
 const { flow } = about;
 const STOPS = flow.nodes;
@@ -41,7 +44,8 @@ const LEGS = POS.slice(1).map(([bx0, by], i) => {
 });
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+// Sine in-out: a soft start and finish without the sudden rush in the middle that a cubic curve has.
+const ease = (t) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(t));
 const mix = (a, b, t) => a + (b - a) * t;
 
 export default function AboutFlow() {
@@ -59,11 +63,21 @@ export default function AboutFlow() {
     const legs = [...root.querySelectorAll('.flow__leg')].map((path) => ({ path, len: path.getTotalLength() }));
     const packets = [...root.querySelectorAll('.flow__packet')];
     const cards = [...root.querySelectorAll('.flow__out')];
+    let finished = completed; // the finished, one-screen version is showing
+    let pick = -1; // finished version: the card opened by clicking a node
     const n = STOPS.length, intro = 0.08, outro = innerWidth > 900 ? 0.12 : 0.04; // the last part of the scroll pulls the camera back out (short on phones, where the overview is tiny)
 
-    function frame() {
-      const r = root.getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - innerHeight));
+    // Where the card for stop k hangs: just under its node's name, or just above the block for ABOVE stops.
+    const place = (k) => {
+      const el = cards[k];
+      const name = blocks[k + 1].querySelector('.flow__name').getBoundingClientRect();
+      const block = blocks[k + 1].querySelector('.flow__top').getBoundingClientRect();
+      const half = el.offsetWidth / 2, x = (name.left + name.right) / 2;
+      el.style.left = `${clamp(x, half + 12, innerWidth - half - 12)}px`;
+      el.style.top = ABOVE.has(k) ? `${block.top - 20 - el.offsetHeight}px` : `${name.bottom + 14}px`;
+    };
+
+    function frame(p) {
       const q = clamp((p - intro) / (1 - intro - outro)), seg = q * n, i = Math.min(n - 1, Math.floor(seg)), t = seg - i;
       const started = p > intro * 0.3, running = p > intro;
       const trig = ease(clamp(p / intro));
@@ -124,22 +138,36 @@ export default function AboutFlow() {
       world.style.transformOrigin = `${cx}px ${cy}px`;
       world.style.transform = `translate(${-cx + ox}px, ${-cy + oy}px) scale(${z}) rotateX(${tilt}deg)`;
 
-      const c = running ? clamp((t - 0.42) / 0.08) - (i < n - 1 ? clamp((t - 0.84) / 0.06) : clamp(out * 2.5)) : 0;
-      // The open card hangs just under its node's name (or just above the block for ABOVE stops), centred and kept on screen.
-      const name = blocks[i + 1].querySelector('.flow__name').getBoundingClientRect();
-      const block = blocks[i + 1].querySelector('.flow__top').getBoundingClientRect();
+      const c = finished ? 0 : running ? clamp((t - 0.42) / 0.08) - (i < n - 1 ? clamp((t - 0.84) / 0.06) : clamp(out * 2.5)) : 0;
+      const open = finished ? pick : i, show = finished ? 1 : c;
       cards.forEach((el, k) => {
-        const v = k === i ? c : 0;
+        const v = k === open ? show : 0;
         el.style.opacity = v;
         el.style.visibility = v > 0.01 ? 'visible' : 'hidden';
         el.style.setProperty('--in', v);
-        if (k === i && v > 0) {
-          const half = el.offsetWidth / 2, x = (name.left + name.right) / 2;
-          el.style.left = `${clamp(x, half + 12, innerWidth - half - 12)}px`;
-          el.style.top = ABOVE.has(k) ? `${block.top - 20 - el.offsetHeight}px` : `${name.bottom + 14}px`;
-        }
+        if (v > 0) place(k);
       });
     }
+
+    // Collapse the long scroll path to the finished one-screen version, once the workflow is off screen and no
+    // nav glide is under way. If the visitor is below it, the page shifts up by the same amount, so nothing moves.
+    let gliding = false;
+    const collapse = () => {
+      if (!completed || finished || gliding) return;
+      const r = root.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) return;
+      const page = document.documentElement, before = page.scrollHeight, y = scrollY;
+      finished = true;
+      root.classList.add('flow--done');
+      const shrink = before - page.scrollHeight; // height and margins both change, so measure the whole page
+      frame(1);
+      ScrollTrigger.refresh(); // re-measures the sections below (it scrolls to the top and back while it does)
+      if (r.bottom <= 0 && shrink > 0) window.scrollTo(0, y - shrink);
+    };
+    const onGlideStart = () => { gliding = true; };
+    const onGlideEnd = () => { gliding = false; collapse(); };
+    addEventListener('glidestart', onGlideStart);
+    addEventListener('glideend', onGlideEnd);
 
     // Click a node: glide the page to the point where that node's card is open. The workflow is driven by
     // scroll, so going forward runs every earlier node in order on the way, and going back un-runs (and
@@ -147,6 +175,11 @@ export default function AboutFlow() {
     const progressAt = (k) => (k === 0 ? intro : intro + ((k - 1 + 0.62) / n) * (1 - intro - outro));
     const segAt = (p) => (clamp((p - intro) / (1 - intro - outro)) * n);
     const jump = (k) => {
+      if (finished) { // finished version: clicking a node opens (or closes) its card instead
+        pick = k === 0 || pick === k - 1 ? -1 : k - 1;
+        frame(1);
+        return;
+      }
       const top = root.getBoundingClientRect().top + scrollY;
       const span = root.offsetHeight - innerHeight;
       const now = clamp(-root.getBoundingClientRect().top / span);
@@ -160,22 +193,45 @@ export default function AboutFlow() {
       });
     };
     const clicks = blocks.map((el, k) => { const on = () => jump(k); el.addEventListener('click', on); return [el, on]; });
+    // Finished version: a click anywhere except a node closes the open card.
+    const away = (e) => { if (finished && pick >= 0 && !e.target.closest('.flow__node')) { pick = -1; frame(1); } };
+    addEventListener('click', away);
 
-    // Only listen to scroll while the scene is on screen.
-    let raf = 0;
-    const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
+    // Smooth like water: the workflow doesn't snap to the scroll position, it glides after it, closing most of
+    // the gap within a fraction of a second. Fast flicks and the bursts of a mouse wheel come out as one even motion.
+    const TAU = 0.16; // seconds
+    const target = () => { const r = root.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+    let cur = null, last = 0, raf = 0;
+    const step = (now) => {
+      raf = 0;
+      if (finished) { frame(1); return; }
+      const goal = target();
+      if (goal >= 0.995) completed = true; // the visitor has scrolled the whole way (the drawing may still be catching up)
+      if (cur === null) cur = goal;
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+      last = now;
+      cur += (goal - cur) * (1 - Math.exp(-dt / TAU));
+      if (Math.abs(goal - cur) < 0.0003) cur = goal;
+      frame(cur);
+      if (cur !== goal) raf = requestAnimationFrame(step);
+    };
+    const queue = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { addEventListener('scroll', queue, { passive: true }); frame(); }
-      else removeEventListener('scroll', queue);
+      if (e.isIntersecting) { cur = null; addEventListener('scroll', queue, { passive: true }); queue(); }
+      else { removeEventListener('scroll', queue); pick = -1; collapse(); }
     }, { rootMargin: '20% 0px' });
     io.observe(root);
     addEventListener('resize', queue);
-    frame();
-    return () => { io.disconnect(); removeEventListener('scroll', queue); removeEventListener('resize', queue); cancelAnimationFrame(raf); clicks.forEach(([el, on]) => el.removeEventListener('click', on)); };
+    if (finished) frame(1); else { cur = target(); frame(cur); }
+    return () => {
+      io.disconnect(); removeEventListener('scroll', queue); removeEventListener('resize', queue); cancelAnimationFrame(raf);
+      removeEventListener('glidestart', onGlideStart); removeEventListener('click', away); removeEventListener('glideend', onGlideEnd);
+      clicks.forEach(([el, on]) => el.removeEventListener('click', on));
+    };
   }, []);
 
   return (
-    <div className={`flow${still ? ' flow--still' : ''}`} ref={scene} style={{ '--stops': STOPS.length }}>
+    <div className={`flow${still ? ' flow--still' : ''}${completed && !still ? ' flow--done' : ''}`} ref={scene} style={{ '--stops': STOPS.length }}>
       <div className="flow__stage">
         <div className="flow__world" aria-hidden="true" style={{ width: W, height: HGT }}>
           <div className="flow__grid" />
