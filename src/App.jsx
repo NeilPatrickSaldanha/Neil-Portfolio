@@ -48,8 +48,12 @@ function ScrollManager() {
     }
     window.scrollTo(0, 0);
     if (!hash) return undefined;
-    const id = setTimeout(() => { ScrollTrigger.refresh(); scrollToSection(hash); }, 350);
-    return () => clearTimeout(id);
+    // Arriving from another page (behind the fade): jump straight to the section once the page has measured
+    // itself, and correct once more a moment later if images or fonts moved it.
+    const jump = () => { ScrollTrigger.refresh(); scrollToSection(hash, { instant: true }); };
+    const raf = requestAnimationFrame(jump);
+    const id = setTimeout(jump, 350); // lands on the same spot (no movement) unless something shifted
+    return () => { cancelAnimationFrame(raf); clearTimeout(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return null;

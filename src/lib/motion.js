@@ -62,38 +62,28 @@ export function revealUp(targets, trigger, opts = {}) {
   });
 }
 
-// Glides the page to a section so every scroll animation on the way plays, instead of jumping there.
-// It moves about twice as fast as a steady hand scroll. (It used to also speed up GSAP's global clock while
-// gliding; changing that clock made the next glide skip straight to the end, so nav clicks sometimes jumped.)
-const NAV_PACE = 2600; // pixels per second
-
+// Takes the page to a section: the screen fades to the background colour, the page jumps there while nothing
+// shows, then fades back in. Nothing scrolls past on the way, so no scroll animation in between plays.
 export function scrollToSection(hash, { instant = false } = {}) {
-  const target = hash === '#top' ? 0 : document.querySelector(hash);
-  if (target === null) return;
-  // Land so the section's first content sits a clear gap below the fixed nav, whatever the section's own top padding.
-  const NAV_GAP = 48;
-  const y = target === 0 ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY
-    + parseFloat(getComputedStyle(target).paddingTop) - ((document.querySelector('.nav')?.offsetHeight || 0) + NAV_GAP));
-  const distance = Math.abs(y - window.scrollY);
+  const exists = hash === '#top' || document.querySelector(hash);
+  if (!exists) return;
   // Keep the address bar clean (no #about), so a refresh always opens at the top of the page.
   window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
-
-  // Tell the nav where we're headed, so it doesn't flash every section the glide passes on the way.
-  window.dispatchEvent(new CustomEvent('glidestart', { detail: hash }));
-  const end = (cut = false) => window.dispatchEvent(new CustomEvent('glideend', { detail: { cut } }));
-  if (instant || reducedMotion()) {
-    gsap.set(window, { scrollTo: y });
-    requestAnimationFrame(() => end());
-    return;
-  }
-  const seconds = gsap.utils.clamp(0.7, 2.6, distance / NAV_PACE);
-  gsap.to(window, {
-    scrollTo: { y, autoKill: true, onAutoKill: () => end(true) }, // the visitor scrolling takes over
-    duration: seconds,
-    ease: 'power2.inOut',
-    overwrite: true,
-    onComplete: () => end(),
-  });
+  const go = () => {
+    const target = hash === '#top' ? 0 : document.querySelector(hash);
+    if (target === null) return;
+    // Land so the section's first content sits a clear gap below the fixed nav, whatever the section's own top padding.
+    const NAV_GAP = 48;
+    const y = target === 0 ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY
+      + parseFloat(getComputedStyle(target).paddingTop) - ((document.querySelector('.nav')?.offsetHeight || 0) + NAV_GAP));
+    // Tell the nav where we're headed, so it highlights only that section.
+    window.dispatchEvent(new CustomEvent('glidestart', { detail: hash }));
+    gsap.killTweensOf(window);
+    window.scrollTo(0, y);
+    requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('glideend', { detail: { cut: false } })));
+  };
+  if (instant || reducedMotion()) go();
+  else veilNavigate(go);
 }
 
 // Swap pages behind a veil the colour of the background: fade the veil in, change page (and jump to the top)

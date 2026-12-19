@@ -201,12 +201,14 @@ export default function AboutFlow() {
     // the gap within a fraction of a second. Fast flicks and the bursts of a mouse wheel come out as one even motion.
     const TAU = 0.16; // seconds
     const target = () => { const r = root.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
-    let cur = null, last = 0, raf = 0;
+    let cur = null, prev = null, last = 0, raf = 0;
     const step = (now) => {
       raf = 0;
       if (finished) { frame(1); return; }
       const goal = target();
-      if (goal >= 0.995) completed = true; // the visitor has scrolled the whole way (the drawing may still be catching up)
+      // Finished only by scrolling through to the end: a jump from far away (a nav link) doesn't count.
+      if (goal >= 0.995 && prev !== null && prev >= 0.8) completed = true;
+      prev = goal;
       if (cur === null) cur = goal;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
@@ -217,7 +219,7 @@ export default function AboutFlow() {
     };
     const queue = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { cur = null; addEventListener('scroll', queue, { passive: true }); queue(); }
+      if (e.isIntersecting) { cur = null; prev = null; addEventListener('scroll', queue, { passive: true }); queue(); }
       else { removeEventListener('scroll', queue); pick = -1; collapse(); }
     }, { rootMargin: '20% 0px' });
     io.observe(root);
