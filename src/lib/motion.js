@@ -62,8 +62,7 @@ export function revealUp(targets, trigger, opts = {}) {
   });
 }
 
-// Takes the page to a section: the screen fades to the background colour, the page jumps there while nothing
-// shows, then fades back in. Nothing scrolls past on the way, so no scroll animation in between plays.
+// Takes the page to a section: the screen blurs and dims, the page jumps there underneath, then it clears. Nothing scrolls past on the way, so no scroll animation in between plays.
 export function scrollToSection(hash, { instant = false } = {}) {
   const exists = hash === '#top' || document.querySelector(hash);
   if (!exists) return;
@@ -83,18 +82,18 @@ export function scrollToSection(hash, { instant = false } = {}) {
     requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('glideend', { detail: { cut: false } })));
   };
   if (instant || reducedMotion()) go();
-  else veilNavigate(go);
+  else veilNavigate(go, { blur: true });
 }
 
 // Swap pages behind a veil the colour of the background: fade the veil in, change page (and jump to the top)
 // while nothing shows, then fade it out. The nav stays visible above it throughout.
 let veilRun = 0; // only the latest page change counts if two links are tapped quickly
-export function veilNavigate(change) {
+export function veilNavigate(change, { blur = false } = {}) {
   if (reducedMotion()) { change(); return; }
   const run = ++veilRun;
   document.querySelectorAll('.page-veil').forEach((v) => v.remove()); // a quick second click starts fresh
   const veil = document.createElement('div');
-  veil.className = 'page-veil';
+  veil.className = blur ? 'page-veil page-veil--blur' : 'page-veil';
   document.body.appendChild(veil);
   const once = (fn) => { let done = false; return () => { if (!done) { done = true; fn(); } }; };
   const remove = () => { gsap.killTweensOf(veil); veil.remove(); };
