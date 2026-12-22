@@ -72,9 +72,17 @@ export default function AboutFlow() {
       const el = cards[k];
       const name = blocks[k + 1].querySelector('.flow__name').getBoundingClientRect();
       const block = blocks[k + 1].querySelector('.flow__top').getBoundingClientRect();
-      const half = el.offsetWidth / 2, x = (name.left + name.right) / 2;
-      el.style.left = `${clamp(x, half + 12, innerWidth - half - 12)}px`;
-      el.style.top = ABOVE.has(k) ? `${block.top - 20 - el.offsetHeight}px` : `${name.bottom + 14}px`;
+      // Measured on screen, then made relative to the card layer: while the workflow runs that layer fills the
+      // screen, but in the finished version it scrolls with the page, so the screen position alone would be off.
+      const box = el.parentElement.getBoundingClientRect();
+      const half = el.offsetWidth / 2, x = (name.left + name.right) / 2, cx = clamp(x, half + 12, innerWidth - half - 12);
+      // An above card that would run off the top of the screen (the small finished overview on phones) opens underneath.
+      const up = ABOVE.has(k) && block.top - 20 - el.offsetHeight >= 72;
+      el.classList.toggle('flow__out--up', up);
+      el.style.left = `${cx - box.left}px`;
+      el.style.top = `${(up ? block.top - 20 - el.offsetHeight : name.bottom + 14) - box.top}px`;
+      // The notch points at the node even when the card is pushed in from the screen edge.
+      el.style.setProperty('--notch', `${clamp(x - cx + half, 24, 2 * half - 24)}px`);
     };
 
     function frame(p) {
