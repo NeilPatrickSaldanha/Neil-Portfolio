@@ -41,12 +41,49 @@ export default function Featured() {
       const setTravel = () => root.style.setProperty('--travel', `${phoneTravel()}px`);
       setTravel();
       ScrollTrigger.addEventListener('refreshInit', setTravel);
-      gsap.timeline({
+      const slide = gsap.timeline({
         scrollTrigger: { trigger: root, start: 'top 72px', end: () => `+=${phoneTravel()}`, scrub: scrub(0.3), invalidateOnRefresh: true },
       })
         .to(track, { x: () => -distance(), ease: 'none', duration: 1 })
         .to({}, { duration: PHONE_HOLD });
+
+      // Sideways swipes over the cards. On their own they would only scroll the page by the finger's small
+      // up-and-down wobble, which nudges the cards back and forth (a shake). Instead a mostly sideways swipe
+      // moves the cards with the finger (one pixel of slide is one pixel of page scroll) and glides on release.
+      let sx = 0, sy = 0, lx = 0, lt = 0, v = 0, axis = null;
+      const start = (e) => {
+        const t = e.touches[0];
+        sx = lx = t.clientX; sy = t.clientY; lt = e.timeStamp; v = 0; axis = null;
+        gsap.killTweensOf(window, 'scrollTo');
+      };
+      const move = (e) => {
+        const t = e.touches[0];
+        if (!axis) {
+          const ax = Math.abs(t.clientX - sx), ay = Math.abs(t.clientY - sy);
+          if (ax < 6 && ay < 6) return;
+          axis = ax > ay && slide.scrollTrigger.isActive ? 'x' : 'y';
+        }
+        if (axis !== 'x') return;
+        e.preventDefault();
+        const dx = t.clientX - lx, dt = Math.max(1, e.timeStamp - lt);
+        v = 0.8 * (dx / dt) + 0.2 * v;
+        lx = t.clientX; lt = e.timeStamp;
+        window.scrollBy(0, -dx);
+      };
+      const end = () => {
+        if (axis !== 'x') return;
+        const st = slide.scrollTrigger;
+        const y = gsap.utils.clamp(st.start, st.end, scrollY - v * 260);
+        if (Math.abs(y - scrollY) > 2) gsap.to(window, { scrollTo: { y, autoKill: true }, duration: 0.7, ease: 'power3.out' });
+      };
+      viewport.addEventListener('touchstart', start, { passive: true });
+      viewport.addEventListener('touchmove', move, { passive: false });
+      viewport.addEventListener('touchend', end);
       return () => {
+        viewport.removeEventListener('touchstart', start);
+        viewport.removeEventListener('touchmove', move);
+        viewport.removeEventListener('touchend', end);
+        gsap.killTweensOf(window, 'scrollTo');
         ScrollTrigger.removeEventListener('refreshInit', setTravel);
         root.classList.remove('is-sticky-slide');
         root.style.removeProperty('--travel');
