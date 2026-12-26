@@ -52,14 +52,28 @@
   .featured__card { width: 82vw; }
   .featured__body { padding: 1.2rem 4rem 1.4rem 1.2rem; }
 }
-/* Phones and tablets (and reduced motion): the cards are a row you swipe sideways, snapping card by card.
-   Native scrolling, so it keeps up with the finger and has the usual iOS momentum. */
+.featured__runway { display: none; }
+/* Phones: the section is tall (its own height plus --travel) and its content sticks to the screen while the
+   page scrolls through it, so the scroll slides the cards sideways without any pinning. */
 @media (max-width: 900px) {
-  :is(.featured.is-swipe, .no-motion .featured) .featured__viewport {
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-    scroll-padding-left: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    padding-bottom: 0.5rem;
+  .featured.is-sticky-slide { padding: 1.5rem 0 0; overflow: visible; overflow-x: clip; }
+  .is-sticky-slide .featured__sticky { position: sticky; top: 72px; overflow: hidden; padding: 1.5rem 0 1rem; } /* just under the fixed nav */
+  .is-sticky-slide .featured__runway { display: block; height: var(--travel, 0px); }
+  /* The browser itself moves the track with the page scroll (between the two positions JS measures), so the
+     cards stay in step with the finger instead of trailing it. */
+  .is-css-slide .featured__track {
+    animation: featured-slide linear both;
+    animation-timeline: scroll(root block);
+    animation-range: var(--slide-from, 0px) var(--slide-to, 1px);
   }
-  :is(.featured.is-swipe, .no-motion .featured) .featured__viewport::-webkit-scrollbar { display: none; }
-  :is(.featured.is-swipe, .no-motion .featured) .featured__card { scroll-snap-align: start; }
+}
+@keyframes featured-slide { to { transform: translateX(var(--slide-x, 0px)); } }
+/* Reduced motion (no sliding): the cards become a row you swipe, snapping card by card */
+@media (max-width: 900px) {
+  .no-motion .featured__viewport {
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter); scrollbar-width: none;
+  }
+  .no-motion .featured__viewport::-webkit-scrollbar { display: none; }
+  .no-motion .featured__card { scroll-snap-align: start; }
 }
