@@ -73,20 +73,11 @@
   .sphere__tag { font-size: calc(0.7rem * var(--fit, 1)); padding: 0.2rem 0.45rem; }
   .skills__detail { min-height: 5.5rem; }
 }
-/* Phones: the sphere stays pinned under the nav while you scroll the groups, so a tapped group's skills
-   light up in view. Its own detail box is hidden here because the list already shows each group's skills. */
+/* Phones: the sphere scrolls with the page like any other block. Its own detail box is hidden here because
+   the list already shows each group's skills. */
 @media (max-width: 900px) and (pointer: coarse), (max-width: 600px) {
-  .skills__stage {
-    position: sticky; top: 72px; z-index: 2; align-self: start; margin: 0.4rem calc(var(--gutter) * -1) 0;
-    padding: 0.6rem var(--gutter) 0.9rem;
-    pointer-events: none; /* only the sphere itself takes taps, not the strip around it */
-    /* A frosted strip: the list blurs away behind the sphere instead of showing through it */
-    background: rgb(22 15 17 / 0.72);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-  .skills__stage .sphere { width: min(100%, 360px); pointer-events: auto; } /* full size; shrinks as you scroll (Skills.jsx) */
-  .skills__stage { overflow: hidden; }
+  .skills__stage { margin-top: 0.4rem; }
+  .skills__stage .sphere { width: min(100%, 360px); }
   .skills__detail { display: none; }
 }
 
