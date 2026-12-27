@@ -32,7 +32,7 @@
   --line-strong: rgb(232 229 223 / 0.24);
   --card: rgb(41 41 41 / 0.45);
 
-  --bg: #160f11; /* the site background: a near-black oxblood */
+  --bg: #1a1516; /* the site background: a near-black oxblood */
 
   --serif: 'Playfair Display', 'Playfair Display Fallback', serif; /* headings */
   --hero-serif: 'Libre Caslon Display', 'Libre Caslon Display Fallback', serif; /* the hero heading keeps its original face */
@@ -182,4 +182,4 @@ p { margin: 0; }
 /* Cover used while switching between project pages (see veilNavigate). Sits under the nav. */
 .page-veil { position: fixed; inset: 0; z-index: 45; background: var(--bg); opacity: 0; pointer-events: all; }
 /* Section links: the page blurs and dims while it jumps to the section underneath */
-.page-veil--blur { background: rgb(22 15 17 / 0.72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.page-veil--blur { background: rgb(26 21 22 / 0.72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
